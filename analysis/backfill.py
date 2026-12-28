@@ -30,6 +30,9 @@ def main(d):
                     it["stream"] = json.loads(json.dumps(new).replace(os.path.expanduser("~"), "~"))
                     changed = True
         if changed:
+            import subprocess
+            sha = subprocess.run(["git", "rev-parse", "--short", "HEAD"], capture_output=True, text=True, cwd=ROOT).stdout.strip()
+            data["_backfill"] = {"git_sha": sha, "what": "stream features recomputed from the run folder"}
             json.dump(data, open(p, "w"), indent=1)
             n += 1
     print(f"updated {n} files")

@@ -1,2 +1,2 @@
-tasks	metric	base_arm	arm	n_tasks	reps	base_mean	arm_mean	diff	ci95	base_noise
-pages	score	plan_full	plan_nobrowser	4	1	0.959	0.964	0.005	[-0.0, 0.014]	
+tasks	metric	base_arm	arm	n_tasks	reps	base_mean	arm_mean	diff	ci95	half_width	base_noise	arm_noise	verdict
+pages	score	plan_full	plan_nobrowser	4	1	0.959	0.964	0.005	[-0.0, 0.014]	0.007			equivalent

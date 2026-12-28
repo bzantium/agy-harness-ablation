@@ -73,13 +73,14 @@ def stream_features(rd):
             p = prm.get("Path") or ""
             cmd = prm.get("CommandLine") or ""
             if n == "run_command" and cmd:
-                # How the agent checks its work without looking (compensation classes)
+                # How the agent checks its work without looking (compensation classes; regexes
+                # hand-checked on transcripts, docs/results.md "Behavior features")
                 tgt = "target.png" in cmd
-                own = re.search(r"render\w*\.png|screenshot|shot\w*\.png|out\w*\.png", cmd) is not None
                 pix = re.search(r"PIL|Image\.open|imread|getpixel|np\.array|numpy", cmd) is not None
-                f["cmd_pixel_probe_target"] = f.get("cmd_pixel_probe_target", 0) + (tgt and pix and not own)
-                f["cmd_render_diff"] = f.get("cmd_render_diff", 0) + (tgt and own and pix)
-                f["cmd_probe_own_render"] = f.get("cmd_probe_own_render", 0) + (own and pix and not tgt)
+                own = re.search(r"render\w*\.png|screenshot|shot\w*\.png|out\w*\.png", cmd) is not None
+                renders = own or re.search(r"savefig|BytesIO|plt\.", cmd) is not None
+                f["cmd_reads_target_pixels"] = f.get("cmd_reads_target_pixels", 0) + (tgt and pix)
+                f["cmd_compares_in_code"] = f.get("cmd_compares_in_code", 0) + (tgt and pix and renders)
             if n == "read_file" and p.lower().endswith(MEDIA):
                 f["media_reads"] += 1
                 if os.path.basename(p) in ws_targets:
@@ -190,6 +191,8 @@ def main():
     lo, hi = (int(x) for x in (a.reps.split("-") * 2)[:2])
     for rep in range(lo, hi + 1):
         for ti, task in enumerate(tasks):
+            if any(task.startswith(k) and rep > v for k, v in E.get("rep_limit", {}).items()):
+                continue
             order = arms[ti % len(arms):] + arms[:ti % len(arms)]
             for arm in order:
                 name = f"{a.exp}__{task}__{arm}__r{rep}"

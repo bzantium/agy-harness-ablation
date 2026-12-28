@@ -15,3 +15,4 @@
 - **Next experiment:** a task that needs a generated asset (a game sprite), checked automatically.
 - **Why parked:** generation, not perception; off the promise.
 - **Own post?** possibly, as part of a showcase.
+- E7 xhigh (C2): parked by scope review E1 (2026-12-28); effort is a model setting, one paragraph.

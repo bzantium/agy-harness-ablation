@@ -14,3 +14,14 @@
 | P1-10 | plan | scope | low | repo | E4 repeats rerun mapped paths | unverified | probe runs plus one F2 injection, no repeats | done (plan) |
 | P1-11 | plan | experiment | low | repo | E1 estimate low | unverified | recounted (USD 140) | done (plan) |
 | R2-1 | owner | route | high | plan | use plan quota wherever possible, same-route pairs | verified (hook probes) | E1/E1b/E7 on plan via hooks; E2/E3 on API with own full | done (plan) |
+| E1-1 | experiments | experiment | high | body | E3 core claim rests on pass fraction at 1 repeat; H4 per-event CI includes 0; no natural cut-offs | verified | clustered event CI, per-problem table, natural cut-off count (summary.py e3, f2_problems, natural_cutoffs); E3 repeats 2 and 3 running; sentence scoped to a tight budget | open (runs) |
+| E1-2 | experiments | code | high | body | media reads counted crops, inputs and diffs as own renders; feedback-blind also refuses target crops | verified | e1_behavior classes (own render, diff, target crop); pages all target crops | done |
+| E1-3 | experiments | text | medium | body | "measures with code instead": it measures in every arm | verified | e1_probes paired table (pixel reads +2.6 feedback-blind, +9.1 blind); regex hand-checked; reword at draft | done (draft wording pending) |
+| E1-4 | experiments | text | high | body | H1 equivalence claim not granted on code-trace | verified | verdict and half-width columns; SSIM equivalent, code-trace inconclusive | done (draft wording pending) |
+| E1-5 | experiments | text | medium | body | E2 and E7 overstated | verified | rule wording; f2_problems table | done (draft wording pending) |
+| E1-6 | experiments | code | medium | repo | no SCB regrade, unarchived cells, backfill SHA | verified | regrade.py --kind scb; _backfill SHA; E2 F2 r1 and E7 r1 marked not regradable | done |
+| E1-7 | experiments | code | low | repo | blind SSIM dropped a no-code task | unverified | SSIM 0 for no code; agent_failures table | done |
+| E1-8 | experiments | scope | high | body | pages and E1b repeats 2 and 3 | unverified | rep_limit: pages and E1b at 1 repeat | done |
+| E1-9 | experiments | scope | high | body | E2 chart arms | unverified | rep_limit: E2 charts at 1 repeat (API projection about 181) | done |
+| E1-10 | experiments | scope | medium | body | E7 third repeat, xhigh | unverified | E7 at 2 repeats; xhigh parked | done |
+| E1-11 | experiments | scope | low | repo | inject_cut repo check | unverified | not run | done |

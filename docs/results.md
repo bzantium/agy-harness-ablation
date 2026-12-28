@@ -35,48 +35,48 @@ refused, and so is the browser subagent's screenshot; the agent is told. Blind: 
 is refused, the target too.
 
 <!-- AUTO:e1 -->
-| tasks | metric | base_arm | arm | n_tasks | reps | base_mean | arm_mean | diff | ci95 | base_noise |
-|---|---|---|---|---:|---:|---:|---:|---:|---|---|
-| charts | score | plan_full | plan_feedback_blind | 10 | 2 | 0.715 | 0.656 | -0.059 | [-0.151, 0.039] | 0.25 |
-| charts | ssim | plan_full | plan_feedback_blind | 10 | 2 | 0.929 | 0.932 | 0.003 | [-0.022, 0.028] | 0.015 |
-| charts | score | plan_full | plan_blind | 10 | 2 | 0.715 | 0.588 | -0.127 | [-0.311, 0.028] | 0.25 |
-| charts | ssim | plan_full | plan_blind | 9 | 2 | 0.93 | 0.919 | -0.011 | [-0.032, 0.012] | 0.015 |
-| pages | score | plan_full | plan_feedback_blind | 4 | 1 | 0.959 | 0.962 | 0.003 | [-0.001, 0.009] |  |
-| pages | score | plan_full | plan_blind | 4 | 1 | 0.959 | 0.959 | 0.0 | [-0.008, 0.009] |  |
-| all F1 | score | plan_full | plan_feedback_blind | 14 | 2 | 0.785 | 0.743 | -0.041 | [-0.111, 0.029] | 0.25 |
-| all F1 | score | plan_full | plan_blind | 14 | 2 | 0.785 | 0.694 | -0.091 | [-0.228, 0.021] | 0.25 |
+| tasks | metric | base_arm | arm | n_tasks | reps | base_mean | arm_mean | diff | ci95 | half_width | base_noise | arm_noise | verdict |
+|---|---|---|---|---:|---:|---:|---:|---:|---|---:|---|---|---|
+| charts | score | plan_full | plan_feedback_blind | 10 | 2 | 0.728 | 0.656 | -0.071 | [-0.153, 0.009] | 0.081 | 0.25 | 0.0 | inconclusive |
+| charts | ssim | plan_full | plan_feedback_blind | 10 | 2 | 0.928 | 0.932 | 0.005 | [-0.022, 0.03] | 0.026 | 0.016 | 0.003 | equivalent |
+| charts | score | plan_full | plan_blind | 10 | 2 | 0.728 | 0.588 | -0.14 | [-0.32, 0.001] | 0.161 | 0.25 | 0.25 | inconclusive |
+| charts | ssim | plan_full | plan_blind | 10 | 2 | 0.928 | 0.827 | -0.101 | [-0.291, 0.007] | 0.149 | 0.016 | 0.001 | inconclusive |
+| pages | score | plan_full | plan_feedback_blind | 4 | 1 | 0.959 | 0.962 | 0.003 | [-0.001, 0.009] | 0.005 |  |  | equivalent |
+| pages | score | plan_full | plan_blind | 4 | 1 | 0.959 | 0.959 | 0.0 | [-0.008, 0.009] | 0.009 |  |  | equivalent |
+| all F1 | score | plan_full | plan_feedback_blind | 14 | 2 | 0.794 | 0.743 | -0.05 | [-0.113, 0.009] | 0.061 | 0.25 | 0.0 | inconclusive |
+| all F1 | score | plan_full | plan_blind | 14 | 2 | 0.794 | 0.694 | -0.1 | [-0.235, 0.002] | 0.118 | 0.25 | 0.25 | inconclusive |
 <!-- /AUTO:e1 -->
 
 What the agent did instead:
 
 <!-- AUTO:e1_behavior -->
-| arm | kind | runs | looks_at_own_render | own_media_reads | refused_media_reads | refused_screenshots | browser_subagent_runs | steps | usd_eq | wall_s |
+| arm | kind | runs | reads_own_render | reads_diff_image | reads_target_crop | refused_media_reads | cmds_reading_target_pixels | cmds_comparing_in_code | steps | usd_eq |
 |---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| plan_full | chart | 16 | 16 | 3.44 | 0 | 0 | 0 | 31 | 1.16 | 438.32 |
-| plan_full | page | 4 | 2 | 3 | 0 | 0 | 0 | 21.5 | 0.89 | 318.0 |
-| plan_feedback_blind | chart | 16 | 16 | 1.31 | 1.31 | 0 | 0 | 31 | 1.29 | 475.86 |
-| plan_feedback_blind | page | 4 | 3 | 3 | 2.75 | 0 | 0 | 21 | 0.92 | 349.85 |
-| plan_blind | chart | 16 | 0 | 0 | 1 | 0 | 0 | 34.56 | 1.62 | 575.83 |
-| plan_blind | page | 4 | 0 | 0 | 1 | 0 | 0 | 30 | 1.58 | 503.77 |
-| plan_nobrowser | page | 4 | 3 | 3 | 0 | 0 | 0 | 20.25 | 0.92 | 313.2 |
+| plan_full | chart | 17 | 1.88 | 1.18 | 0.41 | 0 | 18 | 6.59 | 31.65 | 1.19 |
+| plan_full | page | 4 | 0.0 | 0.0 | 3.0 | 0 | 10.5 | 0.25 | 21.5 | 0.89 |
+| plan_feedback_blind | chart | 16 | 0.69 | 0.44 | 0.19 | 1.31 | 20.62 | 6.12 | 31 | 1.29 |
+| plan_feedback_blind | page | 4 | 0.0 | 0.0 | 2.75 | 2.75 | 12.75 | 0 | 21 | 0.92 |
+| plan_blind | chart | 16 | 0.0 | 0.0 | 0.0 | 1 | 26.25 | 7.94 | 34.56 | 1.62 |
+| plan_blind | page | 4 | 0.0 | 0.0 | 0.0 | 1 | 18.25 | 0.25 | 30 | 1.58 |
+| plan_nobrowser | page | 4 | 0.0 | 0.0 | 3.0 | 0 | 10 | 0 | 20.25 | 0.92 |
 <!-- /AUTO:e1_behavior -->
 
 ## E1b. Pages without a browser
 
 <!-- AUTO:e1b -->
-| tasks | metric | base_arm | arm | n_tasks | reps | base_mean | arm_mean | diff | ci95 | base_noise |
-|---|---|---|---|---:|---:|---:|---:|---:|---|---|
-| pages | score | plan_full | plan_nobrowser | 4 | 1 | 0.959 | 0.964 | 0.005 | [-0.0, 0.014] |  |
+| tasks | metric | base_arm | arm | n_tasks | reps | base_mean | arm_mean | diff | ci95 | half_width | base_noise | arm_noise | verdict |
+|---|---|---|---|---:|---:|---:|---:|---:|---|---:|---|---|---|
+| pages | score | plan_full | plan_nobrowser | 4 | 1 | 0.959 | 0.964 | 0.005 | [-0.0, 0.014] | 0.007 |  |  | equivalent |
 <!-- /AUTO:e1b -->
 
 ## E2. The parts that look heavy (API route)
 
 <!-- AUTO:e2 -->
-| tasks | metric | base_arm | arm | n_tasks | reps | base_mean | arm_mean | diff | ci95 | base_noise |
-|---|---|---|---|---:|---:|---:|---:|---:|---|---|
-| charts | score | api_full | api_all_lean | 10 | 1 | 0.718 | 0.728 | 0.01 | [-0.065, 0.085] |  |
-| charts | ssim | api_full | api_all_lean | 10 | 1 | 0.936 | 0.931 | -0.004 | [-0.034, 0.02] |  |
-| F2 (SCB) | score | api_full | api_all_lean | 4 | 1 | 0.846 | 0.883 | 0.036 | [0.002, 0.1] |  |
+| tasks | metric | base_arm | arm | n_tasks | reps | base_mean | arm_mean | diff | ci95 | half_width | base_noise | arm_noise | verdict |
+|---|---|---|---|---:|---:|---:|---:|---:|---|---:|---|---|---|
+| charts | score | api_full | api_all_lean | 10 | 1 | 0.718 | 0.728 | 0.01 | [-0.065, 0.085] | 0.075 |  |  | inconclusive |
+| charts | ssim | api_full | api_all_lean | 10 | 1 | 0.936 | 0.931 | -0.004 | [-0.034, 0.02] | 0.027 |  |  | equivalent |
+| F2 (SCB) | score | api_full | api_all_lean | 4 | 1 | 0.846 | 0.883 | 0.036 | [0.002, 0.1] | 0.049 |  |  | better |
 <!-- /AUTO:e2 -->
 
 <!-- AUTO:e2_tokens -->
@@ -91,18 +91,20 @@ What the agent did instead:
 ## E3. The recovery turn under a tight output cap (API route)
 
 <!-- AUTO:e3 -->
-| arm | checkpoint_sessions | cutoff_events | next_call_ok | next_call_cut_again | sessions_ended_ok | pass_fraction | usd_per_problem |
-|---|---:|---:|---:|---:|---:|---:|---:|
-| api_cap8k | 12 | 28 | 9 | 19 | 8 | 0.461 | 2.47 |
-| api_cap8k_plain | 12 | 61 | 15 | 46 | 4 | 0.174 | 3.66 |
+| measure | n_recovery | n_plain | recovery_turn | plain_resend | diff | ci95 |
+|---|---:|---:|---|---|---|---|
+| every cut | 28 | 61 | 0.321 | 0.246 | 0.076 | [-0.187, 0.4] |
+| first cut of a chain | 28 | 61 | 0.538 | 0.348 | 0.191 | [-0.167, 0.504] |
+| sessions ended normally | 12 | 12 | 8/12 | 4/12 |  |  |
+| pass fraction (per problem) | 4 | 4 | 0.461 | 0.174 | 0.287 | [0.0, 0.62] |
 <!-- /AUTO:e3 -->
 
 ## E7. Thinking level on long sessions (plan route)
 
 <!-- AUTO:e7 -->
-| tasks | metric | base_arm | arm | n_tasks | reps | base_mean | arm_mean | diff | ci95 | base_noise |
-|---|---|---|---|---:|---:|---:|---:|---:|---|---:|
-| F2 (SCB) | score | plan_full | plan_low | 4 | 2 | 0.862 | 0.915 | 0.053 | [-0.021, 0.126] | 0.004 |
+| tasks | metric | base_arm | arm | n_tasks | reps | base_mean | arm_mean | diff | ci95 | half_width | base_noise | arm_noise | verdict |
+|---|---|---|---|---:|---:|---:|---:|---:|---|---:|---:|---:|---|
+| F2 (SCB) | score | plan_full | plan_low | 4 | 2 | 0.862 | 0.915 | 0.053 | [-0.021, 0.126] | 0.073 | 0.004 | 0.01 | inconclusive |
 <!-- /AUTO:e7 -->
 
 ## C1. Plan route vs API route, full arm
@@ -110,7 +112,7 @@ What the agent did instead:
 <!-- AUTO:c1 -->
 | tasks | n_tasks | plan_full_mean | api_full_mean | diff | ci95 | plan_usd_eq_per_run | api_usd_eq_per_run |
 |---|---:|---:|---:|---:|---|---:|---:|
-| charts | 10 | 0.715 | 0.718 | 0.003 | [-0.097, 0.09] | 1.159 | 1.112 |
+| charts | 10 | 0.728 | 0.718 | -0.01 | [-0.1, 0.075] | 1.189 | 1.112 |
 | F2 (SCB) | 4 | 0.862 | 0.846 | -0.015 | [-0.043, 0.0] | 3.57 | 3.475 |
 <!-- /AUTO:c1 -->
 
@@ -119,7 +121,7 @@ What the agent did instead:
 <!-- AUTO:spend -->
 | exp | route | cells | api_usd | plan_usd_eq |
 |---|---|---:|---:|---:|
-| E1 | plan | 60 | 0 | 78.78 |
+| E1 | plan | 61 | 0 | 80.45 |
 | E1b | plan | 4 | 0 | 3.68 |
 | E2 | api | 28 | 47.42 | 47.42 |
 | E3 | api | 8 | 24.52 | 24.52 |

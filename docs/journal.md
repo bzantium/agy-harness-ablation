@@ -91,3 +91,18 @@
   Projection at 3 repeats: API about USD 223; with E2's chart arms at 2 repeats about 202.
 - **Next:** report the checkpoint to main; repeat 2 running (E1 floor 45%, then repeat 3 after the
   2027-01-02 reset); E4 queued.
+
+## Round 4: Phase 2 experiment review E1 (2026-12-28)
+
+- **Review** (docs/reviews/E1): method, repro and scope lenses, one skeptic; 11 gaps, all 6 checked
+  ones confirmed (ledger E1-1 to E1-11).
+- **Acted:** media reads now classified (own render, diff image, target crop, input): feedback-blind
+  refuses zoomed target crops too, and on pages every derived image is a target crop. Pixel-reading
+  commands happen in every arm; refusing renders adds about 2.6 per run, hiding the target adds 9.
+  Verdict columns by the plan rule: SSIM equivalent, code-trace inconclusive (noise 0.25). E3 by its
+  own unit: per event +0.08, CI [-0.19, 0.40] (inconclusive at repeat 1); pass fraction +0.29.
+  No natural cut-off in 921 default-cap calls. SCB regrade path (archived workspaces match).
+- **Scope cuts:** pages and E1b at 1 repeat, E2 chart arms at 1 repeat, E7 at 2 repeats, xhigh
+  parked. API projection about USD 181 at the end; plan about 12 more points.
+- **Framing:** the core claim waits for E3 repeats 2 and 3 and goes to main/owner before the draft
+  (asked at the checkpoint).

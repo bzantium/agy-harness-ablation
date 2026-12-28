@@ -43,11 +43,13 @@ ARM_DEFS = {
     "api_inject_cut": {"route": "api", "hooks": dict(COMMON), "ablation": proxy("inject_cut")},
 }
 
+# rep_limit: task-name prefix -> last repeat run (scope review E1, journal round 4): pages and E1b stop
+# after repeat 1 (no arm ever rendered a page), E2's chart arms after repeat 1, E7 after repeat 2.
 EXPERIMENTS = {
-    "E1": {"tasks": F1_TASKS, "arms": ["plan_full", "plan_feedback_blind", "plan_blind"]},
-    "E1b": {"tasks": PAGES, "arms": ["plan_nobrowser"]},          # vs E1 plan_full on the pages
-    "E7": {"tasks": F2_PROBLEMS, "arms": ["plan_full", "plan_low"]},
-    "E2": {"tasks": CHARTS + F2_PROBLEMS, "arms": ["api_full", "api_all_lean"]},
+    "E1": {"tasks": F1_TASKS, "arms": ["plan_full", "plan_feedback_blind", "plan_blind"], "rep_limit": {"f1_page_": 1}},
+    "E1b": {"tasks": PAGES, "arms": ["plan_nobrowser"], "rep_limit": {"": 1}},          # vs E1 plan_full on the pages
+    "E7": {"tasks": F2_PROBLEMS, "arms": ["plan_full", "plan_low"], "rep_limit": {"": 2}},
+    "E2": {"tasks": CHARTS + F2_PROBLEMS, "arms": ["api_full", "api_all_lean"], "rep_limit": {"f1_": 1}},
     "E3": {"tasks": F2_PROBLEMS, "arms": ["api_cap8k", "api_cap8k_plain"]},
     "E4": {"tasks": ["xjq"], "arms": ["api_inject_cut"]},  # the fault map on a real task: one cut per checkpoint
 }

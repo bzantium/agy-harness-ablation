@@ -61,7 +61,11 @@ def cells(dirs, exp=None):
         else:
             s, px = d.get("stream") or {}, d.get("proxy") or {}
             kind = "chart" if r["task"].startswith("f1_chart") else "page"
-            c = {"kind": kind, "score": d.get("score") or 0.0, "ssim": (d.get("grade") or {}).get("ssim"),
+            g = d.get("grade") or {}
+            ssim = g.get("ssim", 0.0 if g.get("note") in ("no code", "no html") else None)
+            c = {"kind": kind, "score": d.get("score") or 0.0, "ssim": ssim, "status": s.get("status"),
+                 "media_names": s.get("own_media_names", []),
+                 "reads_target_pixels": s.get("cmd_reads_target_pixels", 0), "compares_in_code": s.get("cmd_compares_in_code", 0),
                  "wall_s": d.get("wall_s"), "usd_eq": s.get("usd_eq", 0), "usd": px.get("usd", 0),
                  "steps": s.get("steps", 0), "subagent_calls": s.get("subagent_calls", 0),
                  "own_media_reads": s.get("own_media_reads", 0), "target_reads": s.get("target_reads", 0),
@@ -115,11 +119,24 @@ def _cmp_rows(cs, pairs, groups):
                 if r:
                     n_rep = max((c["rep"] for c in sub if c["arm"] == arm), default=0)
                     rows.append([gname, metric, base, arm, r["n_tasks"], n_rep, r["base"], r["arm"], r["diff"],
-                                 f"[{r['lo']}, {r['hi']}]", noise(sub, base, metric)])
+                                 f"[{r['lo']}, {r['hi']}]", round((r["hi"] - r["lo"]) / 2, 3), noise(sub, base, metric),
+                                 noise(sub, arm, metric), verdict(r["lo"], r["hi"])])
     return rows
 
 
-CMP_HEADER = ["tasks", "metric", "base_arm", "arm", "n_tasks", "reps", "base_mean", "arm_mean", "diff", "ci95", "base_noise"]
+CMP_HEADER = ["tasks", "metric", "base_arm", "arm", "n_tasks", "reps", "base_mean", "arm_mean", "diff", "ci95", "half_width",
+              "base_noise", "arm_noise", "verdict"]
+MARGIN = 0.05  # plan.md decision rules: +/-0.05 visual score, +/-5 points of test pass rate
+
+
+def verdict(lo, hi, margin=MARGIN):
+    if -margin < lo and hi < margin:
+        return "equivalent"
+    if hi < 0 and (lo + hi) / 2 <= -margin:
+        return "worse"
+    if lo > 0 and (lo + hi) / 2 >= margin:
+        return "better"
+    return "inconclusive"
 
 
 def e1(dirs):
@@ -128,21 +145,74 @@ def e1(dirs):
     return CMP_HEADER, _cmp_rows(cs, pairs, [("charts", {"chart"}), ("pages", {"page"}), ("all F1", {"chart", "page"})])
 
 
+MEDIA_CLASSES = [  # by file name; hand-checked on the names in the raw files (docs/results.md "Behavior features")
+    ("diff", re.compile(r"diff|cmp|compar|overlay|residual|_vis|side|sbs", re.I)),
+    ("own_render", re.compile(r"render|^out|plot|recon|check|result|screenshot|shot|^t\.png$|final", re.I)),
+]
+
+
+def media_class(name, inputs, kind="chart"):
+    if name in inputs:
+        return "input"
+    if kind == "page":  # no page run ever rendered its page, so every derived image comes from the target
+        return "target_crop"
+    for k, rx in MEDIA_CLASSES:
+        if rx.search(name):
+            return k
+    return "target_crop"  # crops and zooms of the target (crop_*, zoom_*, target_*, page section crops)
+
+
+def task_inputs(task):
+    d = os.path.join(ROOT, "bench", "tasks", task, "repo")
+    return set(os.listdir(d)) if os.path.isdir(d) else set()
+
+
 def e1_behavior(dirs):
+    """Per run means. Reads are attempts (a refused read still counts); refused = denied by the hook."""
     cs = cells(dirs, {"E1", "E1b"})
-    header = ["arm", "kind", "runs", "looks_at_own_render", "own_media_reads", "refused_media_reads",
-              "refused_screenshots", "browser_subagent_runs", "steps", "usd_eq", "wall_s"]
+    header = ["arm", "kind", "runs", "reads_own_render", "reads_diff_image", "reads_target_crop", "refused_media_reads",
+              "cmds_reading_target_pixels", "cmds_comparing_in_code", "steps", "usd_eq"]
     rows = []
     for arm in ("plan_full", "plan_feedback_blind", "plan_blind", "plan_nobrowser"):
         for kind in ("chart", "page"):
             sub = [c for c in cs if c["arm"] == arm and c["kind"] == kind]
             if not sub:
                 continue
+            cnt = {k: 0 for k in ("own_render", "diff", "target_crop", "input")}
+            for c in sub:
+                for n in c["media_names"]:
+                    cnt[media_class(n, task_inputs(c["task"]), kind)] += 1
             m = lambda k: round(st.mean(c.get(k) or 0 for c in sub), 2)
-            rows.append([arm, kind, len(sub), sum(1 for c in sub if c["own_media_reads"] > 0),
-                         m("own_media_reads"), m("denied_media"), m("denied_screenshot"),
-                         sum(1 for c in sub if c["subagent_calls"] > 0), m("steps"), m("usd_eq"), m("wall_s")])
+            rows.append([arm, kind, len(sub), round(cnt["own_render"] / len(sub), 2), round(cnt["diff"] / len(sub), 2),
+                         round(cnt["target_crop"] / len(sub), 2), m("denied_media"), m("reads_target_pixels"),
+                         m("compares_in_code"), m("steps"), m("usd_eq")])
     return header, rows
+
+
+def e1_probes(dirs):
+    """Paired differences of the compensation counts (charts): does refusing a look raise measuring?"""
+    cs = [c for c in cells(dirs, {"E1"}) if c["kind"] == "chart"]
+    rows = []
+    for metric in ("reads_target_pixels", "compares_in_code", "steps", "usd_eq"):
+        for arm in ("plan_feedback_blind", "plan_blind"):
+            r = paired(cs, arm, "plan_full", metric)
+            if r:
+                rows.append([metric, arm, r["n_tasks"], r["base"], r["arm"], r["diff"], f"[{r['lo']}, {r['hi']}]"])
+    return ["metric", "arm_vs_plan_full", "n_tasks", "full_mean", "arm_mean", "diff", "ci95"], rows
+
+
+def agent_failures(dirs):
+    """Runs where agy itself ended in an error (timeout, retries exhausted); scored as they ended."""
+    rows = []
+    for c in cells(dirs):
+        if c["kind"] == "scb":
+            for cp in c["cps"]:
+                st_ = (cp.get("stream") or {}).get("status")
+                if st_ != "SUCCESS":
+                    rows.append([c["exp"], c["task"], c["arm"], c["rep"], f"cp{cp['cp']}", st_, cp.get("rc"), c["source"]])
+        elif c.get("status") != "SUCCESS":
+            rows.append([c["exp"], c["task"], c["arm"], c["rep"], "", c.get("status"), "", c["source"]])
+    return ["exp", "task", "arm", "rep", "checkpoint", "agy_status", "rc", "source"], sorted(rows, key=str)
 
 
 def e1b(dirs):
@@ -174,30 +244,76 @@ def e2_tokens(dirs):
     return header, rows
 
 
+def _events(cps):
+    """Cut-off events per checkpoint session: (next call usable, first cut of its chain)."""
+    out = []
+    for cp in cps:
+        fin = (cp.get("proxy") or {}).get("finish", [])
+        for i, f in enumerate(fin[:-1]):
+            if f == "MAX_TOKENS":
+                out.append((fin[i + 1] != "MAX_TOKENS", i == 0 or fin[i - 1] != "MAX_TOKENS"))
+    return out
+
+
+def _clustered(sessions_a, sessions_b, first_only=False):
+    """Bootstrap over checkpoint sessions (clusters) of P(next call usable | cut), arm a minus arm b."""
+    def rate(ss):
+        ev = [e for s_ in ss for e in s_ if (e[1] or not first_only)]
+        return sum(e[0] for e in ev) / len(ev) if ev else None
+    ra, rb = rate(sessions_a), rate(sessions_b)
+    if ra is None or rb is None:
+        return None
+    rng = random.Random(SEED)
+    boots = []
+    for _ in range(B):
+        a = rate([rng.choice(sessions_a) for _ in sessions_a]); b = rate([rng.choice(sessions_b) for _ in sessions_b])
+        if a is not None and b is not None:
+            boots.append(a - b)
+    boots.sort()
+    return round(ra, 3), round(rb, 3), round(ra - rb, 3), f"[{round(boots[int(0.025 * len(boots))], 3)}, {round(boots[int(0.975 * len(boots)) - 1], 3)}]"
+
+
 def e3(dirs):
-    """Per cut-off event (finish MAX_TOKENS) in the capped arms: what the next call did."""
+    """H4 by its own unit: per cut-off event, P(next call usable), recovery turn vs plain resend,
+    bootstrap over checkpoint sessions; plus sessions that ended normally and the pass fraction."""
     cs = cells(dirs, {"E3"})
-    header = ["arm", "checkpoint_sessions", "cutoff_events", "next_call_ok", "next_call_cut_again", "sessions_ended_ok",
-              "pass_fraction", "usd_per_problem"]
+    by = {a: [c for c in cs if c["arm"] == a] for a in ("api_cap8k", "api_cap8k_plain")}
+    if not all(by.values()):
+        return ["note"], []
+    sess = {a: [_events([cp]) for c in v for cp in c["cps"]] for a, v in by.items()}
     rows = []
-    for arm in ("api_cap8k", "api_cap8k_plain"):
-        sub = [c for c in cs if c["arm"] == arm]
-        if not sub:
-            continue
-        ev = ok = again = sess = sess_ok = 0
-        for c in sub:
-            for cp in c["cps"]:
-                sess += 1
-                fin = (cp.get("proxy") or {}).get("finish", [])
-                for i, f in enumerate(fin[:-1]):
-                    if f == "MAX_TOKENS":
-                        ev += 1
-                        ok += fin[i + 1] != "MAX_TOKENS"
-                        again += fin[i + 1] == "MAX_TOKENS"
-                sess_ok += (cp.get("stream") or {}).get("status") == "SUCCESS"
-        rows.append([arm, sess, ev, ok, again, sess_ok, round(st.mean(c["score"] for c in sub), 3),
-                     round(st.mean(c["usd"] for c in sub), 2)])
-    return header, rows
+    for label, first in (("every cut", False), ("first cut of a chain", True)):
+        r = _clustered(sess["api_cap8k"], sess["api_cap8k_plain"], first)
+        if r:
+            rows.append([label, sum(len(x) for x in sess["api_cap8k"]), sum(len(x) for x in sess["api_cap8k_plain"]), *r])
+    surv = {a: (sum((cp.get("stream") or {}).get("status") == "SUCCESS" for c in v for cp in c["cps"]),
+                sum(len(c["cps"]) for c in v)) for a, v in by.items()}
+    rows.append(["sessions ended normally", surv["api_cap8k"][1], surv["api_cap8k_plain"][1],
+                 f"{surv['api_cap8k'][0]}/{surv['api_cap8k'][1]}", f"{surv['api_cap8k_plain'][0]}/{surv['api_cap8k_plain'][1]}", "", ""])
+    r = paired(cs, "api_cap8k", "api_cap8k_plain")
+    if r:
+        rows.append(["pass fraction (per problem)", r["n_tasks"], r["n_tasks"], r["arm"], r["base"], r["diff"], f"[{r['lo']}, {r['hi']}]"])
+    return ["measure", "n_recovery", "n_plain", "recovery_turn", "plain_resend", "diff", "ci95"], rows
+
+
+def f2_problems(dirs):
+    """Per problem and checkpoint: tests passed / total, every F2 arm, one column per repeat."""
+    rows = []
+    for c in [c for c in cells(dirs, {"E2", "E3", "E4", "E7"}) if c["kind"] == "scb"]:
+        rows.append([c["exp"], c["task"], c["arm"], c["rep"], " ".join(f"{cp['passed']}/{cp['total']}" for cp in c["cps"]),
+                     round(c["score"], 3), " ".join(str(((cp.get("proxy") or {}).get("finish") or []).count("MAX_TOKENS")) for cp in c["cps"]) if c["route"] == "api" else ""])
+    return ["exp", "task", "arm", "rep", "passed_cp1_cp2_cp3", "score", "cutoffs_per_cp"], sorted(rows)
+
+
+def natural_cutoffs(dirs):
+    """Output-budget cut-offs at agy's default cap (65,536) in every API-route run that had no cap."""
+    rows = []
+    for c in cells(dirs, {"E2", "E4"}):
+        rows.append([c["exp"], c["arm"], c["calls"], c["finish"].count("MAX_TOKENS"), c["finish"].count("SAFETY")])
+    agg = {}
+    for e, a, n, m, sft in rows:
+        k = (e, a); x = agg.setdefault(k, [0, 0, 0, 0]); x[0] += 1; x[1] += n; x[2] += m; x[3] += sft
+    return ["exp", "arm", "runs", "calls", "max_tokens", "safety"], [[*k, *v] for k, v in sorted(agg.items())]
 
 
 def e7(dirs):
@@ -246,7 +362,8 @@ def failures(dirs):
     return ["source", "error"], rows
 
 
-TABLES = {"cells": cells_table, "e1": e1, "e1_behavior": e1_behavior, "e1b": e1b, "e2": e2, "e2_tokens": e2_tokens,
+TABLES = {"cells": cells_table, "e1": e1, "e1_behavior": e1_behavior, "e1_probes": e1_probes,
+          "agent_failures": agent_failures, "f2_problems": f2_problems, "natural_cutoffs": natural_cutoffs, "e1b": e1b, "e2": e2, "e2_tokens": e2_tokens,
           "e3": e3, "e7": e7, "c1": c1, "spend": spend, "failures": failures}
 
 

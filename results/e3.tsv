@@ -1,3 +1,5 @@
-arm	checkpoint_sessions	cutoff_events	next_call_ok	next_call_cut_again	sessions_ended_ok	pass_fraction	usd_per_problem
-api_cap8k	12	28	9	19	8	0.461	2.47
-api_cap8k_plain	12	61	15	46	4	0.174	3.66
+measure	n_recovery	n_plain	recovery_turn	plain_resend	diff	ci95
+every cut	28	61	0.321	0.246	0.076	[-0.187, 0.4]
+first cut of a chain	28	61	0.538	0.348	0.191	[-0.167, 0.504]
+sessions ended normally	12	12	8/12	4/12		
+pass fraction (per problem)	4	4	0.461	0.174	0.287	[0.0, 0.62]
