@@ -205,10 +205,12 @@ def a3():
 
 
 def a4():
-    """E3: what a cut-off call holds, and what the next call does after a recovery turn or a plain resend."""
+    """E3: what a cut-off call holds, and what the next call does after a recovery turn or a plain resend.
+    A cut call either spent the whole cap thinking (no output tokens) or was cut while writing
+    (output tokens but no complete text or tool call: most often a tool call cut mid-arguments)."""
     rows = []
     for arm in ("api_cap8k", "api_cap8k_plain"):
-        cut, cut_all_thought, nxt_th, nxt_ok, nxt_tool = 0, 0, [], 0, 0
+        cut, thought_only, nxt = 0, 0, []
         for t in load("cnt-E3-"):
             if arm_of(t["run"])[2] != arm:
                 continue
@@ -217,14 +219,16 @@ def a4():
                 if a["finish"] != "MAX_TOKENS":
                     continue
                 cut += 1
-                cut_all_thought += a["text_chars"] == 0 and a["n_calls_out"] == 0
-                nxt_th.append(b["thoughts"]); nxt_ok += b["finish"] != "MAX_TOKENS"; nxt_tool += b["n_calls_out"] > 0
-        ok = [c["thoughts"] for t in load("cnt-E3-") if arm_of(t["run"])[2] == arm for c in t["calls"] if c["finish"] == "STOP"]
+                thought_only += (a["out"] or 0) == 0
+                nxt.append(b)
         if cut:
-            rows.append([arm, cut, round(cut_all_thought / cut, 2), round(st.median(nxt_th)), round(nxt_ok / cut, 2),
-                         round(nxt_tool / cut, 2), round(st.median(ok)) if ok else ""])
-    return ["arm", "cut_calls", "share_cut_with_no_text_or_call", "median_thoughts_next_call", "next_call_finishes",
-            "next_call_makes_a_tool_call", "median_thoughts_uncut_calls"], rows
+            m = lambda k: round(st.median((c[k] or 0) for c in nxt))
+            rows.append([arm, cut, round(thought_only / cut, 2), m("thoughts"), m("out"),
+                         round(sum((c["out"] or 0) > 0 for c in nxt) / cut, 2),
+                         round(sum(c["finish"] != "MAX_TOKENS" for c in nxt) / cut, 2),
+                         round(sum(c["n_calls_out"] > 0 for c in nxt) / cut, 2)])
+    return ["arm", "cut_calls", "share_cut_while_thinking", "next_call_median_thoughts", "next_call_median_output",
+            "next_call_writes_output", "next_call_finishes", "next_call_makes_a_tool_call"], rows
 
 
 def a4_events():

@@ -1,0 +1,91 @@
+{
+ "round": "D1",
+ "batches": [
+  {
+   "batch": "verify:code:1",
+   "idx": [
+    0
+   ]
+  },
+  {
+   "batch": "verify:text:2",
+   "idx": [
+    1,
+    2,
+    5,
+    6,
+    7
+   ]
+  },
+  {
+   "batch": "verify:text:3",
+   "idx": [
+    9
+   ]
+  },
+  {
+   "batch": "verify:scope:4",
+   "idx": [
+    13
+   ]
+  }
+ ],
+ "verdicts": [
+  {
+   "idx": 0,
+   "real": true,
+   "severity": "high",
+   "where": "body",
+   "reason": "Confirmed from the timelines. Recomputed over cnt-E3-*-{arm}-cp*.json using the 'out' field that why.py a4() never reads. Recovery arm: 70 cut calls, only 42 have zero output tokens (60%), 27 have more than 1,000. Plain arm: 114 cut calls, 85 with zero output (75%), 25 with more than 1,000. Many large-output cuts still have text_chars 0 and no call, so a4 counts them as 'only thinking' (e.g. database_migration plain cp1 r1 2619/5381, 2873/5127; recovery cp2 r2 1030/6970). So 'about 90% held only thinking' (why_a4_cutoffs.tsv 0.88/0.92) is wrong and 'ran out while thinking' says more than the data. The 5,400 vs 8,000 median-thought figure is confounded: median total (thoughts plus out) of the next call is 8,000 in both arms; recovery next-call median out 286.5 vs 0 plain. Finish-rate gap (0.36 vs 0.21) and pass-rate result untouched, but the Why paragraph, figure alt text and core conclusion change. Re-analysis only, no new runs."
+  },
+  {
+   "idx": 1,
+   "real": true,
+   "severity": "high",
+   "where": "body",
+   "reason": "why_a1_feedback.tsv: plan_full 'looks at own image' 3.5 per run (0.35 before first draft, 0.22 followed by an edit within 3 steps). e1_behavior.tsv: plan_full chart reads_own_render 1.87, reads_diff_image 1.4 per run. The takeaway and line 167 state as fact something the data contradicts; the equivalence shows the looks were not needed for SSIM, not that none happened. Headline takeaway, so body."
+  },
+  {
+   "idx": 2,
+   "real": true,
+   "severity": "medium",
+   "where": "body",
+   "reason": "Line 248 'At default settings nothing I removed mattered' breaks owner condition (a) in brief.md Gate A 2026-12-29 ('never no effect'). results.md labels E7 plan_low (+0.053, CI [-0.021, 0.126]) and E1 blind SSIM (-0.086, CI [-0.277, 0.024]) inconclusive. Line 88 is defensible as a description of the figure. Closing sentence is the core conclusion, so body; headline recovery-turn finding does not depend on it, so medium."
+  },
+  {
+   "idx": 5,
+   "real": true,
+   "severity": "medium",
+   "where": "repo",
+   "reason": "Partly real. Brief and plan scope E7 as short and A1-A4 have no E7 mechanism, so a missing Why was planned. But the intro (lines 25-28) promises a 'then why' for every part, and the section never says the E7 runs were on the plan route at agy's default cap with 2 repeats. 'Per problem' vs the figure's 'per run' is a small mismatch. Fix is one clause (cap, repeats, unit, 'no mechanism examined' or soften the intro)."
+  },
+  {
+   "idx": 6,
+   "real": true,
+   "severity": "low",
+   "where": "repo",
+   "reason": "Mostly refuted. The takeaway already says 'In an earlier study', line 208 says 'An earlier study of mine', line 216 admits Gemini executed no planted request without the rule, and the 21 of 21 and 4 of 4 counts sit next to the hook claim. Linking the private guardrails repo is ruled out by owner decision 2 (brief.md Gate A 2026-12-28). What remains is a pointer to this repo's docs/guardrails_summary.md."
+  },
+  {
+   "idx": 7,
+   "real": true,
+   "severity": "low",
+   "where": "repo",
+   "reason": "Confound refuted by the code: bench/proxy/rewrite_proxy.py plain_resend only strips agy's 'Error: A response attempt was...' user turn; agy still issues and counts its own retries in both arms, so retry budget and exhaustion behavior are identical by construction, and the cut response is discarded in both. Left: one sentence saying so, plus a per-arm count of exhausted retries in the repo."
+  },
+  {
+   "idx": 9,
+   "real": true,
+   "severity": "low",
+   "where": "repo",
+   "reason": "Partly real. Lines 25-28 'in order of how much they turned out to matter' is false and needs rewording (one sentence). Reordering does not hold: brief.md Reframe sets the order E2, E3, E7 (short), E1, rules, and the draft follows it; moving sections would undo an owner decision. The brief's Flow and Structure-table lines still name 'the parts that let Gemini see' as the turn and are stale against the reframe; fix in repo docs."
+  },
+  {
+   "idx": 13,
+   "real": true,
+   "severity": "medium",
+   "where": "body",
+   "reason": "brief.md Reframe: 'pages a one-line limitation, no rerun'; plan.md line 134 agrees, yet plan.md line 128 still has A3 serving 'why section, para 4'. The post covers pages in three places: lines 72-73 (third task family, explained later), 199-203 (five lines on the cause, ending in the guess 'likely because the refusal read as no browser at all'), 230-232 (that guess turned into a harness-builder lesson in the conclusion). Says more than the data and goes past what the owner approved. Side question to park, so medium; body because a conclusion sentence changes."
+  }
+ ]
+}

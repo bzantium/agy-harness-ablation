@@ -1,3 +1,3 @@
-arm	cut_calls	share_cut_with_no_text_or_call	median_thoughts_next_call	next_call_finishes	next_call_makes_a_tool_call	median_thoughts_uncut_calls
-api_cap8k	64	0.88	5400	0.36	0.44	312
-api_cap8k_plain	100	0.92	8000	0.21	0.28	206
+arm	cut_calls	share_cut_while_thinking	next_call_median_thoughts	next_call_median_output	next_call_writes_output	next_call_finishes	next_call_makes_a_tool_call
+api_cap8k	64	0.58	5400	286	0.59	0.36	0.44
+api_cap8k_plain	100	0.76	8000	0	0.41	0.21	0.28
