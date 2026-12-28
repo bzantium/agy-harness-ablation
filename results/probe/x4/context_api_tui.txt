@@ -1,0 +1,14 @@
+? for shortcutsGemini 4 Neon · high
+? for shortcutsGemini 4 Neon · high/
+Auto-compact at 512.0k tokens
+Free space: 512.0k (100.0%)
+Gemini 4 Neon (High) · 0/512.0k tokens (0.0%)
+Gemini 4 Neon · high
+esc to cancelGemini 4 Neon · high
+esc to cancelGemini 4 Neon · high[0 q
+▀▀▀▀▀▀       Gemini API key
+▀▀▀▀▀▀▀▀      Gemini 4 Neon (High)
+▄▀▀▄        Antigravity CLI 1.6.4
+◉ Agent responses: 0 tokens (0.0%)
+◉ Tool calls: 0 tokens (0.0%)
+◉ User messages: 0 tokens (0.0%)

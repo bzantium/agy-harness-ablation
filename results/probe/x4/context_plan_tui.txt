@@ -1,0 +1,17 @@
+? for shortcutsauto · Gemini Neon · high
+? for shortcutsauto · Gemini Neon · high/
+Auto-compact at 512.0k tokens (server default)
+Free space: 512.0k (100.0%)
+Gemini Neon (High) · 0/512.0k tokens (0.0%)
+To override, set AGY_CLI_AUTO_COMPACT_OVERRIDE (e.g. 800000, 800K, 80%)
+auto · Gemini Neon · high
+esc to cancelauto · Gemini Neon · high
+esc to cancelauto · Gemini Neon · high[0 q────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+↑/↓ Navigate · enter ConfirmGemini Neon · highauto · [0 q
+┃ Introducing Gemini Helium
+┃ The next evolution of Gemini models for efficient, fast tasks.
+▀▀▀▀▀▀▀▀      Gemini Neon (High)
+▄▀▀▄        Antigravity CLI 1.6.4
+◉ Agent responses: 0 tokens (0.0%)
+◉ Tool calls: 0 tokens (0.0%)
+◉ User messages: 0 tokens (0.0%)

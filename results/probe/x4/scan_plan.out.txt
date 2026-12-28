@@ -1,0 +1,10 @@
+sessions 156 pairs 3581 drops 0
+(155788, 50, 'cnt-E1-f1_chart_scatter_17-plan_blind-r1-1798435465')
+(147463, 31, 'cnt-E1-f1_page_1565-plan_blind-r1-1798450937')
+(145856, 32, 'cnt-E1-f1_page_13302-plan_blind-r1-1798448089')
+(145752, 42, 'cnt-E1-f1_chart_scatter_17-plan_blind-r2-1798456635')
+(140850, 47, 'cnt-E1-f1_chart_scatter_17-plan_blind-r3-1798471382')
+(131903, 33, 'cnt-E1-f1_chart_violin_16-plan_blind-r1-1798443059')
+(130145, 43, 'cnt-E1-f1_chart_radar_14-plan_blind-r3-1798483179')
+(129701, 32, 'cnt-E7-database_migration-plan_full-cp3-r1-1798442756')
+longest [(155788, 50, 'cnt-E1-f1_chart_scatter_17-plan_blind-r1-1798435465'), (122662, 49, 'cnt-E1-f1_chart_scatter_17-plan_feedback_blind-r1-1798437087'), (118759, 49, 'cnt-E1-f1_chart_scatter_17-plan_full-r3-1798472330'), (111234, 49, 'cnt-E1-f1_chart_scatter_17-plan_feedback_blind-r3-1798473096'), (140850, 47, 'cnt-E1-f1_chart_scatter_17-plan_blind-r3-1798471382')]

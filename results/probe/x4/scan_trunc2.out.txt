@@ -1,0 +1,6 @@
+truncated outputs 61 in runs 33 Counter({'calls_plan': 3257, 'calls_api': 1903, 'plan': 61})
+smallest truncated originals [(10470, 648, 10237), (10614, 798, 10238), (10668, 850, 10237), (10797, 977, 10237), (10871, 1051, 10238)]
+largest [(33048, 23226, 10239), (38705, 28883, 10240), (39967, 30145, 10239), (41687, 31863, 10240), (97209, 87385, 10240)]
+kept bytes (orig-cut): [9816, 9818, 9820, 9822, 9823, 9824]
+max untruncated output bytes by tool {'run_command': 9930, 'read_file': 24, 'update_steps': 2, 'manage_task': 1326}
+Counter({'E1': 33})

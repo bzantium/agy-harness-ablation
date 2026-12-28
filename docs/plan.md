@@ -149,3 +149,70 @@ rerun not approved: E1-12 closes as a stated limitation.
 | C3 | done (tests/test_rewrite.py); method note |
 | E7 | done, 2 repeats; xhigh parked |
 | A1, A2, A4 | done (analysis/why.py) |
+
+# Round 2 design (Phase 1 again, owner 2026-12-29: Gate B not accepted)
+
+Why: the first design spent about 60% of runs on charts, tested the loop only under an 8K cap
+(0 natural cut-offs in 1,311 default-cap calls), and had 4 coding problems x 2 repeats. The topic
+is which parts of agy's harness carry Gemini, so the new runs are long coding sessions only.
+
+## Zero-cost evidence gathered first (journal round 8)
+
+- Real failure rates on agy's API route, 2,559 calls: 0 HTTP 429/503, 0 real 500, 0 empty or
+  malformed responses, 0 SAFETY, 0 MAX_TOKENS at the default cap. One upstream disconnect became a
+  500 in our proxy and agy ended the session (1 in 132 sessions; proxy fix: return 503).
+- Terminal-Bench (the comparison post's 6 tasks, agy on the plan route): SAFETY blocks in 3 of 18
+  runs (interleaved-vigenere, html-js-filter for Claude Code), single responses of 72K to 83K output
+  tokens on session-window-debug. On the API route's 65,536 cap these become natural cut-offs.
+- Context management (results/probe/x4): agy cuts run_command output above about 10 KB from the
+  middle (pointer to the full file), and compacts history into a summary above 512K tokens
+  (`AGY_CLI_AUTO_COMPACT_OVERRIDE`; one probe confirmed the summary replaces tool outputs). In our
+  runs: 0 compactions (largest prompt 156K), 61 truncations, all in E1 blind runs.
+- Variance: SCB first-3-checkpoint scores sit near the ceiling (full arm 0.66 to 0.99,
+  within-problem repeat sd 0.04); more checkpoints per session are needed, not only more problems.
+
+## Tasks
+
+- **F2 (SlopCodeBench, 10 problems, checkpoints 1 to 4, one session per checkpoint):** l2m, xjq,
+  mvvault, database_migration, cfgpipe, forge, migrate_configs, env_manager, etl_pipeline, recli (H).
+  About USD 1.15 per checkpoint on the API route at high (E2), so about 4.6 per run.
+- **F3 (Terminal-Bench 4.1.0, the comparison post's 6 tasks, same pins):** API route at the default
+  cap, harbor on local Docker with host networking for builds and trials (as in the comparison
+  post; no daemon change). About USD 2.3 per run (list price from that post), about 12 min.
+- Charts and pages: no new runs. E1 stays as one short row; E2, E3 and E7 become pilots in the repo.
+
+## Experiments (arms named by the part they remove)
+
+| id | part | arms | tasks x repeats | decision rule (pre-registered) | expected precision | API USD | plan pts |
+|---|---|---|---|---|---|---:|---:|
+| X1 | prompt ballast: IDE prompt sections, tool text, multi-agent tools | full, lean (E2 rewrite) | F2 10 x 1; F3 6 x 2 | F2 equivalent if the 95% CI of the paired mean difference lies in +/-0.05; worse if CI below 0 and diff <= -0.05; else inconclusive. F3 descriptive (cost, events) | F2 half-width about 0.04 (sd of paired diff about 0.06, estimate) | 143 | 0 |
+| X2 | loop: recovery turn after a failed response, in real use | full (X1 full + 1 rep), recovery stripped (plain resend, C3-tested rewrite) | F3 6 x 3 | per natural event: next attempt usable, run survives; a claim about real use only if each arm has >= 10 natural events and the per-event CI excludes 0; otherwise report event rates per 100 calls and keep the claim to tight budgets | depends on event count (estimate 5 to 20 per arm) | 55 | 0 |
+| X3 | loop vs output budget | recovery vs plain at 16K and 32K caps (8K = E3, default = X1) | F2 original 4 x cp1-3 x 2 | curve of cut-off rate and pass-fraction gap by cap; the plain arm runs at a cap only if the recovery arm's cut rate there is >= 5% of calls | per-cap pass gap half-width about 0.25 (E3-like) | 56 to 112 | 0 |
+| X4 | context management (output cut at 10 KB, compaction at 512K) | measure in every X1, X2, X5 session; ablate (proxy restores full output, or compaction off) only if a mechanism fires in >= 10% of sessions | from X1, X2, X5 | as X1 | | 0 (round 2 within cap if it fires) | 0 |
+| X5 | thinking level (agy's default high vs low) | plan route high, low | F2 10 x 2 | as X1 | half-width about 0.05 | 0 | about 16 |
+| C1 | route check | X5 high vs X1 full | F2 10 | method note | | 0 | 0 |
+| C3 | rewrite fidelity | unit tests for every rewrite (lean, plain resend, caps, any X4 rewrite) | | must pass before counted runs | | 0 | 0 |
+
+Repeats: F2 within-problem sd is 0.04 at full, so problems buy more precision than repeats; one
+repeat per problem for X1 and two for X5 (low was noisier, sd 0.12). F3 is binary per run with
+repeat noise explaining about half the variance, so it carries events and cost, not score tests.
+
+Budget: X1 143 + X2 55 + X3 56 to 112 = 254 to 310, plus about 15% contingency, about USD 300 new.
+Spent USD 140.59, so the cap rises from 240 to 450 (stop at about 440). Priority if spend runs
+ahead: X1, then X2, then X3 (16K only). Plan bucket: about 16 points (55% now, resets 2027-01-02;
+hard stop 25%). Wall time: about 35 h on the API lane (serial), about 12 h on the plan lane.
+
+## What each result changes in the post
+
+- X1 equivalent: "the IDE manual and multi-agent tools are ballast for Gemini, within +/-0.05";
+  not equivalent: which of prompt or tools (split in round 2) becomes the story.
+- X2 enough events and a clear per-event gain: "the loop's recovery carries real sessions";
+  otherwise: "it rarely fires (rate per 100 calls on real tasks) and matters once the budget is tight".
+- X3: the cap where cut-offs and the recovery gap appear (practical guidance for builders).
+- X4: how often agy's context management acts in long sessions; ablated only if it acts.
+- X5 equivalent: thinking low is a 4x cheaper setting with no detectable loss on these tasks.
+
+## Existing sections
+
+E1 one row; E2, E3, E7 replaced by X1, X3, X5 (pilots in the repo); pages one line. Title until the
+results: "Taking Apart Google's Agent Harness, One Part at a Time"; stronger only if X1 and X2 hold.
