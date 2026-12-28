@@ -99,6 +99,11 @@ What the agent did instead:
 | pass fraction (per problem) | 4 | 4 | 0.571 | 0.296 | 0.275 | [0.009, 0.541] |
 <!-- /AUTO:e3 -->
 
+The 24 sessions per arm are not independent: a problem's three checkpoints share one workspace.
+Most of the pass-fraction gap is three of the eight plain-resend runs (database_migration r1, mvvault
+r1 and r2) that stalled at checkpoint 1 (0 or 1 of 37 to 39 tests) and carried the broken workspace
+into checkpoints 2 and 3; the recovery arm passed 35 to 39 at checkpoint 1 in those runs (f2_problems.tsv).
+
 ## E7. Thinking level on long sessions (plan route)
 
 <!-- AUTO:e7 -->
