@@ -1,5 +1,5 @@
 measure	n_recovery	n_plain	recovery_turn	plain_resend	diff	ci95
-every cut	28	61	0.321	0.246	0.076	[-0.187, 0.4]
-first cut of a chain	28	61	0.538	0.348	0.191	[-0.167, 0.504]
-sessions ended normally	12	12	8/12	4/12		
-pass fraction (per problem)	4	4	0.461	0.174	0.287	[0.0, 0.62]
+every cut	64	100	0.359	0.21	0.149	[-0.023, 0.325]
+first cut of a chain	64	100	0.448	0.314	0.134	[-0.079, 0.358]
+sessions ended normally	24	24	18/24	10/24		
+pass fraction (per problem)	4	4	0.571	0.296	0.275	[0.009, 0.541]

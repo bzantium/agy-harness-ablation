@@ -1,0 +1,3 @@
+arm	runs	tool_calls	calls_to_tools_lean_removes	tool_mix
+api_full	35	707	0	run_command:514 read_file:84 edit_file:55 write_file:40 update_steps:14
+api_all_lean	34	658	0	run_command:492 read_file:87 edit_file:50 write_file:19 manage_task:7 update_steps:3

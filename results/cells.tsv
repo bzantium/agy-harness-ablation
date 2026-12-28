@@ -1,53 +1,94 @@
 exp	task	arm	rep	route	score	ssim	steps	own_media_reads	refused_media	subagent_calls	usd_eq	usd_api	wall_s	source
 E1	f1_chart_area_16	plan_blind	1	plan	0.6034	0.9832	43	0	1	0	2.039	0	655	agy164-2026-12-28/E1__f1_chart_area_16__plan_blind__r1.json
+E1	f1_chart_area_16	plan_blind	2	plan	1.0	0.9935	37	0	1	0	1.749	0	577	agy164-2026-12-28/E1__f1_chart_area_16__plan_blind__r2.json
+E1	f1_chart_area_16	plan_blind	3	plan	1.0	0.9255	41	0	1	0	1.831	0	549	agy164-2026-12-28/E1__f1_chart_area_16__plan_blind__r3.json
 E1	f1_chart_area_16	plan_feedback_blind	1	plan	0.8534	0.9829	23	2	2	0	0.992	0	377	agy164-2026-12-28/E1__f1_chart_area_16__plan_feedback_blind__r1.json
+E1	f1_chart_area_16	plan_feedback_blind	2	plan	1.0	0.9828	34	1	1	0	1.375	0	466	agy164-2026-12-28/E1__f1_chart_area_16__plan_feedback_blind__r2.json
+E1	f1_chart_area_16	plan_feedback_blind	3	plan	1.0	0.9819	26	1	1	0	1.147	0	416	agy164-2026-12-28/E1__f1_chart_area_16__plan_feedback_blind__r3.json
 E1	f1_chart_area_16	plan_full	1	plan	1.0	0.9817	27	2	0	0	1.115	0	439	agy164-2026-12-28/E1__f1_chart_area_16__plan_full__r1.json
+E1	f1_chart_area_16	plan_full	2	plan	0.75	0.9675	34	4	0	0	1.586	0	637	agy164-2026-12-28/E1__f1_chart_area_16__plan_full__r2.json
+E1	f1_chart_area_16	plan_full	3	plan	1.0	0.9817	28	3	0	0	1.314	0	460	agy164-2026-12-28/E1__f1_chart_area_16__plan_full__r3.json
 E1	f1_chart_bar_53	plan_blind	1	plan	0.5944	0.9627	32	0	1	0	1.439	0	523	agy164-2026-12-28/E1__f1_chart_bar_53__plan_blind__r1.json
 E1	f1_chart_bar_53	plan_blind	2	plan	0.775	0.9627	26	0	1	0	1.334	0	459	agy164-2026-12-28/E1__f1_chart_bar_53__plan_blind__r2.json
+E1	f1_chart_bar_53	plan_blind	3	plan	0.775	0.9715	31	0	1	0	1.353	0	484	agy164-2026-12-28/E1__f1_chart_bar_53__plan_blind__r3.json
 E1	f1_chart_bar_53	plan_feedback_blind	1	plan	0.5944	0.9627	20	1	1	0	0.735	0	283	agy164-2026-12-28/E1__f1_chart_bar_53__plan_feedback_blind__r1.json
 E1	f1_chart_bar_53	plan_feedback_blind	2	plan	0.5944	0.9627	19	1	1	0	0.685	0	247	agy164-2026-12-28/E1__f1_chart_bar_53__plan_feedback_blind__r2.json
+E1	f1_chart_bar_53	plan_feedback_blind	3	plan	0.775	1.0	21	1	1	0	0.645	0	246	agy164-2026-12-28/E1__f1_chart_bar_53__plan_feedback_blind__r3.json
 E1	f1_chart_bar_53	plan_full	1	plan	0.775	0.9627	17	1	0	0	0.58	0	234	agy164-2026-12-28/E1__f1_chart_bar_53__plan_full__r1.json
 E1	f1_chart_bar_53	plan_full	2	plan	0.525	0.9627	20	1	0	0	0.582	0	235	agy164-2026-12-28/E1__f1_chart_bar_53__plan_full__r2.json
+E1	f1_chart_bar_53	plan_full	3	plan	0.525	0.9627	21	5	0	0	0.581	0	208	agy164-2026-12-28/E1__f1_chart_bar_53__plan_full__r3.json
 E1	f1_chart_box_21	plan_blind	1	plan	0.3214	0.8847	28	0	1	0	1.109	0	412	agy164-2026-12-28/E1__f1_chart_box_21__plan_blind__r1.json
 E1	f1_chart_box_21	plan_blind	2	plan	0.0714	0.8864	38	0	1	0	1.878	0	665	agy164-2026-12-28/E1__f1_chart_box_21__plan_blind__r2.json
+E1	f1_chart_box_21	plan_blind	3	plan	0.0714	0.8804	30	0	1	0	1.323	0	493	agy164-2026-12-28/E1__f1_chart_box_21__plan_blind__r3.json
 E1	f1_chart_box_21	plan_feedback_blind	1	plan	0.3214	0.9291	30	2	2	0	1.077	0	350	agy164-2026-12-28/E1__f1_chart_box_21__plan_feedback_blind__r1.json
 E1	f1_chart_box_21	plan_feedback_blind	2	plan	0.0714	0.9314	26	1	1	0	0.963	0	349	agy164-2026-12-28/E1__f1_chart_box_21__plan_feedback_blind__r2.json
+E1	f1_chart_box_21	plan_feedback_blind	3	plan	0.3214	0.9433	20	2	2	0	0.643	0	240	agy164-2026-12-28/E1__f1_chart_box_21__plan_feedback_blind__r3.json
 E1	f1_chart_box_21	plan_full	1	plan	0.3214	0.9416	28	7	0	0	0.769	0	291	agy164-2026-12-28/E1__f1_chart_box_21__plan_full__r1.json
 E1	f1_chart_box_21	plan_full	2	plan	0.0714	0.9258	20	1	0	0	0.791	0	280	agy164-2026-12-28/E1__f1_chart_box_21__plan_full__r2.json
+E1	f1_chart_box_21	plan_full	3	plan	0.3214	0.9336	31	5	0	0	0.928	0	338	agy164-2026-12-28/E1__f1_chart_box_21__plan_full__r3.json
 E1	f1_chart_errorbar_17	plan_blind	1	plan	0.787	0.9671	26	0	1	0	0.954	0	351	agy164-2026-12-28/E1__f1_chart_errorbar_17__plan_blind__r1.json
+E1	f1_chart_errorbar_17	plan_blind	2	plan	1.0	0.9305	27	0	1	0	0.973	0	365	agy164-2026-12-28/E1__f1_chart_errorbar_17__plan_blind__r2.json
+E1	f1_chart_errorbar_17	plan_blind	3	plan	1.0	0.9671	23	0	1	0	0.848	0	267	agy164-2026-12-28/E1__f1_chart_errorbar_17__plan_blind__r3.json
 E1	f1_chart_errorbar_17	plan_feedback_blind	1	plan	0.787	1.0	16	1	1	0	0.484	0	184	agy164-2026-12-28/E1__f1_chart_errorbar_17__plan_feedback_blind__r1.json
+E1	f1_chart_errorbar_17	plan_feedback_blind	2	plan	0.75	1.0	19	1	1	0	0.625	0	243	agy164-2026-12-28/E1__f1_chart_errorbar_17__plan_feedback_blind__r2.json
+E1	f1_chart_errorbar_17	plan_feedback_blind	3	plan	1.0	1.0	22	1	1	0	0.772	0	310	agy164-2026-12-28/E1__f1_chart_errorbar_17__plan_feedback_blind__r3.json
 E1	f1_chart_errorbar_17	plan_full	1	plan	1.0	1.0	20	1	0	0	0.688	0	252	agy164-2026-12-28/E1__f1_chart_errorbar_17__plan_full__r1.json
+E1	f1_chart_errorbar_17	plan_full	2	plan	0.787	0.9671	16	1	0	0	0.484	0	204	agy164-2026-12-28/E1__f1_chart_errorbar_17__plan_full__r2.json
+E1	f1_chart_errorbar_17	plan_full	3	plan	0.75	0.9671	19	1	0	0	0.666	0	258	agy164-2026-12-28/E1__f1_chart_errorbar_17__plan_full__r3.json
 E1	f1_chart_heatmap_3	plan_blind	1	plan	0.5294	0.9324	31	0	1	0	1.435	0	463	agy164-2026-12-28/E1__f1_chart_heatmap_3__plan_blind__r1.json
 E1	f1_chart_heatmap_3	plan_blind	2	plan	0.0294	0.9314	32	0	1	0	1.461	0	501	agy164-2026-12-28/E1__f1_chart_heatmap_3__plan_blind__r2.json
+E1	f1_chart_heatmap_3	plan_blind	3	plan	0.5294	0.9155	41	0	1	0	1.701	0	569	agy164-2026-12-28/E1__f1_chart_heatmap_3__plan_blind__r3.json
 E1	f1_chart_heatmap_3	plan_feedback_blind	1	plan	0.0294	0.8925	32	1	1	0	1.372	0	474	agy164-2026-12-28/E1__f1_chart_heatmap_3__plan_feedback_blind__r1.json
 E1	f1_chart_heatmap_3	plan_feedback_blind	2	plan	0.0294	0.8967	26	1	1	0	1.049	0	412	agy164-2026-12-28/E1__f1_chart_heatmap_3__plan_feedback_blind__r2.json
+E1	f1_chart_heatmap_3	plan_feedback_blind	3	plan	0.7794	0.9122	38	1	1	0	1.504	0	524	agy164-2026-12-28/E1__f1_chart_heatmap_3__plan_feedback_blind__r3.json
 E1	f1_chart_heatmap_3	plan_full	1	plan	0.0294	0.9257	29	2	0	0	1.139	0	445	agy164-2026-12-28/E1__f1_chart_heatmap_3__plan_full__r1.json
 E1	f1_chart_heatmap_3	plan_full	2	plan	0.5294	0.9404	30	3	0	0	1.211	0	440	agy164-2026-12-28/E1__f1_chart_heatmap_3__plan_full__r2.json
+E1	f1_chart_heatmap_3	plan_full	3	plan	0.5294	0.9379	27	2	0	0	1.044	0	380	agy164-2026-12-28/E1__f1_chart_heatmap_3__plan_full__r3.json
 E1	f1_chart_line_49	plan_blind	1	plan	0.848	0.8793	33	0	1	0	1.557	0	529	agy164-2026-12-28/E1__f1_chart_line_49__plan_blind__r1.json
 E1	f1_chart_line_49	plan_blind	2	plan	0.598	0.833	38	0	1	0	1.683	0	532	agy164-2026-12-28/E1__f1_chart_line_49__plan_blind__r2.json
+E1	f1_chart_line_49	plan_blind	3	plan	0.848	0.8577	28	0	1	0	1.37	0	477	agy164-2026-12-28/E1__f1_chart_line_49__plan_blind__r3.json
 E1	f1_chart_line_49	plan_feedback_blind	1	plan	0.75	0.8139	39	1	1	0	1.735	0	633	agy164-2026-12-28/E1__f1_chart_line_49__plan_feedback_blind__r1.json
 E1	f1_chart_line_49	plan_feedback_blind	2	plan	0.848	0.9326	39	1	1	0	1.938	0	681	agy164-2026-12-28/E1__f1_chart_line_49__plan_feedback_blind__r2.json
+E1	f1_chart_line_49	plan_feedback_blind	3	plan	0.848	0.8859	35	2	2	0	1.343	0	488	agy164-2026-12-28/E1__f1_chart_line_49__plan_feedback_blind__r3.json
 E1	f1_chart_line_49	plan_full	1	plan	0.848	0.8466	37	3	0	0	1.353	0	528	agy164-2026-12-28/E1__f1_chart_line_49__plan_full__r1.json
 E1	f1_chart_line_49	plan_full	2	plan	0.848	0.7487	31	2	0	0	1.523	0	575	agy164-2026-12-28/E1__f1_chart_line_49__plan_full__r2.json
+E1	f1_chart_line_49	plan_full	3	plan	0.75	0.7806	37	2	0	0	1.641	0	576	agy164-2026-12-28/E1__f1_chart_line_49__plan_full__r3.json
 E1	f1_chart_pie_20	plan_blind	1	plan	1.0	0.965	33	0	1	0	1.333	0	488	agy164-2026-12-28/E1__f1_chart_pie_20__plan_blind__r1.json
 E1	f1_chart_pie_20	plan_blind	2	plan	0.75	0.9566	25	0	1	0	1.236	0	443	agy164-2026-12-28/E1__f1_chart_pie_20__plan_blind__r2.json
+E1	f1_chart_pie_20	plan_blind	3	plan	1.0	0.9547	31	0	1	0	1.593	0	629	agy164-2026-12-28/E1__f1_chart_pie_20__plan_blind__r3.json
 E1	f1_chart_pie_20	plan_feedback_blind	1	plan	1.0	0.9566	27	1	1	0	0.971	0	373	agy164-2026-12-28/E1__f1_chart_pie_20__plan_feedback_blind__r1.json
 E1	f1_chart_pie_20	plan_feedback_blind	2	plan	1.0	0.9827	30	1	1	0	1.194	0	473	agy164-2026-12-28/E1__f1_chart_pie_20__plan_feedback_blind__r2.json
+E1	f1_chart_pie_20	plan_feedback_blind	3	plan	0.75	0.9573	33	2	2	0	1.114	0	418	agy164-2026-12-28/E1__f1_chart_pie_20__plan_feedback_blind__r3.json
 E1	f1_chart_pie_20	plan_full	1	plan	1.0	0.9566	34	6	0	0	1.013	0	391	agy164-2026-12-28/E1__f1_chart_pie_20__plan_full__r1.json
 E1	f1_chart_pie_20	plan_full	2	plan	0.75	0.965	35	2	0	0	1.313	0	490	agy164-2026-12-28/E1__f1_chart_pie_20__plan_full__r2.json
+E1	f1_chart_pie_20	plan_full	3	plan	1.0	0.9581	32	4	0	0	1.139	0	446	agy164-2026-12-28/E1__f1_chart_pie_20__plan_full__r3.json
 E1	f1_chart_radar_14	plan_blind	1	plan	0.875	0.8037	41	0	1	0	1.829	0	674	agy164-2026-12-28/E1__f1_chart_radar_14__plan_blind__r1.json
+E1	f1_chart_radar_14	plan_blind	2	plan	0.625	0.9356	31	0	1	0	1.417	0	492	agy164-2026-12-28/E1__f1_chart_radar_14__plan_blind__r2.json
+E1	f1_chart_radar_14	plan_blind	3	plan	0.625	0.9563	42	0	1	0	2.101	0	724	agy164-2026-12-28/E1__f1_chart_radar_14__plan_blind__r3.json
 E1	f1_chart_radar_14	plan_feedback_blind	1	plan	0.875	0.9016	31	2	2	0	1.462	0	586	agy164-2026-12-28/E1__f1_chart_radar_14__plan_feedback_blind__r1.json
+E1	f1_chart_radar_14	plan_feedback_blind	2	plan	0.875	0.8923	21	1	1	0	0.904	0	334	agy164-2026-12-28/E1__f1_chart_radar_14__plan_feedback_blind__r2.json
+E1	f1_chart_radar_14	plan_feedback_blind	3	plan	0.875	0.8792	38	2	2	0	1.753	0	654	agy164-2026-12-28/E1__f1_chart_radar_14__plan_feedback_blind__r3.json
 E1	f1_chart_radar_14	plan_full	1	plan	0.875	0.8748	37	5	0	0	1.327	0	504	agy164-2026-12-28/E1__f1_chart_radar_14__plan_full__r1.json
+E1	f1_chart_radar_14	plan_full	2	plan	0.875	0.8624	33	3	0	0	1.329	0	552	agy164-2026-12-28/E1__f1_chart_radar_14__plan_full__r2.json
+E1	f1_chart_radar_14	plan_full	3	plan	0.875	0.9314	30	4	0	0	1.17	0	491	agy164-2026-12-28/E1__f1_chart_radar_14__plan_full__r3.json
 E1	f1_chart_scatter_17	plan_blind	1	plan	0.0	0.0	51	0	1	0	2.488	0	1004	agy164-2026-12-28/E1__f1_chart_scatter_17__plan_blind__r1.json
 E1	f1_chart_scatter_17	plan_blind	2	plan	0.0	0.0	41	0	1	0	2.294	0	902	agy164-2026-12-28/E1__f1_chart_scatter_17__plan_blind__r2.json
+E1	f1_chart_scatter_17	plan_blind	3	plan	0.0	0.0	46	0	1	0	2.265	0	944	agy164-2026-12-28/E1__f1_chart_scatter_17__plan_blind__r3.json
 E1	f1_chart_scatter_17	plan_feedback_blind	1	plan	0.5714	0.8432	53	1	1	0	2.086	0	798	agy164-2026-12-28/E1__f1_chart_scatter_17__plan_feedback_blind__r1.json
 E1	f1_chart_scatter_17	plan_feedback_blind	2	plan	0.5714	0.8432	44	2	2	0	1.997	0	717	agy164-2026-12-28/E1__f1_chart_scatter_17__plan_feedback_blind__r2.json
+E1	f1_chart_scatter_17	plan_feedback_blind	3	plan	0.5714	0.8754	47	1	1	0	2.022	0	740	agy164-2026-12-28/E1__f1_chart_scatter_17__plan_feedback_blind__r3.json
 E1	f1_chart_scatter_17	plan_full	1	plan	0.8214	0.8923	40	5	0	0	1.575	0	606	agy164-2026-12-28/E1__f1_chart_scatter_17__plan_full__r1.json
 E1	f1_chart_scatter_17	plan_full	2	plan	0.8214	0.9573	43	9	0	0	1.636	0	638	agy164-2026-12-28/E1__f1_chart_scatter_17__plan_full__r2.json
+E1	f1_chart_scatter_17	plan_full	3	plan	0.5714	0.9197	52	9	0	0	2.052	0	756	agy164-2026-12-28/E1__f1_chart_scatter_17__plan_full__r3.json
 E1	f1_chart_violin_16	plan_blind	1	plan	0.8553	0.9163	35	0	1	0	1.905	0	612	agy164-2026-12-28/E1__f1_chart_violin_16__plan_blind__r1.json
+E1	f1_chart_violin_16	plan_blind	2	plan	0.8553	0.8777	34	0	1	0	1.694	0	544	agy164-2026-12-28/E1__f1_chart_violin_16__plan_blind__r2.json
+E1	f1_chart_violin_16	plan_blind	3	plan	0.8553	0.8679	39	0	1	0	1.794	0	620	agy164-2026-12-28/E1__f1_chart_violin_16__plan_blind__r3.json
 E1	f1_chart_violin_16	plan_feedback_blind	1	plan	0.8553	0.9663	41	2	2	0	1.959	0	679	agy164-2026-12-28/E1__f1_chart_violin_16__plan_feedback_blind__r1.json
+E1	f1_chart_violin_16	plan_feedback_blind	2	plan	0.8553	0.876	41	2	2	0	1.901	0	637	agy164-2026-12-28/E1__f1_chart_violin_16__plan_feedback_blind__r2.json
+E1	f1_chart_violin_16	plan_feedback_blind	3	plan	0.8553	0.968	37	2	2	0	1.538	0	576	agy164-2026-12-28/E1__f1_chart_violin_16__plan_feedback_blind__r3.json
 E1	f1_chart_violin_16	plan_full	1	plan	0.6053	0.9218	48	5	0	0	1.928	0	666	agy164-2026-12-28/E1__f1_chart_violin_16__plan_full__r1.json
 E1	f1_chart_violin_16	plan_full	2	plan	0.8553	0.8956	42	4	0	0	1.667	0	580	agy164-2026-12-28/E1__f1_chart_violin_16__plan_full__r2.json
+E1	f1_chart_violin_16	plan_full	3	plan	0.8553	0.8666	37	3	0	0	1.539	0	491	agy164-2026-12-28/E1__f1_chart_violin_16__plan_full__r3.json
 E1	f1_page_13302	plan_blind	1	plan	0.9743	0.9528	35	0	1	0	2.014	0	621	agy164-2026-12-28/E1__f1_page_13302__plan_blind__r1.json
 E1	f1_page_13302	plan_feedback_blind	1	plan	0.9745	0.9489	20	3	2	0	0.748	0	282	agy164-2026-12-28/E1__f1_page_13302__plan_feedback_blind__r1.json
 E1	f1_page_13302	plan_full	1	plan	0.9626	0.9251	20	4	0	0	0.713	0	268	agy164-2026-12-28/E1__f1_page_13302__plan_full__r1.json
@@ -65,7 +106,9 @@ E1b	f1_page_13312	plan_nobrowser	1	plan	0.9615	0.923	18	2	0	0	0.683	0	253	agy164
 E1b	f1_page_1493	plan_nobrowser	1	plan	0.972	0.944	17	0	0	0	0.902	0	313	agy164-2026-12-28/E1b__f1_page_1493__plan_nobrowser__r1.json
 E1b	f1_page_1565	plan_nobrowser	1	plan	0.941	0.8821	25	8	0	0	1.105	0	385	agy164-2026-12-28/E1b__f1_page_1565__plan_nobrowser__r1.json
 E2	database_migration	api_all_lean	1	api	0.9565		51	0	0	0	3.244	3.244	1307	agy164-2026-12-28/E2__database_migration__api_all_lean__r1.json
+E2	database_migration	api_all_lean	2	api	0.8261		74	0	0	0	4.01	4.01	1520	agy164-2026-12-28/E2__database_migration__api_all_lean__r2.json
 E2	database_migration	api_full	1	api	0.8261		87	0	0	0	4.217	4.217	1415	agy164-2026-12-28/E2__database_migration__api_full__r1.json
+E2	database_migration	api_full	2	api	0.942		64	0	0	0	4.031	4.031	1324	agy164-2026-12-28/E2__database_migration__api_full__r2.json
 E2	f1_chart_area_16	api_all_lean	1	api	1.0	0.9834	28	1	0	0	1.071	1.071	437	agy164-2026-12-28/E2__f1_chart_area_16__api_all_lean__r1.json
 E2	f1_chart_area_16	api_full	1	api	0.75	0.9829	21	1	0	0	0.82	0.82	311	agy164-2026-12-28/E2__f1_chart_area_16__api_full__r1.json
 E2	f1_chart_bar_53	api_all_lean	1	api	0.775	0.9627	17	1	0	0	0.563	0.563	239	agy164-2026-12-28/E2__f1_chart_bar_53__api_all_lean__r1.json
@@ -87,19 +130,34 @@ E2	f1_chart_scatter_17	api_full	1	api	0.8214	0.9753	38	7	0	0	1.675	1.675	636	agy
 E2	f1_chart_violin_16	api_all_lean	1	api	0.8553	0.9464	37	3	0	0	1.477	1.477	639	agy164-2026-12-28/E2__f1_chart_violin_16__api_all_lean__r1.json
 E2	f1_chart_violin_16	api_full	1	api	0.8553	0.8944	38	5	0	0	1.741	1.741	607	agy164-2026-12-28/E2__f1_chart_violin_16__api_full__r1.json
 E2	l2m	api_all_lean	1	api	0.6546		24	0	0	0	3.061	3.061	1123	agy164-2026-12-28/E2__l2m__api_all_lean__r1.json
+E2	l2m	api_all_lean	2	api	0.6546		18	0	0	0	3.064	3.064	1112	agy164-2026-12-28/E2__l2m__api_all_lean__r2.json
 E2	l2m	api_full	1	api	0.6546		24	0	0	0	3.223	3.223	1180	agy164-2026-12-28/E2__l2m__api_full__r1.json
+E2	l2m	api_full	2	api	0.6546		25	0	0	0	3.511	3.511	1204	agy164-2026-12-28/E2__l2m__api_full__r2.json
 E2	mvvault	api_all_lean	1	api	0.9195		33	0	0	0	3.104	3.104	1151	agy164-2026-12-28/E2__mvvault__api_all_lean__r1.json
+E2	mvvault	api_all_lean	2	api	0.9125		33	0	0	0	3.042	3.042	1084	agy164-2026-12-28/E2__mvvault__api_all_lean__r2.json
 E2	mvvault	api_full	1	api	0.9125		35	0	0	0	3.066	3.066	1063	agy164-2026-12-28/E2__mvvault__api_full__r1.json
+E2	mvvault	api_full	2	api	0.9375		32	0	0	0	3.226	3.226	1167	agy164-2026-12-28/E2__mvvault__api_full__r2.json
 E2	xjq	api_all_lean	1	api	1.0		70	0	0	0	3.083	3.083	1384	agy164-2026-12-28/E2__xjq__api_all_lean__r1.json
+E2	xjq	api_all_lean	2	api	0.9926		74	0	0	0	3.207	3.207	1289	agy164-2026-12-28/E2__xjq__api_all_lean__r2.json
 E2	xjq	api_full	1	api	0.9926		80	0	0	0	3.395	3.395	1407	agy164-2026-12-28/E2__xjq__api_full__r1.json
+E2	xjq	api_full	2	api	0.9926		69	0	0	0	3.543	3.543	1316	agy164-2026-12-28/E2__xjq__api_full__r2.json
 E3	database_migration	api_cap8k	1	api	0.8261		50	0	0	0	4.035	4.035	1696	agy164-2026-12-28/E3__database_migration__api_cap8k__r1.json
+E3	database_migration	api_cap8k	2	api	0.8116		50	0	0	0	3.709	3.709	1416	agy164-2026-12-28/E3__database_migration__api_cap8k__r2.json
 E3	database_migration	api_cap8k_plain	1	api	0.0		37	0	0	0	4.479	4.479	2018	agy164-2026-12-28/E3__database_migration__api_cap8k_plain__r1.json
+E3	database_migration	api_cap8k_plain	2	api	0.6383		38	0	0	0	3.699	3.699	1572	agy164-2026-12-28/E3__database_migration__api_cap8k_plain__r2.json
 E3	l2m	api_cap8k	1	api	0.0		11	0	0	0	1.014	1.014	408	agy164-2026-12-28/E3__l2m__api_cap8k__r1.json
+E3	l2m	api_cap8k	2	api	0.0		13	0	0	0	1.053	1.053	394	agy164-2026-12-28/E3__l2m__api_cap8k__r2.json
 E3	l2m	api_cap8k_plain	1	api	0.0		11	0	0	0	1.065	1.065	373	agy164-2026-12-28/E3__l2m__api_cap8k_plain__r1.json
+E3	l2m	api_cap8k_plain	2	api	0.0		12	0	0	0	1.682	1.682	614	agy164-2026-12-28/E3__l2m__api_cap8k_plain__r2.json
 E3	mvvault	api_cap8k	1	api	0.3945		15	0	0	0	2.272	2.272	996	agy164-2026-12-28/E3__mvvault__api_cap8k__r1.json
+E3	mvvault	api_cap8k	2	api	0.9195		35	0	0	0	3.623	3.623	1570	agy164-2026-12-28/E3__mvvault__api_cap8k__r2.json
 E3	mvvault	api_cap8k_plain	1	api	0.0743		17	0	0	0	4.583	4.583	1842	agy164-2026-12-28/E3__mvvault__api_cap8k_plain__r1.json
+E3	mvvault	api_cap8k_plain	2	api	0.0743		13	0	0	0	3.106	3.106	1233	agy164-2026-12-28/E3__mvvault__api_cap8k_plain__r2.json
 E3	xjq	api_cap8k	1	api	0.6222		58	0	0	0	2.543	2.543	978	agy164-2026-12-28/E3__xjq__api_cap8k__r1.json
+E3	xjq	api_cap8k	2	api	0.9926		75	0	0	0	4.07	4.07	1779	agy164-2026-12-28/E3__xjq__api_cap8k__r2.json
 E3	xjq	api_cap8k_plain	1	api	0.6222		58	0	0	0	4.532	4.532	1812	agy164-2026-12-28/E3__xjq__api_cap8k_plain__r1.json
+E3	xjq	api_cap8k_plain	2	api	0.9569		86	0	0	0	3.27	3.27	1306	agy164-2026-12-28/E3__xjq__api_cap8k_plain__r2.json
+E4	xjq	api_inject_cut	1	api	0.9569		68	0	0	0	2.429	2.429	1002	agy164-2026-12-28/E4__xjq__api_inject_cut__r1.json
 E7	database_migration	plan_full	1	plan	0.8261		76	0	0	0	4.219	0	1495	agy164-2026-12-28/E7__database_migration__plan_full__r1.json
 E7	database_migration	plan_full	2	plan	0.942		105	0	0	0	4.222	0	1422	agy164-2026-12-28/E7__database_migration__plan_full__r2.json
 E7	database_migration	plan_low	1	plan	0.971		15	0	0	0	0.945	0	300	agy164-2026-12-28/E7__database_migration__plan_low__r1.json

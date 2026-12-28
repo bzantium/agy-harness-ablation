@@ -14,7 +14,14 @@
 - **Reader:** ML and LLM researchers and engineers who build or evaluate agents. They know what a
   coding agent and a system prompt are, and may have read the previous post; they want to know what
   a vendor harness is made of and which parts matter for the model, not how to configure a tool.
-- **Promise (provisional, decided by H1-H4; reworded after plan review P1):** most of what Google's
+- **Promise (approved 2026-12-29):** Gemini under agy checks its work by measuring the target's
+  pixels in code, in every arm; refuse it every look at its own render and the output stays the
+  same at this scale while it measures more and costs about 40% more. Most of what agy sends on every
+  call (IDE-oriented prompt, verbose schemas, multi-agent tools) can go with no effect we could
+  detect at this scale, at a third of the input tokens. The loop's cut-off policy only fires under
+  a tight output budget, and there its effect is not yet settled. Hooks enforce rules the prompt
+  cannot. A "why" section explains each from the transcripts.
+- **Old promise (superseded 2026-12-29):** most of what Google's
   harness sends Gemini on every call (an IDE-oriented system prompt, verbose tool schemas,
   multi-agent tools) can be removed without a detectable effect on results; the part that does
   work is the one that keeps Gemini's native senses in the loop (images, PDFs and screenshots,
@@ -97,7 +104,11 @@
   (recommended); (2) "Ablating Antigravity: Which Parts of Gemini's Own Harness Matter";
   (3) "Gemini Works Through Its Eyes, Not Its Manual: An Ablation of the Antigravity CLI" (claim; only
   if H1 and H2 hold); (4) "One Component at a Time: An Ablation Study of the Antigravity CLI".
-- **Cover idea:** a cutaway of a machine on a workbench with its parts laid out in a row beside it:
+- **Cover idea (2026-12-29):** a draftsman's desk: a printed chart pinned under a loupe that lies
+  set aside, face down, while a pair of dividers and a steel ruler stand on the chart measuring a
+  bar's height, pencil tick marks along the edge; the measuring tools carry the picture, the unused
+  loupe is the accent. No words or numbers.
+- **Old cover idea:** a cutaway of a machine on a workbench with its parts laid out in a row beside it:
   most parts (a thick manual, a coil of spare cables, a stack of extra gears) set aside while the
   machine still runs, and two small parts (a lens and a governor) that, when lifted out, leave it
   stalled. No words, no numbers; palette unlike the last two covers.
@@ -127,4 +138,13 @@
      round 2).
 - **Approved:** 2026-12-28 by the owner (relayed by main), on the revised plan-quota design (journal round 2).
 - **Compute cap:** USD 240 API (stop at about USD 230); plan weekly bucket hard stop at 25% (shared with the owner's own use). Re-estimate after repeat 1 and report to main.
+- **Owner decision, 2026-12-29 (relayed by main): new promise approved** (old H1 promise fell on
+  the plan's rules, review E1). Conditions: (a) never "no effect"; write "no effect we could detect
+  at this scale" and give the scale once (tasks, repeats, CI half-widths) in the method note;
+  (b) lead with the pixel finding: Gemini measures target pixels in code in every arm (about 18
+  probes a run); refusing its own render leaves the output unchanged but it probes more and cost
+  rises about 40%; the lean prompt and the loop policy come after; (c) new cover idea.
+  New request: a "why" section from the researcher's view, grounded only in existing transcripts
+  and cell JSON (plan.md A1-A4); unmeasurable parts labelled hypotheses; no new paid runs without
+  asking. API: no trim; let the repeat-3 queue finish.
 - **Publish date:** proposed for the second week of January 2027 (the harness post goes out 2027-01-03).

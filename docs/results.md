@@ -37,14 +37,14 @@ is refused, the target too.
 <!-- AUTO:e1 -->
 | tasks | metric | base_arm | arm | n_tasks | reps | base_mean | arm_mean | diff | ci95 | half_width | base_noise | arm_noise | verdict |
 |---|---|---|---|---:|---:|---:|---:|---:|---|---:|---|---|---|
-| charts | score | plan_full | plan_feedback_blind | 10 | 2 | 0.728 | 0.656 | -0.071 | [-0.153, 0.009] | 0.081 | 0.25 | 0.0 | inconclusive |
-| charts | ssim | plan_full | plan_feedback_blind | 10 | 2 | 0.928 | 0.932 | 0.005 | [-0.022, 0.03] | 0.026 | 0.016 | 0.003 | equivalent |
-| charts | score | plan_full | plan_blind | 10 | 2 | 0.728 | 0.588 | -0.14 | [-0.32, 0.001] | 0.161 | 0.25 | 0.25 | inconclusive |
-| charts | ssim | plan_full | plan_blind | 10 | 2 | 0.928 | 0.827 | -0.101 | [-0.291, 0.007] | 0.149 | 0.016 | 0.001 | inconclusive |
+| charts | score | plan_full | plan_feedback_blind | 10 | 3 | 0.756 | 0.688 | -0.068 | [-0.175, 0.014] | 0.095 | 0.25 | 0.164 | inconclusive |
+| charts | ssim | plan_full | plan_feedback_blind | 10 | 3 | 0.921 | 0.932 | 0.011 | [-0.019, 0.042] | 0.03 | 0.024 | 0.024 | equivalent |
+| charts | score | plan_full | plan_blind | 10 | 3 | 0.756 | 0.67 | -0.086 | [-0.271, 0.068] | 0.17 | 0.25 | 0.25 | inconclusive |
+| charts | ssim | plan_full | plan_blind | 10 | 3 | 0.921 | 0.836 | -0.086 | [-0.277, 0.024] | 0.151 | 0.024 | 0.027 | inconclusive |
 | pages | score | plan_full | plan_feedback_blind | 4 | 1 | 0.959 | 0.962 | 0.003 | [-0.001, 0.009] | 0.005 |  |  | equivalent |
 | pages | score | plan_full | plan_blind | 4 | 1 | 0.959 | 0.959 | 0.0 | [-0.008, 0.009] | 0.009 |  |  | equivalent |
-| all F1 | score | plan_full | plan_feedback_blind | 14 | 2 | 0.794 | 0.743 | -0.05 | [-0.113, 0.009] | 0.061 | 0.25 | 0.0 | inconclusive |
-| all F1 | score | plan_full | plan_blind | 14 | 2 | 0.794 | 0.694 | -0.1 | [-0.235, 0.002] | 0.118 | 0.25 | 0.25 | inconclusive |
+| all F1 | score | plan_full | plan_feedback_blind | 14 | 3 | 0.814 | 0.766 | -0.048 | [-0.132, 0.011] | 0.072 | 0.25 | 0.164 | inconclusive |
+| all F1 | score | plan_full | plan_blind | 14 | 3 | 0.814 | 0.753 | -0.061 | [-0.209, 0.048] | 0.129 | 0.25 | 0.25 | inconclusive |
 <!-- /AUTO:e1 -->
 
 What the agent did instead:
@@ -52,11 +52,11 @@ What the agent did instead:
 <!-- AUTO:e1_behavior -->
 | arm | kind | runs | reads_own_render | reads_diff_image | reads_target_crop | refused_media_reads | cmds_reading_target_pixels | cmds_comparing_in_code | steps | usd_eq |
 |---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| plan_full | chart | 17 | 1.88 | 1.18 | 0.41 | 0 | 18 | 6.59 | 31.65 | 1.19 |
+| plan_full | chart | 30 | 1.87 | 1.4 | 0.23 | 0 | 17.8 | 5.77 | 31.17 | 1.19 |
 | plan_full | page | 4 | 0.0 | 0.0 | 3.0 | 0 | 10.5 | 0.25 | 21.5 | 0.89 |
-| plan_feedback_blind | chart | 16 | 0.69 | 0.44 | 0.19 | 1.31 | 20.62 | 6.12 | 31 | 1.29 |
+| plan_feedback_blind | chart | 30 | 0.77 | 0.43 | 0.17 | 1.37 | 19.27 | 6.43 | 30.93 | 1.27 |
 | plan_feedback_blind | page | 4 | 0.0 | 0.0 | 2.75 | 2.75 | 12.75 | 0 | 21 | 0.92 |
-| plan_blind | chart | 16 | 0.0 | 0.0 | 0.0 | 1 | 26.25 | 7.94 | 34.56 | 1.62 |
+| plan_blind | chart | 30 | 0.0 | 0.0 | 0.0 | 1 | 27.17 | 7.8 | 34.47 | 1.6 |
 | plan_blind | page | 4 | 0.0 | 0.0 | 0.0 | 1 | 18.25 | 0.25 | 30 | 1.58 |
 | plan_nobrowser | page | 4 | 0.0 | 0.0 | 3.0 | 0 | 10 | 0 | 20.25 | 0.92 |
 <!-- /AUTO:e1_behavior -->
@@ -76,16 +76,16 @@ What the agent did instead:
 |---|---|---|---|---:|---:|---:|---:|---:|---|---:|---|---|---|
 | charts | score | api_full | api_all_lean | 10 | 1 | 0.718 | 0.728 | 0.01 | [-0.065, 0.085] | 0.075 |  |  | inconclusive |
 | charts | ssim | api_full | api_all_lean | 10 | 1 | 0.936 | 0.931 | -0.004 | [-0.034, 0.02] | 0.027 |  |  | equivalent |
-| F2 (SCB) | score | api_full | api_all_lean | 4 | 1 | 0.846 | 0.883 | 0.036 | [0.002, 0.1] | 0.049 |  |  | better |
+| F2 (SCB) | score | api_full | api_all_lean | 4 | 2 | 0.864 | 0.865 | 0.0 | [-0.006, 0.005] | 0.005 | 0.013 | 0.007 | equivalent |
 <!-- /AUTO:e2 -->
 
 <!-- AUTO:e2_tokens -->
 | arm | kind | runs | first_call_input_tokens | median_input_per_call | calls_per_run | subagent_runs | usd_per_run |
 |---|---|---:|---:|---:|---:|---:|---:|
 | api_full | chart | 10 | 11,919 | 41,664 | 27.8 | 0 | 1.112 |
-| api_full | scb | 4 | 12,986 | 47,418 | 50.2 | 0 | 3.475 |
+| api_full | scb | 8 | 12,989 | 46,080 | 49.1 | 0 | 3.526 |
 | api_all_lean | chart | 10 | 3,698 | 32,693 | 26.3 | 0 | 0.991 |
-| api_all_lean | scb | 4 | 4,790 | 32,638 | 44.8 | 0 | 3.123 |
+| api_all_lean | scb | 8 | 4,791 | 34,159 | 47.1 | 0 | 3.227 |
 <!-- /AUTO:e2_tokens -->
 
 ## E3. The recovery turn under a tight output cap (API route)
@@ -93,10 +93,10 @@ What the agent did instead:
 <!-- AUTO:e3 -->
 | measure | n_recovery | n_plain | recovery_turn | plain_resend | diff | ci95 |
 |---|---:|---:|---|---|---|---|
-| every cut | 28 | 61 | 0.321 | 0.246 | 0.076 | [-0.187, 0.4] |
-| first cut of a chain | 28 | 61 | 0.538 | 0.348 | 0.191 | [-0.167, 0.504] |
-| sessions ended normally | 12 | 12 | 8/12 | 4/12 |  |  |
-| pass fraction (per problem) | 4 | 4 | 0.461 | 0.174 | 0.287 | [0.0, 0.62] |
+| every cut | 64 | 100 | 0.359 | 0.21 | 0.149 | [-0.023, 0.325] |
+| first cut of a chain | 64 | 100 | 0.448 | 0.314 | 0.134 | [-0.079, 0.358] |
+| sessions ended normally | 24 | 24 | 18/24 | 10/24 |  |  |
+| pass fraction (per problem) | 4 | 4 | 0.571 | 0.296 | 0.275 | [0.009, 0.541] |
 <!-- /AUTO:e3 -->
 
 ## E7. Thinking level on long sessions (plan route)
@@ -112,8 +112,8 @@ What the agent did instead:
 <!-- AUTO:c1 -->
 | tasks | n_tasks | plan_full_mean | api_full_mean | diff | ci95 | plan_usd_eq_per_run | api_usd_eq_per_run |
 |---|---:|---:|---:|---:|---|---:|---:|
-| charts | 10 | 0.728 | 0.718 | -0.01 | [-0.1, 0.075] | 1.189 | 1.112 |
-| F2 (SCB) | 4 | 0.862 | 0.846 | -0.015 | [-0.043, 0.0] | 3.57 | 3.475 |
+| charts | 10 | 0.756 | 0.718 | -0.038 | [-0.175, 0.079] | 1.189 | 1.112 |
+| F2 (SCB) | 4 | 0.862 | 0.864 | 0.002 | [0.0, 0.007] | 3.57 | 3.526 |
 <!-- /AUTO:c1 -->
 
 ## Spend
@@ -121,10 +121,11 @@ What the agent did instead:
 <!-- AUTO:spend -->
 | exp | route | cells | api_usd | plan_usd_eq |
 |---|---|---:|---:|---:|
-| E1 | plan | 61 | 0 | 80.45 |
+| E1 | plan | 102 | 0 | 135.22 |
 | E1b | plan | 4 | 0 | 3.68 |
-| E2 | api | 28 | 47.42 | 47.42 |
-| E3 | api | 8 | 24.52 | 24.52 |
+| E2 | api | 36 | 75.06 | 75.06 |
+| E3 | api | 16 | 48.73 | 48.73 |
+| E4 | api | 1 | 2.43 | 2.43 |
 | E7 | plan | 16 | 0 | 35.27 |
 <!-- /AUTO:spend -->
 

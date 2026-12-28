@@ -106,3 +106,14 @@
   parked. API projection about USD 181 at the end; plan about 12 more points.
 - **Framing:** the core claim waits for E3 repeats 2 and 3 and goes to main/owner before the draft
   (asked at the checkpoint).
+
+## Round 5: owner decision and the "why" analyses (2026-12-29)
+
+- Owner approved the new promise (brief). Correction sent to main: the +40% cost is the blind arm;
+  feedback-blind costs +11% [+0.02, +0.21 USD] with equivalent SSIM; probes +2 vs +9.4.
+- E1 repeats 2 and 3 done (plan bucket 64 to 54%). E3 at 2 repeats: per event +0.15 [-0.02, 0.33].
+- analysis/why.py (A1-A4) from compact timelines (results/raw/<tag>/timelines, home paths
+  replaced): target probes are 95% before the first draft (spec extraction: positions and sizes
+  52%, colours 25%); full never calls the six tools lean removes (0 of 707 calls); every page run
+  hit our own browser-command refusal before any render (E1-12); after a cut-off, the recovery
+  turn shortens the next thought (median 5,400 vs 8,000 tokens).

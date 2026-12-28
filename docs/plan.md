@@ -117,3 +117,15 @@ What the route split costs the post:
 - C1 (plan full vs API full) can show whether outcomes and agy-reported tokens agree across routes;
   it cannot show that the requests are the same (the plan backend's request is not visible) or why
   they differ.
+
+
+## Round 3 additions (owner, 2026-12-29): why (body, re-analysis of existing logs only)
+
+| id | question | evidence from existing runs | serves | close when |
+|---|---|---|---|---|
+| A1 | Why does Gemini measure pixels in code instead of trusting the image? | per run timeline of feedback events (image read, pixel probe, render diff) and the next plot.py edit; what each probe measures (colour, position, size, text); does the next edit change the measured quantity | why section, para 1-2 | timeline table and one transcript excerpt; or two analyses change no sentence |
+| A2 | Why do the stripped prompt, schemas and multi-agent tools not matter? | full-arm use of what lean lacks (subagent, swarm, browser, IDE tools); tool-call mix full vs lean; prompt instructions that show in behaviour | why section, para 3 | tool-use table |
+| A3 | Why did page tasks never render? | page transcripts: stated reasons, attempts to open a browser or screenshot, hook refusals of chrome commands (COMMON deny_command_regex), browser subagent never called | why section, para 4; must check our own hook as the cause | counts of attempts and refusals; quote of the model's reasoning text where agy streams it |
+| A4 | What the model does on a truncated turn under the 8K cap | E3 proxy logs: thinking vs text tokens on cut calls, what the next attempt does after a recovery turn vs plain resend | loop section | per-event table by repeat 3 |
+
+Cost: CPU only, no new agy runs. Unmeasurable parts are labelled hypotheses in the text.

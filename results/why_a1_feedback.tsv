@@ -1,0 +1,15 @@
+arm	feedback	runs	per_run	share_before_first_draft	share_followed_by_edit_within_3_steps
+plan_blind	compares render to target in code	30	7.7	0.65	0.31
+plan_blind	looks at target	30	1.0	1.0	0.0
+plan_blind	measures own render in code	30	2.7	0.99	0.02
+plan_blind	measures target in code	30	19.5	0.97	0.1
+plan_feedback_blind	compares render to target in code	30	6.7	0.45	0.34
+plan_feedback_blind	looks at own image	30	1.4	0.32	0.15
+plan_feedback_blind	looks at target	30	1.0	1.0	0.0
+plan_feedback_blind	measures own render in code	30	5.2	0.95	0.08
+plan_feedback_blind	measures target in code	30	13.5	0.97	0.12
+plan_full	compares render to target in code	30	5.8	0.53	0.3
+plan_full	looks at own image	30	3.5	0.35	0.22
+plan_full	looks at target	30	1.0	1.0	0.0
+plan_full	measures own render in code	30	5.4	0.94	0.15
+plan_full	measures target in code	30	12.0	0.95	0.13
