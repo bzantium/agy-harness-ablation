@@ -66,7 +66,6 @@ and it never used the browser subagent.
 Built on [ChartMimic](https://github.com/ChartMimic/ChartMimic) (tasks and code-trace evaluators),
 [Design2Code](https://github.com/NoviScl/Design2Code) (pages) and
 [SlopCodeBench](https://github.com/SprocketLab/slop-code-bench) (multi-checkpoint coding problems).
-The guardrails table in `docs/guardrails_summary.md` comes from an earlier study by the same author.
 
 ## References
 

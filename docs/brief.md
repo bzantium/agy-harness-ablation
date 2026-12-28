@@ -74,8 +74,8 @@
 - **Flow:** T5 Ki, seung, jeon, gyeol, revised for the reframe (2026-12-29): set up the harness and
   what it sends (ki) → develop by removing the parts that look heavy, prompt and tools (seung) → the
   turn: the one part that carries is the loop's recovery from a cut-off, under a tight budget; then
-  thinking level and the view of its own renders, which the model does without (jeon) → rules in
-  the prompt vs the loop, and what this says for harness, model and benchmark builders (gyeol).
+  thinking level and the view of its own renders, which the model does without (jeon) → what this
+  says for harness, model and benchmark builders (gyeol).
   The last three posts used other flows (T3 in the previous post).
 - **Summary form:** S2 Key takeaways, because the post has several transferable points (one per
   component) rather than one answer; the last three posts used a decision table, S2 and S3, so S2 is
@@ -110,7 +110,6 @@
   | jeon (core) | The loop: what happens when a thought runs out | E3 at an 8K cap, default cap never fires (E4 counts), why (A4: budget moves from thinking to writing), cutoff_next figure | 450 |
   | jeon | The thinking level: not needed on these problems | E7, short, no mechanism examined | 80 |
   | jeon | The view of its own work: Gemini measures instead | E1 feedback-blind, why (A1: spec extraction before the first draft), blind in half a sentence | 400 |
-  | gyeol | Rules in the prompt, rules in the loop | guardrails summary | 250 |
   | gyeol | A harness earns its keep where the model can't help itself | harness, model and benchmark builders; conclusion | 450 |
   | ending | repo line (#reproduce), Further reading | | 80 |
 
@@ -163,3 +162,4 @@
   and cell JSON (plan.md A1-A4); unmeasurable parts labelled hypotheses; no new paid runs without
   asking. API: no trim; let the repeat-3 queue finish.
 - **Publish date:** proposed for the second week of January 2027 (the harness post goes out 2027-01-03).
+- **2026-12-29: guardrails section dropped (doesn't fit the harness-parts topic).**
