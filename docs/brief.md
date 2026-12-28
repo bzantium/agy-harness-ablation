@@ -161,5 +161,8 @@
   New request: a "why" section from the researcher's view, grounded only in existing transcripts
   and cell JSON (plan.md A1-A4); unmeasurable parts labelled hypotheses; no new paid runs without
   asking. API: no trim; let the repeat-3 queue finish.
+- **Gate B not accepted (owner, 2026-12-29):** more experiments, designed for the topic; Phase 1
+  again (plan.md "Round 2 design"). Blog PR #127 and trim PR #1 stay open for revision. No paid runs
+  before Gate A. Requested: cap from USD 240 to 450.
 - **Publish date:** proposed for the second week of January 2027 (the harness post goes out 2027-01-03).
 - **2026-12-29: guardrails section dropped (doesn't fit the harness-parts topic).**
