@@ -7,5 +7,5 @@ for block in "$@"; do
   set -- $block
   exp=$1; reps=$2; shift 2
   echo "== $exp reps $reps $*"
-  ~/.local/bin/heavy .venv/bin/python bench/run_exp.py --exp "$exp" --reps "$reps" "$@"
+  ${HEAVY:-} .venv/bin/python bench/run_exp.py --exp "$exp" --reps "$reps" "$@"
 done

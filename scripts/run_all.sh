@@ -1,21 +1,15 @@
 #!/usr/bin/env bash
-# Run every benchmark for one run tag, then rebuild the tables.
-#   RUN_TAG=v5e-2026-12-01 bash scripts/run_all.sh
+# Every counted run for one run tag, then the tables. Needs agy 1.6.4 signed in (plan route), the
+# rewriting proxy running (scripts/run_proxy.sh, API route), and the data (scripts/setup_data.sh).
+#   RUN_TAG=agy164-<date> bash scripts/run_all.sh
+# Plan-route and API-route experiments run in two lanes at once; within a lane runs are serial.
 set -euo pipefail
 cd "$(dirname "$0")/.."
-: "${RUN_TAG:?set RUN_TAG, e.g. <hardware>-<date>}"
+: "${RUN_TAG:?set RUN_TAG, e.g. agy164-<date>}"
 export RUN_TAG
-# No GIT_SHA export: the harness reads it from git itself and adds "-dirty" for uncommitted changes.
-export BENCH_OUT="results/raw/$RUN_TAG"
-mkdir -p "$BENCH_OUT"
-# One process per workload, so a crash or a warm cache in one can't affect the next.
-for b in bench/example.py; do
-  name="$(basename "$b" .py)"
-  echo "== $b"
-  if ! (cd bench && BENCH_OUT="../$BENCH_OUT" uv run python "$name.py") 2>&1 | tee "$BENCH_OUT/$name.log"; then
-    # A crash (OOM, segfault, uncaught error) still leaves a result, so the dead end is kept.
-    echo "FAILED: $b (log in $BENCH_OUT/$name.log)"
-    (cd bench && BENCH_OUT="../$BENCH_OUT" uv run python -c "import harness; harness.failed('${name}_crash', 'process exited non-zero; see ${name}.log', {'script': '$b'})")
-  fi
-done
-uv run python analysis/summary.py "$BENCH_OUT"
+bash scripts/lane.sh "E1 1-3" "E1b 1" "E7 1-2" > "results/raw/lane_plan_$RUN_TAG.log" 2>&1 &
+bash scripts/lane.sh "E4 1" "E2 1-3" "E3 1-3" > "results/raw/lane_api_$RUN_TAG.log" 2>&1 &
+wait
+uv run python analysis/summary.py "results/raw/$RUN_TAG"
+uv run python analysis/why.py --extract
+uv run python analysis/plots.py
