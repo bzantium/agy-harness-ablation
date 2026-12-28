@@ -125,5 +125,6 @@
      rewriting runs on the plan route; same-route rule for every comparison; weekly bucket above 20%;
      re-estimate after repeat 1; an arm moves to API only with main's OK. Plan redesigned (journal
      round 2).
-- **Approved:** not yet (the API cap waits on the plan-quota redesign)
-- **Compute cap:** not yet
+- **Approved:** 2026-12-28 by the owner (relayed by main), on the revised plan-quota design (journal round 2).
+- **Compute cap:** USD 240 API (stop at about USD 230); plan weekly bucket hard stop at 25% (shared with the owner's own use). Re-estimate after repeat 1 and report to main.
+- **Publish date:** proposed for the second week of January 2027 (the harness post goes out 2027-01-03).

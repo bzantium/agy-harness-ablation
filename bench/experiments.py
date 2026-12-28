@@ -1,0 +1,51 @@
+"""The counted experiments: which cells run, on which route, with which arm. Frozen at Gate A
+(docs/plan.md, round 2). bench/run_exp.py runs them.
+
+Every run, on both routes, gets the same base hook config (COMMON): the shell may not start a
+browser or install packages, so the only browser is the one headless Chrome the runner starts for
+agy's browser subagent on page tasks, and every arm works with the same preinstalled Python.
+An arm adds its own hook keys (plan route) or proxy rewrite (API route) on top.
+"""
+import json, os
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+ARMS = os.path.join(ROOT, "bench", "arms")
+COMMON = {"deny_command_regex": r"(?i)\b(google-chrome|chromium|chrome|playwright|puppeteer|selenium|firefox|wkhtmlto\w*)\b"
+                                r"|\bpip3?\s+install\b|\buv\s+(pip|add|venv|tool)\b|\bpython3?\s+-m\s+(pip|venv)\b"}
+F1_TASKS = [t["task"] for t in json.load(open(os.path.join(ROOT, "bench", "f1", "tasks.json")))]
+CHARTS = [t for t in F1_TASKS if t.startswith("f1_chart_")]
+PAGES = [t for t in F1_TASKS if t.startswith("f1_page_")]
+F2_PROBLEMS = ["l2m", "xjq", "mvvault", "database_migration"]  # seed 20261228: 2 Easy + 2 Medium
+F2_CHECKPOINTS = (1, 3)
+
+
+def hooks(name):
+    return {**COMMON, **json.load(open(os.path.join(ARMS, f"{name}.hooks.json")))}
+
+
+def proxy(name):
+    return json.load(open(os.path.join(ARMS, f"{name}.json")))
+
+
+# arm name -> how to run it
+ARM_DEFS = {
+    # plan route (hooks only)
+    "plan_full": {"route": "plan", "hooks": hooks("plan_full")},
+    "plan_feedback_blind": {"route": "plan", "hooks": hooks("plan_feedback_blind")},
+    "plan_blind": {"route": "plan", "hooks": hooks("plan_blind")},
+    "plan_nobrowser": {"route": "plan", "hooks": hooks("plan_full"), "chrome": False},
+    "plan_low": {"route": "plan", "hooks": hooks("plan_full"), "effort": "low"},
+    # API route (proxy rewrites; the same base hooks)
+    "api_full": {"route": "api", "hooks": dict(COMMON), "ablation": proxy("full")},
+    "api_all_lean": {"route": "api", "hooks": dict(COMMON), "ablation": proxy("all_lean")},
+    "api_cap8k": {"route": "api", "hooks": dict(COMMON), "ablation": proxy("cap8k")},
+    "api_cap8k_plain": {"route": "api", "hooks": dict(COMMON), "ablation": proxy("cap8k_plain")},
+}
+
+EXPERIMENTS = {
+    "E1": {"tasks": F1_TASKS, "arms": ["plan_full", "plan_feedback_blind", "plan_blind"]},
+    "E1b": {"tasks": PAGES, "arms": ["plan_nobrowser"]},          # vs E1 plan_full on the pages
+    "E7": {"tasks": F2_PROBLEMS, "arms": ["plan_full", "plan_low"]},
+    "E2": {"tasks": CHARTS + F2_PROBLEMS, "arms": ["api_full", "api_all_lean"]},
+    "E3": {"tasks": F2_PROBLEMS, "arms": ["api_cap8k", "api_cap8k_plain"]},
+}

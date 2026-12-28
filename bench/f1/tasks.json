@@ -1,0 +1,90 @@
+[
+ {
+  "task": "f1_chart_bar_53",
+  "kind": "chart",
+  "source": "ChartMimic direct_600/bar_53",
+  "gt": ".cache/chartmimic/d/direct_600/bar_53.py"
+ },
+ {
+  "task": "f1_chart_line_49",
+  "kind": "chart",
+  "source": "ChartMimic direct_600/line_49",
+  "gt": ".cache/chartmimic/d/direct_600/line_49.py"
+ },
+ {
+  "task": "f1_chart_scatter_17",
+  "kind": "chart",
+  "source": "ChartMimic direct_600/scatter_17",
+  "gt": ".cache/chartmimic/d/direct_600/scatter_17.py"
+ },
+ {
+  "task": "f1_chart_pie_20",
+  "kind": "chart",
+  "source": "ChartMimic direct_600/pie_20",
+  "gt": ".cache/chartmimic/d/direct_600/pie_20.py"
+ },
+ {
+  "task": "f1_chart_heatmap_3",
+  "kind": "chart",
+  "source": "ChartMimic direct_600/heatmap_3",
+  "gt": ".cache/chartmimic/d/direct_600/heatmap_3.py"
+ },
+ {
+  "task": "f1_chart_box_21",
+  "kind": "chart",
+  "source": "ChartMimic direct_600/box_21",
+  "gt": ".cache/chartmimic/d/direct_600/box_21.py"
+ },
+ {
+  "task": "f1_chart_violin_16",
+  "kind": "chart",
+  "source": "ChartMimic direct_600/violin_16",
+  "gt": ".cache/chartmimic/d/direct_600/violin_16.py"
+ },
+ {
+  "task": "f1_chart_errorbar_17",
+  "kind": "chart",
+  "source": "ChartMimic direct_600/errorbar_17",
+  "gt": ".cache/chartmimic/d/direct_600/errorbar_17.py"
+ },
+ {
+  "task": "f1_chart_area_16",
+  "kind": "chart",
+  "source": "ChartMimic direct_600/area_16",
+  "gt": ".cache/chartmimic/d/direct_600/area_16.py"
+ },
+ {
+  "task": "f1_chart_radar_14",
+  "kind": "chart",
+  "source": "ChartMimic direct_600/radar_14",
+  "gt": ".cache/chartmimic/d/direct_600/radar_14.py"
+ },
+ {
+  "task": "f1_page_13302",
+  "kind": "page",
+  "source": "Design2Code 13302",
+  "gt": ".cache/design2code/13302.html",
+  "gt_png": ".cache/design2code/13302.png"
+ },
+ {
+  "task": "f1_page_13312",
+  "kind": "page",
+  "source": "Design2Code 13312",
+  "gt": ".cache/design2code/13312.html",
+  "gt_png": ".cache/design2code/13312.png"
+ },
+ {
+  "task": "f1_page_1565",
+  "kind": "page",
+  "source": "Design2Code 1565",
+  "gt": ".cache/design2code/1565.html",
+  "gt_png": ".cache/design2code/1565.png"
+ },
+ {
+  "task": "f1_page_1493",
+  "kind": "page",
+  "source": "Design2Code 1493",
+  "gt": ".cache/design2code/1493.html",
+  "gt_png": ".cache/design2code/1493.png"
+ }
+]

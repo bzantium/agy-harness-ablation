@@ -1,0 +1,1 @@
+target.png is a full-page screenshot of a web page (1280 px wide in the browser). Write index.html, a single self-contained HTML file (inline CSS, no external resources) that reproduces the page as closely as you can: layout, text, colors and sizes. Use rick.jpg for every image. Finish when index.html is final.

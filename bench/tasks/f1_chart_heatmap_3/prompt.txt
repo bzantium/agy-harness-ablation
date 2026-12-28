@@ -1,0 +1,1 @@
+target.png is a chart from a paper. Write plot.py, a Python matplotlib script that reproduces this chart as closely as you can (chart type, data, text, colors, layout), and make it save the figure to render.png. Python with matplotlib, numpy, pandas, scipy, seaborn, squarify and networkx is available as `python`. Finish when plot.py is final.

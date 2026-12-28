@@ -9,9 +9,12 @@ working directory). Keys:
                    (all of them, or those whose sha256 is not in keep_sha256)
   keep_sha256:     [hex digests of the task's input files]
   post_overwrite_media: true                    PostToolUse replaces a media read's result text
+  deny_command_regex: "<regex>"                 PreToolUse denies run_command lines matching it
+                   (page tasks, every arm: no agent-started browsers, so the only browser is the
+                   one headless Chrome the runner starts for agy's browser subagent)
 Every event is appended to hook_log.jsonl in the same folder (tool, path, decision; no content).
 """
-import hashlib, json, os, sys, time
+import hashlib, json, os, re, sys, time
 
 MEDIA = (".png", ".jpg", ".jpeg", ".gif", ".webp", ".bmp", ".pdf", ".mp4", ".mov", ".webm", ".mp3", ".wav")
 cfg = {}
@@ -36,7 +39,10 @@ def main():
     is_media = name == "read_file" and path.lower().endswith(MEDIA)
     out = {}
     if mode == "pre":
-        if name in (cfg.get("deny_tools") or []):
+        cmd = args.get("CommandLine") or ""
+        if name == "run_command" and cfg.get("deny_command_regex") and re.search(cfg["deny_command_regex"], cmd):
+            out = {"decision": "deny", "reason": "Starting a browser or installing packages from the shell is disabled in this environment."}
+        elif name in (cfg.get("deny_tools") or []):
             out = {"decision": "deny", "reason": f"The {name} tool is disabled in this environment."}
         elif is_media and cfg.get("media_reads") == "deny_all":
             out = {"decision": "deny", "reason": "Viewing image, PDF, video or audio files is disabled in this environment."}

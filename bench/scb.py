@@ -58,6 +58,45 @@ def regrade(run_dirs, problem, entry):
     return out
 
 
+ENV_NOTE = ("Environment: Python 3.12 is available as `python`, with these packages installed: pyyaml, "
+            "jsonschema, deepdiff, httpx, requests, pyarrow, pandas, numpy, matplotlib, lxml, cssselect, "
+            "beautifulsoup4. Installing packages is not possible.\n\n")
+
+
+def run_problem(problem, arm, a, rep, tag, cp_range):
+    """Counted runs (bench/run_exp.py): checkpoints cp_range[0]..cp_range[1] of one problem, one agy
+    session each, same workspace and HOME (`carry`), graded after each checkpoint."""
+    import yaml
+    cfg = yaml.safe_load(open(os.path.join(SCB, problem, "config.yaml")))
+    entry = cfg["entry_file"]
+    task_dir = os.path.join(ROOT, ".cache", "scb-tasks", problem)
+    os.makedirs(os.path.join(task_dir, "repo"), exist_ok=True)
+    files = os.path.join(SCB, problem, "files")
+    if os.path.isdir(files) and not os.path.exists(os.path.join(task_dir, "repo", "files")):
+        shutil.copytree(files, os.path.join(task_dir, "repo", "files"))
+    out, home, ws = [], None, None
+    for cp in range(cp_range[0], cp_range[1] + 1):
+        pf = os.path.join(task_dir, f"prompt_cp{cp}.txt")
+        with open(pf, "w") as f:
+            f.write(ENV_NOTE + spec(problem, cp, entry))
+        rd = agy_run.run(task_dir, f"{arm}-cp{cp}", a.get("ablation") or {}, {}, None, rep, 1800, tag,
+                         a.get("effort", "high"), [], False, home, ws, pf, a["route"], a["hooks"])
+        ws = os.path.join(rd, "ws") if ws is None else ws
+        home = os.path.join(rd, "home")
+        g = grade(problem, cp, ws, entry, rd)
+        import run_exp
+        rj = json.load(open(os.path.join(rd, "run.json")))
+        rec = {**g, "rc": rj["rc"], "wall_s": rj["wall_s"], "run_id": rj["run_id"], "agy_version": rj["agy_version"],
+               "stream": run_exp.stream_features(rd),
+               "proxy": run_exp.proxy_features(rd) if a["route"] == "api" else {},
+               "rules_files": sorted(os.path.relpath(p, ws) for p in
+                                     __import__("glob").glob(os.path.join(ws, "**", "GEMINI.md"), recursive=True)
+                                     + __import__("glob").glob(os.path.join(ws, "**", "AGENTS.md"), recursive=True))}
+        out.append(rec)
+        print(json.dumps({k: rec[k] for k in ("cp", "passed", "total")}), flush=True)
+    return out
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--problem", required=True)

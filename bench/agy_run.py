@@ -66,6 +66,8 @@ def run(task_dir, arm, ablation, settings, hooks, rep, timeout, tag, effort, ext
         # Global hooks in the run's own HOME (the agent's workspace holds no hook files).
         hd = os.path.join(home, ".gemini", "config")
         os.makedirs(hd, exist_ok=True)
+        if os.path.exists(os.path.join(hd, "hook_log.jsonl")):  # a carried HOME: keep the old log aside
+            os.replace(os.path.join(hd, "hook_log.jsonl"), os.path.join(rd, "hook_log_previous.jsonl"))
         shutil.copy(os.path.join(ROOT, "bench", "hooks", "ablate_hook.py"), hd)
         hc = dict(hook_config)
         if hc.get("media_reads") == "deny_non_target" and "keep_sha256" not in hc:

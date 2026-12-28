@@ -221,6 +221,10 @@ def shape(body):
         "generationConfig": body.get("generationConfig"),
         "toolConfig": body.get("toolConfig"),
         "body_chars": len(json.dumps(body)),
+        # agy's recovery turns in the history (an injected user turn after a discarded response)
+        "recovery_turns": sum(1 for c in contents if isinstance(c, dict) and c.get("role") == "user"
+                              for p in c.get("parts") or [] if isinstance(p, dict)
+                              and str(p.get("text", "")).startswith("Error: A response attempt was")),
     }
 
 
