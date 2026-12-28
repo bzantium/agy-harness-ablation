@@ -1,0 +1,107 @@
+{
+ "round": "P2",
+ "stage": "plan",
+ "repo_commit": "e3f6f20",
+ "scope": "plan.md \"Round 2 design\" (line 153 on) and the brief Gate B line",
+ "lenses": [
+  "method",
+  "promise",
+  "scope"
+ ],
+ "notes": "Run by hand (Workflow tool unavailable), following review.js stage plan. Known lines from ledger.md (34 rows). Merge: method+promise X2 experiment gaps combined (idx 0); method+promise X5 rule gaps combined (idx 2); method+scope X3 scope gaps combined (idx 4). Kept apart across kinds: X2 experiment (0) vs scope (3), X3 experiment (1) vs scope (4). 10 candidates became 7, all high or medium, sent to 2 skeptics (experiment [0,1,2], scope [3,4,5,6]). None refuted; idx 0 where moved body to repo; idx 5 and 6 lowered to low. Note: the scope skeptic on idx 3 took the TB SAFETY count at face value; idx 0 shows it is Claude Code's count.",
+ "gaps": [
+  {
+   "idx": 0,
+   "lens": "method,promise",
+   "kind": "experiment",
+   "severity": "high",
+   "where": "repo",
+   "claim": "X2 cannot meet its own decision rule (>= 10 natural events per arm, per-event CI excluding 0). The plan's zero-cost evidence misreads the comparison post: 'SAFETY blocks in 3 of 18 runs' is Claude Code's count; agy had 0 safety blocks and 0 cut-offs, only 11 zero-token response errors on interleaved-vigenere that agy answered with a plain retry, plus 72K-83K single responses on session-window-debug (about one cut per run on the API cap). Events cluster in 1-2 tasks and repeat within runs, and E3 shows even 164 cut events leave the per-event CI over 0 (half-width 0.17; at 10 per arm about 0.4).",
+   "evidence": "docs/plan.md:164-166 and X2 row (:189). gemini-harness-bench/results/anatomy/runs.tsv agy E5 rows (n_safety_blocks 0, n_truncated 0 in 18 runs; n_agy_response_errors 1,4,6 on interleaved-vigenere; out_max_one_call 77393, 71764, 82513 on session-window-debug, max 43157 elsewhere); anatomy/loop_events.tsv (all 11 agy events model_call_error, 'agy retried'; safety_block rows are claude and codex); gemini-harness-bench/docs/results.md:249, :257, :281. why_a4_cutoffs.tsv / results.md:96 E3 per event +0.149 [-0.023, 0.325].",
+   "action": "Correct the line 164 evidence to agy's counts. Run X1 F3 full first and count natural events per run and per task, split cut-off vs safety/empty. Run the stripped arm only if events span >= 4 runs on >= 2 tasks (or the session-window-debug cut reproduces on the API route); if so, restrict it to tasks that fire (e.g. session-window-debug x 8 per arm) and judge at run level with a cluster bootstrap, keeping event types apart. Otherwise drop the stripped arm and report rates per 100 calls from the full arm.",
+   "cost": "Gate 0 (X1 full runs anyway). Stripped arm as planned 18 TB runs about USD 41 and 3.6 h; targeted alternative session-window-debug 16 runs about USD 27 and 3 h",
+   "verified": true,
+   "verdict": "Holds against the files: runs.tsv agy E5 rows all n_safety_blocks 0, n_truncated 0; n_agy_response_errors 1, 4, 6 on interleaved-vigenere; out_max_one_call 77,393 / 71,764 / 82,513 on session-window-debug, at most 43,157 elsewhere; loop_events.tsv safety_block rows are claude or codex, the 11 agy rows model_call_error. So 'SAFETY blocks in 3 of 18 runs' counts Claude Code. Those runs were plan route; the API route logged 0 empty responses in 2,559 calls, so the vigenere errors may not recur on X2's API route. Likely natural events: about one cut per session-window-debug run, roughly 3 per arm, far below 5-20. The rule cannot be met at any reachable count (E3 64+100 events, CI [-0.023, 0.325]). High because a wrong number drives the design and about USD 41 goes to an arm that will end in the fallback; fix in the repo design (the post's loop claim is already limited by X2's fallback sentence)."
+  },
+  {
+   "idx": 3,
+   "lens": "scope",
+   "kind": "scope",
+   "severity": "high",
+   "where": "repo",
+   "claim": "X2's plain-resend arm (18 Terminal-Bench runs, about USD 41) cannot meet its own rule, so it feeds no post sentence; the fallback sentence (event rates per 100 calls, claim kept to tight budgets) needs only the full arm. The Terminal-Bench evidence has no file in this repo and the journal has no round 8.",
+   "evidence": "plan.md X2 row (needs >= 10 events per arm, estimate 5-20); zero-cost paragraph; grep for safety or session-window in results/probe/x4 and docs finds nothing; journal ends at round 7; results.md:96 E3 per-event CI includes 0 at 64 events per arm.",
+   "action": "Drop the X2 plain arm; count natural events in X1 F3 full (12) plus the extra full repeat (6) and report rate per 100 calls; run the plain arm only if a projected >= 10 events per arm appears; record the TB evidence in the journal with run tags.",
+   "cost": "",
+   "verified": true,
+   "verdict": "Confirmed. X2 costs about USD 55 (extra full repeat 6 x 2.3 about 14, plain arm 18 x 2.3 about 41). The plan's own estimate is 5-20 natural events per arm, from 3 SAFETY blocks in 18 TB runs (on the plan route, not X2's API route) plus long responses on one task, which projects well under the 10 per arm the rule needs, so the plain arm most likely ends in the fallback sentence, which needs only the full arm. The TB evidence is in no repo file, and journal.md has no round 8 (it ends at a second 'Round 7') though the plan cites 'journal round 8'. Fix in the repo: count events from X1 F3 full plus the extra repeat first, run plain only if >= 10 per arm look likely, log the TB source with run tags."
+  },
+  {
+   "idx": 4,
+   "lens": "method,scope",
+   "kind": "scope",
+   "severity": "high",
+   "where": "repo",
+   "claim": "Existing calls show X3's plain arm will never pass its 5% gate at 32K (and 16K is borderline), so X3 spends USD 28-56 measuring cut rates already estimable at zero cost; the pass-gap curve never gets drawn and there is no false branch. Its upper cost estimate also pushes the budget over the cap.",
+   "evidence": "cnt-E2-*-cp*.json timelines (72 coding sessions, 770 default-cap calls): 10.3% over 8K, 7.5% over 10K, 5.8% over 12K, 3.6% over 16K, 1.7% over 32K, max 49,747; SCB api_full subset 3.8% at 16K, 2.0% at 32K. plan.md X3 row (plain arm only if cut rate >= 5%). Budget: 310 x 1.15 + 140.59 spent is about USD 497, above the 450 cap. X3 cost about USD 3.5 per arm per cap run (E3 cells in cells.tsv).",
+   "action": "Cut the 32K cap (and 16K) and report their predicted cut rates from existing calls as estimates in one repo sentence; if a cap point is wanted, run one cap clearly above the gate (10K-12K) in both arms with a pre-registered rule that has a false branch. This brings the upper bound back under the cap.",
+   "cost": "0 for the predictions; a single 12K cap both arms about USD 56 and 6 h",
+   "verified": true,
+   "verdict": "Confirmed. Recomputed from cnt-E2-*-cp* timelines at the 65,536 cap: 377 calls, 10.3% over 8K, 7.7% over 10K, 5.3% over 12K, 3.4% over 16K, 1.3% over 32K (max 47,888); call count differs from the reviewer's 770 but the conclusion holds. 16K and 32K are below the 5% gate, so the pass-gap curve (X3's stated output) can never be drawn, leaving USD 56 of recovery-only runs measuring estimable rates; the USD 112 upper bound counts plain arms the gate would never allow. Cost per run matches E3 in cells.tsv (about 1.0-4.6, mean about 3.2). Budget check holds: 310 x 1.15 + 140.59 about USD 497, over the 450 asked. A 10K-12K cap in both arms is the right replacement."
+  },
+  {
+   "idx": 1,
+   "lens": "promise",
+   "kind": "experiment",
+   "severity": "medium",
+   "where": "repo",
+   "claim": "X3's 5% gate will almost surely stay shut at 32K and is borderline at 16K, so X3 spends USD 28-56 on recovery-only runs that measure a cut rate the existing timelines already give, and a pass-gap half-width of about 0.25 cannot support a curve above 8K.",
+   "evidence": "results/raw/agy164-2026-12-28/timelines E2 SCB api_full (393 calls): over 8K 10.2%, 12K 6.4%, 16K 3.8%, 24K 2.3%, 32K 2.0%; E3 at 8K observed 64/372 = 17% (about 1.7x), projecting about 6.5% at 16K and 3.4% at 32K. docs/plan.md:190.",
+   "action": "Compute the counterfactual cut-rate curve from E2 and X1 timelines first and put it in the repo; drop 32K; if a curve is still wanted run one cap clearly above the gate (12K) in both arms, or park X3 behind X2.",
+   "cost": "API: 12K both arms, 4 problems x cp1-3 x 2 = 16 runs, about USD 56 and 7 h (replaces 56 to 112)",
+   "verified": true,
+   "verdict": "Recomputed from E2 SCB api_full timelines (393 calls), exact match: 10.2% over 8K, 3.8% over 16K, 2.0% over 32K; all_lean 3.4% / 1.3%, E7 plan 2.4% / 1.3%. The gate is very likely shut at 32K and borderline at 16K even with E3-style retry inflation. E3 pass-fraction CI [0.009, 0.541] gives half-width about 0.27, too wide for a curve. Lowest priority, no headline: compute the counterfactual curve first, then drop 32K or move to 12K."
+  },
+  {
+   "idx": 2,
+   "lens": "method,promise",
+   "kind": "experiment",
+   "severity": "medium",
+   "where": "repo",
+   "claim": "X5's rule (as X1: equivalent, worse or inconclusive) cannot give the result the post wants: at 10 problems x 2 the expected half-width is about 0.066, wider than the +/-0.05 margin, so 'equivalent' is out of reach; the pilot leans low-better (+0.053) and the rule has no 'better' branch; the post sentence 'no detectable loss' is non-inferiority, not equivalence.",
+   "evidence": "results/e7.tsv diff +0.053 [-0.021, 0.126]; per-problem paired diffs in cells.tsv E7 +0.087, +0.166, -0.004, -0.038 (sd 0.092; 2.262 x 0.092 / sqrt(10) = 0.066) vs plan's 'about 0.05'; docs/plan.md:192 ('as X1') and :213 (only 'X5 equivalent' covered).",
+   "action": "Pre-register X5 as non-inferiority (lower CI bound above -0.05) with a 'better' branch (CI above 0 and diff >= +0.05) and matching post sentences; restate expected precision as 0.066; record per-checkpoint passes; budget about 14 problems if equivalence is still wanted.",
+   "cost": "0 to change the rule; a third repeat or 4 more problems about 5-8 plan points and 3 h",
+   "verified": true,
+   "verdict": "cells.tsv E7 per-problem paired diffs +0.087, +0.166, -0.004, -0.038 (mean +0.053, sd 0.092), so 10-problem half-width about 0.066 > the 0.05 margin vs the plan's 'about 0.05' (sd from only 4 problems, uncertain, but the point stands). 'As X1' has no 'better' branch though the pilot leans low-better; 'no detectable loss' is non-inferiority. Changing the rule costs nothing; X5 feeds a short paragraph."
+  },
+  {
+   "idx": 5,
+   "lens": "scope",
+   "kind": "scope",
+   "severity": "low",
+   "where": "repo",
+   "claim": "X1's Terminal-Bench lean arm (6 tasks x 2, about USD 28) is labelled descriptive and serves at most one sentence; the F2 paired cost already shows the lean cost effect and the link to the comparison post needs only the full arm.",
+   "evidence": "plan.md X1 row 'F3 descriptive (cost, events)'; why_a2_input_by_call.tsv (lean saves about a third of input per call, mechanical); owner context (TB links the earlier post).",
+   "action": "Run F3 full only, or at most lean 6 x 1 (about USD 14); with X2 plain and X3 32K cut too, new spend falls about USD 95, so lower the cap request in the brief's Gate B line (about 350 instead of 450).",
+   "cost": "",
+   "verified": true,
+   "verdict": "Partly confirmed: the F3 lean arm is labelled descriptive, costs about USD 28 and feeds at most one sentence, and the comparison-post link needs only the full arm. But it is the only lean-vs-full evidence outside SlopCodeBench, which a reader may ask about, so cutting to 6 x 1 is a small trim. Lowering the cap request follows from gaps 3 and 4, not a separate finding."
+  },
+  {
+   "idx": 6,
+   "lens": "scope",
+   "kind": "scope",
+   "severity": "low",
+   "where": "repo",
+   "claim": "X5 takes about 16 of the roughly 30 plan points above the 25% hard stop for an 80-word section; about 80% of that goes to the high arm, which is near ceiling (sd 0.04) and needs one repeat (it doubles as the C1 route check).",
+   "evidence": "plan.md X5 row (F2 10 x 2, about 16 plan pts); budget paragraph (bucket 55%, hard stop 25%, shared with the owner); brief Structure (thinking level 80 words); cells.tsv E7 plan_full USD-eq 3.3-4.2 per run vs plan_low 0.64-0.97; plan Repeats paragraph (high sd 0.04, low 0.12).",
+   "action": "Run high 10 x 1 and low 10 x 2, saving about 6-7 plan points with no loss to the low-arm precision.",
+   "cost": "",
+   "verified": true,
+   "verdict": "Arithmetic confirmed: cells.tsv E7 plan_full USD-eq 3.4-4.2 per run vs 0.77-0.97 plan_low, so about 80% of X5's 16 points go to the high arm; high repeat sd 0.04 means a second high repeat adds little, and C1 needs one. But this is plan quota that fits inside the 30 points above the hard stop, so high 10 x 1 plus low 10 x 2 is a small trim saving about 6-7 points of the shared bucket."
+  }
+ ],
+ "dropped": 0,
+ "unverified": 0
+}

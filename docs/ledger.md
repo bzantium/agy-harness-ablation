@@ -36,3 +36,10 @@
 | D2-2 | draft | text | medium | body | takeaway 4 reads as the blind arm | verified | "refused every look at its own renders" | fixing |
 | D2-3 | draft | text | medium | repo | E3 gap is 3 of 8 early stalls carried forward; sessions not independent | verified | per-problem sentence; results.md line | fixing |
 | D2-4 | draft | text | low | repo | 13 low gaps (D2 merged.json) | mixed | fixed in the same pass; README cost and repeats fixed; plan rows closed | fixing |
+| P2-1 | plan | experiment | high | repo | X2 rule unreachable; SAFETY count was Claude Code's | verified | count corrected; X2 staged behind an event gate | done |
+| P2-2 | plan | scope | high | repo | X2 plain arm feeds no sentence unless events | verified | gated | done |
+| P2-3 | plan | scope | high | repo | X3 16K and 32K below the 5% gate; budget upper bound over cap | verified | counterfactual curve; optional 12K; cap request recomputed | done |
+| P2-4 | plan | experiment | medium | repo | X3 curve precision | verified | as P2-3 | done |
+| P2-5 | plan | experiment | medium | repo | X5 cannot reach equivalence; no better branch | verified | non-inferiority rule with better branch; half-width 0.066 | done |
+| P2-6 | plan | scope | low | repo | X1 TB lean 6 x 2 | verified | 6 x 1 | done |
+| P2-7 | plan | scope | low | repo | X5 high arm near ceiling | verified | high 10 x 1 | done |

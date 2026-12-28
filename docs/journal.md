@@ -164,3 +164,14 @@
   every E2 comparison has the same repeats on every problem (2 on coding, 1 on charts). E3 stays at
   2 repeats: pass fraction +0.275 [0.009, 0.541]; per cut event +0.149 [-0.023, 0.325], inconclusive.
 - API spend at the stop: USD 140.59 (proxy log), of the 240 cap.
+
+## Round 8: Phase 1 again (owner, 2026-12-29: Gate B not accepted)
+
+- Zero-cost evidence for the new design: agy failure rates from our proxy logs (2,559 API calls:
+  no natural 429, 503, 500, empty, safety or default-cap cut-off; one disconnect turned into a
+  fatal 500 by our proxy); Terminal-Bench events from gemini-harness-bench run tags (E5,
+  results/anatomy/runs.tsv and loop_events.tsv: agy 11 retried empty responses on
+  interleaved-vigenere, 72K to 83K responses on session-window-debug); context management from one
+  plan-route probe (results/probe/x4: 10 KB output cut, 512K compaction; plan bucket 56 to 55%).
+- Round 2 design in plan.md; plan review P2: 7 gaps, all confirmed; X2 staged, X3 cut to a
+  counterfactual curve, X5 non-inferiority, cap request 360 (440 with an optional 12K run).

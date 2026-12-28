@@ -161,9 +161,12 @@ is which parts of agy's harness carry Gemini, so the new runs are long coding se
 - Real failure rates on agy's API route, 2,559 calls: 0 HTTP 429/503, 0 real 500, 0 empty or
   malformed responses, 0 SAFETY, 0 MAX_TOKENS at the default cap. One upstream disconnect became a
   500 in our proxy and agy ended the session (1 in 132 sessions; proxy fix: return 503).
-- Terminal-Bench (the comparison post's 6 tasks, agy on the plan route): SAFETY blocks in 3 of 18
-  runs (interleaved-vigenere, html-js-filter for Claude Code), single responses of 72K to 83K output
-  tokens on session-window-debug. On the API route's 65,536 cap these become natural cut-offs.
+- Terminal-Bench (the comparison post's 6 tasks, agy on the plan route, gemini-harness-bench
+  results/anatomy/runs.tsv and loop_events.tsv): agy had 0 safety blocks and 0 cut-offs; its only
+  events were 11 empty responses retried by agy, all on interleaved-vigenere (3 of 18 runs). Single
+  responses of 72K to 83K output tokens on session-window-debug would be cut at the API route's
+  65,536 cap (about one per run, estimate). (Corrected in review P2: the 3 safety-blocked runs were
+  Claude Code's.)
 - Context management (results/probe/x4): agy cuts run_command output above about 10 KB from the
   middle (pointer to the full file), and compacts history into a summary above 512K tokens
   (`AGY_CLI_AUTO_COMPACT_OVERRIDE`; one probe confirmed the summary replaces tool outputs). In our
@@ -216,3 +219,35 @@ hard stop 25%). Wall time: about 35 h on the API lane (serial), about 12 h on th
 
 E1 one row; E2, E3, E7 replaced by X1, X3, X5 (pilots in the repo); pages one line. Title until the
 results: "Taking Apart Google's Agent Harness, One Part at a Time"; stronger only if X1 and X2 hold.
+
+
+## Round 2 design after plan review P2 (2026-12-29)
+
+P2 (docs/reviews/P2) confirmed 7 gaps; the design changes:
+
+- **X2 becomes staged.** X1's Terminal-Bench full arm runs 6 x 3 at the default cap first, and its
+  natural events are counted per run, task and type (cut-off, empty response, safety, error). The
+  recovery-stripped arm runs only if events occur in >= 4 runs on >= 2 tasks (or the
+  session-window-debug cut reproduces), and then only on the tasks that fire, judged at run level
+  with a bootstrap clustered by run. Otherwise there is no stripped arm and the post reports event
+  rates per 100 calls on real tasks, with the loop claim kept to tight budgets (E3).
+- **X3 16K and 32K cut.** On existing default-cap calls only 3.4% exceed 16K and 1.3% exceed 32K,
+  below the 5% gate. Replaced by a zero-cost counterfactual curve: share of calls each cap would
+  cut, from the E2 and X1 timelines (5.3% at 12K). A 12K run in both arms (F2 10 x 1, about USD 70)
+  is offered at Gate A as optional, with a false branch (gap CI inside +/-0.1 means "no help at 12K").
+- **X5 rule is non-inferiority.** Low is non-inferior if the lower bound of the 95% CI of
+  (low minus high) is above -0.05; better if the CI lies above 0 and the difference is >= 0.05;
+  else inconclusive. Expected half-width about 0.066 at 10 problems (P2). Arms: high 10 x 1
+  (doubles as the C1 route check), low 10 x 2; per-checkpoint passes recorded.
+- **X1 Terminal-Bench lean 6 x 1** (descriptive only).
+
+| id | runs | API USD | plan pts |
+|---|---|---:|---:|
+| X1 | F2 10 x 1 per arm (88); F3 full 6 x 3 (41), lean 6 x 1 (14) | 143 | 0 |
+| X2 | stripped arm on firing tasks only, if the gate passes | 0 to 41 | 0 |
+| X3 | counterfactual curve; optional 12K run | 0 (optional 70) | 0 |
+| X4 | measured in every session | 0 | 0 |
+| X5 | high 10 x 1, low 10 x 2 (plan route) | 0 | about 12 |
+
+Core spend about USD 143 to 184, plus 15% contingency, about 165 to 212 new. With USD 140.59 spent,
+the cap rises from 240 to 360 (stop at about 350); with the optional 12K run, to 440.
