@@ -63,6 +63,19 @@ ENV_NOTE = ("Environment: Python 3.12 is available as `python`, with these packa
             "beautifulsoup4. Installing packages is not possible.\n\n")
 
 
+def archive_ws(ws, out_dir, name):
+    """The workspace as graded (source files under 1 MB, no .git), for regrading from the repo."""
+    import tarfile
+    os.makedirs(out_dir, exist_ok=True)
+    with tarfile.open(os.path.join(out_dir, name + ".tar.gz"), "w:gz") as tf:
+        for dp, dns, fns in os.walk(ws):
+            dns[:] = [d for d in dns if d not in (".git", "__pycache__", ".venv", "node_modules")]
+            for fn in fns:
+                fp = os.path.join(dp, fn)
+                if os.path.getsize(fp) < 1_000_000:
+                    tf.add(fp, arcname=os.path.relpath(fp, ws))
+
+
 def run_problem(problem, arm, a, rep, tag, cp_range):
     """Counted runs (bench/run_exp.py): checkpoints cp_range[0]..cp_range[1] of one problem, one agy
     session each, same workspace and HOME (`carry`), graded after each checkpoint."""
@@ -85,6 +98,7 @@ def run_problem(problem, arm, a, rep, tag, cp_range):
         home = os.path.join(rd, "home")
         g = grade(problem, cp, ws, entry, rd)
         import run_exp
+        archive_ws(ws, os.path.join(run_exp.OUT, "artifacts", f"{tag[4:]}__{problem}__{arm}__r{rep}"), f"cp{cp}")
         rj = json.load(open(os.path.join(rd, "run.json")))
         rec = {**g, "rc": rj["rc"], "wall_s": rj["wall_s"], "run_id": rj["run_id"], "agy_version": rj["agy_version"],
                "stream": run_exp.stream_features(rd),

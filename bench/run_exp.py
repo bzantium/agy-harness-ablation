@@ -69,13 +69,24 @@ def stream_features(rd):
             f["steps"] += 1
             if n in ("invoke_subagent", "swarm", "run_workflow"):
                 f["subagent_calls"] += 1
-            p = ((su.get("tool_info") or {}).get("parameters") or {}).get("Path") or ""
+            prm = (su.get("tool_info") or {}).get("parameters") or {}
+            p = prm.get("Path") or ""
+            cmd = prm.get("CommandLine") or ""
+            if n == "run_command" and cmd:
+                # How the agent checks its work without looking (compensation classes)
+                tgt = "target.png" in cmd
+                own = re.search(r"render\w*\.png|screenshot|shot\w*\.png|out\w*\.png", cmd) is not None
+                pix = re.search(r"PIL|Image\.open|imread|getpixel|np\.array|numpy", cmd) is not None
+                f["cmd_pixel_probe_target"] = f.get("cmd_pixel_probe_target", 0) + (tgt and pix and not own)
+                f["cmd_render_diff"] = f.get("cmd_render_diff", 0) + (tgt and own and pix)
+                f["cmd_probe_own_render"] = f.get("cmd_probe_own_render", 0) + (own and pix and not tgt)
             if n == "read_file" and p.lower().endswith(MEDIA):
                 f["media_reads"] += 1
                 if os.path.basename(p) in ws_targets:
                     f["target_reads"] += 1
                 else:
                     f["own_media_reads"] += 1
+                    f.setdefault("own_media_names", []).append(os.path.basename(p))
         if su.get("step_type") == "agent_response" and su.get("usage") and f["first_step_input"] is None:
             f["first_step_input"] = su["usage"].get("input_tokens", 0) + su["usage"].get("cache_read_tokens", 0)
         if su.get("step_type") == "error" or e.get("event") == "error":

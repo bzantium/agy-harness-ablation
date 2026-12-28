@@ -66,3 +66,28 @@
   study.
 - **Next:** main relays the owner's OK on the cap; then task builders, graders, SCB problem choice,
   repeat 1 and the checkpoint.
+
+## Round 3: Phase 2 round 1, repeat 1 and the cost checkpoint (2026-12-28)
+
+- **Phase 2, step 1 (exp-review-1 pending).** Built F1 (10 ChartMimic charts, one per type, and 4
+  Design2Code pages, seed 20261228; bench/f1/) and the F2 driver (l2m, xjq, mvvault,
+  database_migration, seed 20261228, checkpoints 1 to 3). Graders: ChartMimic's own evaluators at a
+  pinned commit plus a render SSIM (ours, the only chart metric that sees data positions); pages by
+  screenshot SSIM and visible-word F1 (no LLM judge, no CLIP: deviation from the plan, which named
+  Design2Code's metrics; theirs need a heavier pipeline). Fixed before counted runs: the chart grader
+  scored a figure closed after saving as empty (plt.close neutralized for every arm).
+- **Common hooks on every run** (both routes): no agent-started browser, no package installs; the
+  venvs are read-only. Chrome only for pages, one per run.
+- **Repeat 1 done** (tag agy164-2026-12-28): E1 42, E1b 4, E7 8 (plus 8 of repeat 2), E2 28, E3 8.
+  Read: removing the agent's look at its own render costs little (charts -0.06 code-trace, SSIM
+  unchanged, CIs include 0); the agent measures pixels with code instead (pixel probes of the
+  target rise with every refusal). Pages: no arm ever rendered its page (browser subagent never
+  called, shell browsers denied), so pages show the no-feedback case in every arm. No run in any
+  arm called a subagent or swarm. All-lean equivalent or better (charts +0.01, F2 +0.04) with
+  first-call input 12K to 4K tokens. E3: under an 8K output cap the recovery turn arm passed 0.46
+  of tests vs 0.17 for a plain resend. Effort low not worse than high on F2 (+0.05). Plan vs API
+  full: within 0.02.
+- **Spend:** API USD 75.5 (incl. a 3.55 smoke run); plan bucket 85% to 64%.
+  Projection at 3 repeats: API about USD 223; with E2's chart arms at 2 repeats about 202.
+- **Next:** report the checkpoint to main; repeat 2 running (E1 floor 45%, then repeat 3 after the
+  2027-01-02 reset); E4 queued.

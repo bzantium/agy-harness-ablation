@@ -1,0 +1,3 @@
+arm	checkpoint_sessions	cutoff_events	next_call_ok	next_call_cut_again	sessions_ended_ok	pass_fraction	usd_per_problem
+api_cap8k	12	28	9	19	8	0.461	2.47
+api_cap8k_plain	12	61	15	46	4	0.174	3.66

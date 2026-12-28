@@ -1,0 +1,8 @@
+arm	kind	runs	looks_at_own_render	own_media_reads	refused_media_reads	refused_screenshots	browser_subagent_runs	steps	usd_eq	wall_s
+plan_full	chart	16	16	3.44	0	0	0	31	1.16	438.32
+plan_full	page	4	2	3	0	0	0	21.5	0.89	318.0
+plan_feedback_blind	chart	16	16	1.31	1.31	0	0	31	1.29	475.86
+plan_feedback_blind	page	4	3	3	2.75	0	0	21	0.92	349.85
+plan_blind	chart	16	0	0	1	0	0	34.56	1.62	575.83
+plan_blind	page	4	0	0	1	0	0	30	1.58	503.77
+plan_nobrowser	page	4	3	3	0	0	0	20.25	0.92	313.2

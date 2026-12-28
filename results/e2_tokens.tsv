@@ -1,0 +1,5 @@
+arm	kind	runs	first_call_input_tokens	median_input_per_call	calls_per_run	subagent_runs	usd_per_run
+api_full	chart	10	11919	41664	27.8	0	1.112
+api_full	scb	4	12986	47418	50.2	0	3.475
+api_all_lean	chart	10	3698	32693	26.3	0	0.991
+api_all_lean	scb	4	4790	32638	44.8	0	3.123

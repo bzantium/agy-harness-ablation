@@ -1,0 +1,2 @@
+tasks	metric	base_arm	arm	n_tasks	reps	base_mean	arm_mean	diff	ci95	base_noise
+F2 (SCB)	score	plan_full	plan_low	4	2	0.862	0.915	0.053	[-0.021, 0.126]	0.004

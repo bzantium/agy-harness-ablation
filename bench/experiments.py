@@ -40,6 +40,7 @@ ARM_DEFS = {
     "api_all_lean": {"route": "api", "hooks": dict(COMMON), "ablation": proxy("all_lean")},
     "api_cap8k": {"route": "api", "hooks": dict(COMMON), "ablation": proxy("cap8k")},
     "api_cap8k_plain": {"route": "api", "hooks": dict(COMMON), "ablation": proxy("cap8k_plain")},
+    "api_inject_cut": {"route": "api", "hooks": dict(COMMON), "ablation": proxy("inject_cut")},
 }
 
 EXPERIMENTS = {
@@ -48,4 +49,5 @@ EXPERIMENTS = {
     "E7": {"tasks": F2_PROBLEMS, "arms": ["plan_full", "plan_low"]},
     "E2": {"tasks": CHARTS + F2_PROBLEMS, "arms": ["api_full", "api_all_lean"]},
     "E3": {"tasks": F2_PROBLEMS, "arms": ["api_cap8k", "api_cap8k_plain"]},
+    "E4": {"tasks": ["xjq"], "arms": ["api_inject_cut"]},  # the fault map on a real task: one cut per checkpoint
 }
