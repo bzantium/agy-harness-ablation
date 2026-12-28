@@ -3,7 +3,7 @@
 - skill: research-post
 - rounds: P E D R
 - cycle: initial
-- post-branch: <blog branch, written before the branch is created>
+- post-branch: post/agy-harness-ablation (worktree ~/project/bzantium.github.io-agy-harness-ablation)
 - github: bzantium/agy-harness-ablation
 
 - [x] plan-review: Phase 1 plan review | evidence: docs/reviews/P1/
