@@ -185,7 +185,7 @@
    "severity": "low",
    "where": "repo",
    "claim": "The closing code link does not follow structure.md's code-link form. It does not say the repo holds the commands to rerun every number, and it does not point to the README's Reproduce section, even though that section exists.",
-   "evidence": "_posts/2027-01-12-agy-harness-ablation.md:253-254 link to the repo root and say 'The code, the per-run timelines and every number left out of this post'. structure.md 'Code link': '...the commands to rerun every number are in [the repo](https://github.com/bzantium/<repo>#reproduce)'. /home/bzantium/project/agy-harness-ablation/README.md:32 has '## Reproduce'.",
+   "evidence": "_posts/2027-01-12-agy-harness-ablation.md:253-254 link to the repo root and say 'The code, the per-run timelines and every number left out of this post'. structure.md 'Code link': '...the commands to rerun every number are in [the repo](https://github.com/bzantium/<repo>#reproduce)'. ~/project/agy-harness-ablation/README.md:32 has '## Reproduce'.",
    "action": "Point the link to https://github.com/bzantium/agy-harness-ablation#reproduce and say that the tables and figures rebuild from the committed runs on a CPU in under a minute, and that rerunning the agents needs agy, an API key and about USD 180.",
    "cost": "",
    "verified": false,
