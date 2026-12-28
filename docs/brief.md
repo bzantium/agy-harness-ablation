@@ -164,5 +164,11 @@
 - **Gate B not accepted (owner, 2026-12-29):** more experiments, designed for the topic; Phase 1
   again (plan.md "Round 2 design"). Blog PR #127 and trim PR #1 stay open for revision. No paid runs
   before Gate A. Requested: cap from USD 240 to 450.
+- **Round 2 Gate A approved (owner, 2026-12-29, relayed by main):** API cap USD 360 total (stop
+  about 350); the optional 12K run is not approved now (decide after X1 and X2, ask main);
+  Terminal-Bench with host networking via the same temporary harbor compose patch as
+  gemini-harness-bench, reverted when done, daemon.json untouched; stop if /mnt/c free space drops
+  under 20 GB, rebuildable caches and outputs on /data where possible; priority X1 then X2.
+  Report at the experiment checkpoint (after X1) and at Gate B. PR #127 and trim PR #1 stay open.
 - **Publish date:** proposed for the second week of January 2027 (the harness post goes out 2027-01-03).
 - **2026-12-29: guardrails section dropped (doesn't fit the harness-parts topic).**
