@@ -57,8 +57,14 @@ def run(task_dir, arm, ablation, settings, hooks, rep, timeout, tag, effort, ext
         shutil.copy(hooks, os.path.join(home, ".gemini", "config", "hooks.json"))
     with open(prompt_file or os.path.join(task_dir, "prompt.txt")) as f:
         prompt = f.read().strip()
+    ab = {"run_id": run_id, **(ablation or {})}
+    if ab.get("strip_media") == "keep_target" and "keep_sha256" not in ab:
+        # The task's own input files (as given, before the agent touched anything) are the targets.
+        import hashlib
+        ab["keep_sha256"] = sorted({hashlib.sha256(open(os.path.join(dp, fn), "rb").read()).hexdigest()
+                                    for dp, _, fns in os.walk(src) for fn in fns}) if os.path.isdir(src) else []
     with open(ABLATION_FILE, "w") as f:
-        json.dump({"run_id": run_id, **(ablation or {})}, f)
+        json.dump(ab, f)
     venv = os.environ.get("AHA_VENV")  # task venv first on PATH (the grader uses the same python)
     path = (f"{venv}/bin:" if venv else "") + f"{os.path.join(HOME, '.local', 'bin')}:/usr/local/bin:/usr/bin:/bin"
     env = {"HOME": home, "PATH": path,

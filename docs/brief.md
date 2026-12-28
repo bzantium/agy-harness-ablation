@@ -12,12 +12,14 @@
 - **Reader:** ML and LLM researchers and engineers who build or evaluate agents. They know what a
   coding agent and a system prompt are, and may have read the previous post; they want to know what
   a vendor harness is made of and which parts matter for the model, not how to configure a tool.
-- **Promise (provisional, decided by H1-H5):** most of what Google's harness sends Gemini on every
-  call (an IDE-oriented system prompt, verbose tool schemas, multi-agent tools) can be removed with
-  little effect on results; what carries Gemini's performance is the part that keeps the model's
-  native senses in the loop (images, PDFs, video and screenshots returned as media inside tool
-  results) and the loop's own policies (how a cut-off or blocked response is retried, what persists
-  between sessions, what a hook enforces).
+- **Promise (provisional, decided by H1-H4; reworded after plan review P1):** most of what Google's
+  harness sends Gemini on every call (an IDE-oriented system prompt, verbose tool schemas,
+  multi-agent tools) can be removed without a detectable effect on results; the part that does
+  work is the one that keeps Gemini's native senses in the loop (images, PDFs and screenshots,
+  including the agent's own renders, returned as media inside tool results). The loop's policies
+  matter differently: they decide what a failure costs once the budget is tight (how a cut-off
+  response is retried), and they enforce rules the prompt cannot (hooks held for every model where
+  prompt rules did not).
 - **Main question:** if you take Google's reference harness apart one component at a time, which
   removals hurt Gemini and which only save tokens?
 - **Prior work:**
@@ -56,34 +58,35 @@
   component) rather than one answer; the last three posts used a decision table, S2 and S3, so S2 is
   allowed (not all three).
 - **Hypotheses** (decision rules in docs/plan.md):
-  - H1 (senses): removing media from tool results (images, PDFs, screenshots) lowers visual task
-    scores clearly and raises steps; keeping the target image but blinding the agent's view of its
-    own renders lowers them less. False if the blind arm is within repeat noise of the full arm
-    (the model compensates with code, as in the chart probe).
-  - H2 (prompt and schemas): stripping the IDE-oriented system sections (15,102 to 3,225 chars) and
-    shortening tool descriptions (33,632 to 16,290 chars) leaves scores within noise and cuts input
-    tokens per call. False if either arm loses at least 10 points of test pass rate.
-  - H3 (multi-agent tools): agy rarely calls subagents or swarm unprompted, so removing those six
-    tools changes scores by less than noise. False if they are called in more than a few runs and
-    removal changes scores.
-  - H4 (loop under a tighter budget): with the output cap lowered from 65,536 to 32,000 or 16,000,
-    cut-off responses become common; agy's injected recovery turn ("keep your reasoning shorter,
-    retries remaining: 3") keeps runs alive, and replacing it with a plain resend lowers scores.
-    False if a plain resend does as well.
-  - H5 (state between sessions): across checkpoints, what carries over is the workspace (code and a
-    rules file the agent writes, injected as `<user_rules>`), not agy's HOME state (`brain/`,
-    `implicit/`). False if a fresh HOME per checkpoint lowers scores beyond noise.
+  - H1 (senses): with the target image kept, blinding the agent to its own renders and screenshots
+    (feedback-blind) lowers visual scores; removing all media (blind) is the upper bound, since it
+    also hides the spec. False if feedback-blind is within the equivalence margin of full (the agent
+    checks its work by measuring pixels instead, as in the chart probe, where 19 of 28 calls
+    measured the target before it looked at its render).
+  - H2 (prompt and schemas) and H3 (multi-agent tools): stripping the IDE-oriented system sections
+    (15,102 to 3,225 chars), shortening tool descriptions and removing the six multi-agent tools
+    (all-lean) leaves scores equivalent to full (95% CI of the paired difference inside +/-5 points
+    of test pass rate, problems resampled) and cuts input tokens per call. False if all-lean is 10
+    or more points lower with a CI excluding 0; "inconclusive" if the CI is wider than the margin.
+  - H4 (loop under a tight budget): at an 8,000-token output cap, cut-off responses are common; after
+    a cut-off, agy's recovery turn ("keep your reasoning and response shorter, retries remaining: 3")
+    makes the next attempt succeed more often than a plain resend of the same conversation. False if
+    per-event recovery is equal within the CI. At the default cap, natural cut-offs, safety blocks
+    and retryable errors are counted in every full-arm run, to say how often the policy fires at all.
+  - Session state (a checked fact, not a hypothesis after P1): what carries between SlopCodeBench
+    checkpoints is the workspace and any rules file the agent writes (injected as `<user_rules>`),
+    not agy's HOME state; checked from request diffs of the full-arm runs.
 - **Structure:**
 
   | part | section | job | words |
   |---|---|---|---:|
-  | ki | (opening) One chart, two harnesses' worth of eyes | hook: Gemini reads a chart under agy in 3 calls; with media stripped from tool results it writes a pixel parser and takes 9; motive: the previous post found the harness barely moves pass rate, so which of its parts are doing anything at all | 300 |
+  | ki | (opening) Looking at its own work | hook: under agy Gemini rebuilds a chart, renders it and opens the render to compare; blind to its own render, it diffs pixels instead (probe and E1 transcripts); motive: the previous post found the harness barely moves pass rate, so which of its parts are doing anything at all | 300 |
   | ki | (summary block) Key takeaways | S2, one sentence per component | 120 |
   | ki | What agy sends Gemini | the harness in one picture: system sections, 15 tools, media in tool results, subagents, the loop; how the ablation works (a proxy that rewrites agy's real requests on the API-key route); the task families, once | 450 |
   | seung | The parts that look heavy | E2 and E3: system prompt, tool schemas, multi-agent tools removed; scores vs tokens; why (the model's coding prior does not need the IDE manual) | 600 |
-  | jeon (core) | Gemini's eyes are in the tool results | E1: blind, feedback-blind, low resolution, browser off; transcript excerpts of compensation; main figure | 850 |
-  | jeon | The loop decides what a failure costs | E4: output cap and the recovery turn; fault-injection map (429, 503, 500, cut-off, safety block) | 500 |
-  | jeon | Rules in the prompt, rules in the loop | folds in the guardrails study: the same rules held for Gemini and not for Claude; hooks held for both; session state lives in rules files | 400 |
+  | jeon (core) | Gemini's eyes are in the tool results | E1: feedback-blind vs full as the headline (blind as the upper bound); how often and when the agent looks at its own render; how it compensates (pixel measuring, DOM snapshots); main figure | 850 |
+  | jeon | The loop decides what a failure costs | E3: per cut-off event at an 8K cap, recovery turn vs plain resend; how often the policy fires at the default cap; E4 fault map (429, 503, 500, cut-off, safety block) | 500 |
+  | jeon | Rules in the prompt, rules in the loop | folds in the guardrails study (owner, 2026-12-28): the same prompt rules held for Gemini and not for Claude; hooks held for both, whatever the model; agy's cross-session memory is itself a prompt-layer rules file | 350 |
   | gyeol | What this means | for harness builders, model builders and benchmark makers; "my read is" framing | 450 |
   | ending | Further reading, repo line | | 80 |
 

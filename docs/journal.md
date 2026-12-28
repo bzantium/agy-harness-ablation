@@ -24,3 +24,25 @@
   One headless Chrome per run, started by the runner with its own HOME (the browser subagent needs
   `$HOME/.config/google-chrome/DevToolsActivePort`); autoblog's Chrome left alone.
 - **Next:** plan review round 1 (P1), then Gate A.
+
+## Round 1: Phase 1 plan review P1, step plan-review, 2026-12-28
+
+- **Ran:** plan review P1 (docs/reviews/P1/: lenses method, promise, scope as subagents with the
+  review.js prompts, merged by hand, two skeptic subagents); one smoke run of the fixed
+  feedback-blind arm on the chart probe.
+- **Compute:** Gemini API about USD 6 in all of Phase 0 and 1 (results/probe/probe_runs.tsv);
+  plan quota untouched.
+- **Review:** 12 gaps (5 high, 3 medium, 4 low); 9 sent to skeptics, 8 confirmed, 1 refuted (the
+  rules-vs-hooks section stays: the owner asked for it, with the Gemini/Claude contrast).
+- **Decisions:** P1-1 feedback-blind now keeps media by sha256 of the task's input files (agy sends
+  image bytes unchanged, checked on probe_image and probe_chart), in parent and subagent requests;
+  P1-2 arms frozen in bench/arms; P1-3 equivalence rules with problems as the resampling unit and a
+  detectable-difference check after repeat 1; P1-4 E3 moved to an 8K cap with the cut-off event as
+  the unit; P1-5 promise reworded (the loop decides what a failure costs once the budget is tight;
+  hooks enforce what prompt rules cannot), natural loop events counted in every full-arm run; P1-6
+  feedback-blind is the headline contrast, blind the upper bound; P1-7 E5 replaced by free request
+  diffs; E1b parked; C1 conditional on the plan option; E4 without repeats. Cap proposal kept at
+  USD 400 (estimate USD 290 plus 30%).
+- **Next:** Gate A (owner). After approval: GitHub repo (private), ChartMimic and Design2Code task
+  builders and graders, SCB problem choice (4 Easy/Medium, chosen before any counted run), then
+  repeat 1 of E1 to E3 and the cost checkpoint.

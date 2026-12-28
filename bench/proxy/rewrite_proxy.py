@@ -16,7 +16,7 @@ Missing keys mean "leave as agy sent it".
 Log lines (to $PROXY_LOG) hold counts, settings and usage only, never text. With $BODY_DIR set,
 full request bodies (after rewriting) are dumped there for local inspection (gitignored).
 """
-import asyncio, copy, json, os, re, time
+import asyncio, base64, copy, hashlib, json, os, re, time
 
 from aiohttp import ClientSession, ClientTimeout, web
 
@@ -80,18 +80,24 @@ def drop_sections(text, names):
 MEDIA_KEYS = ("inlineData", "inline_data", "fileData", "file_data")
 
 
+def _media_hash(part):
+    m = part.get("inlineData") or part.get("inline_data") or {}
+    try:
+        return hashlib.sha256(base64.b64decode(m.get("data", ""))).hexdigest()
+    except Exception:
+        return None
+
+
 def _strip_media(node, placeholder, keep=None):
-    """Remove every media part (or every one after the first `keep[0]` media-carrying parts, in
-    conversation order, when `keep` is a one-item list used as a countdown). Inside a functionResponse the part is dropped and the note is
+    """Remove every media part, except parts whose decoded bytes hash into `keep` (a set of
+    sha256 hex digests: the task's target files, which agy sends byte for byte). Inside a functionResponse the part is dropped and the note is
     appended to response.output (functionResponse.parts accepts only media); elsewhere the part
     becomes a text part with the note."""
     n = 0
     if isinstance(node, dict) and isinstance(node.get("functionResponse"), dict):
         fr = node["functionResponse"]
-        media = [p for p in fr.get("parts") or [] if isinstance(p, dict) and any(k in p for k in MEDIA_KEYS)]
-        if media and keep is not None and keep[0] > 0:
-            keep[0] -= 1
-            return 0
+        media = [p for p in fr.get("parts") or [] if isinstance(p, dict) and any(k in p for k in MEDIA_KEYS)
+                 and not (keep and _media_hash(p) in keep)]
         if media:
             fr["parts"] = [p for p in fr["parts"] if p not in media]
             if not fr["parts"]:
@@ -104,8 +110,7 @@ def _strip_media(node, placeholder, keep=None):
     if isinstance(node, list):
         for i, x in enumerate(node):
             if isinstance(x, dict) and any(k in x for k in MEDIA_KEYS):
-                if keep is not None and keep[0] > 0:
-                    keep[0] -= 1
+                if keep and _media_hash(x) in keep:
                     continue
                 node[i] = {"text": placeholder}
                 n += 1
@@ -152,12 +157,15 @@ def rewrite(body, ab):
         _set_system(body, text)
         applied.append("system")
     if ab.get("strip_media"):
-        # true: every media part; "after_first": keep the first media result (the target the agent
-        # was given), strip every later one (its own renders and screenshots).
-        keep = [1] if ab["strip_media"] == "after_first" else None
+        # true: every media part; "keep_target": keep media whose bytes match a task target file
+        # (keep_sha256), strip everything else (the agent's own renders and screenshots), in parent
+        # and subagent requests alike.
+        keep = set(ab.get("keep_sha256") or []) if ab["strip_media"] == "keep_target" else None
         n = _strip_media(body.get("contents") or [], ab.get("media_placeholder", "[image omitted: visual input unavailable]"), keep)
         if n:
             applied.append(f"strip_media:{n}")
+        if keep:
+            applied.append(f"kept_target:{sum(1 for d in _iter_dicts(body.get('contents') or []) if any(k in d for k in MEDIA_KEYS) and _media_hash(d) in keep)}")
     if ab.get("media_resolution"):
         lvl = "MEDIA_RESOLUTION_" + ab["media_resolution"].upper()
         n = 0

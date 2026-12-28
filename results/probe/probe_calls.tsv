@@ -54,6 +54,32 @@ probe-probe_browser-full-r1-1798426600	6	200			STOP	send_message	35	11137	48653	
 probe-probe_browser-full-r1-1798426600	7	200			STOP		35	11137	48653	1	image/png	HIGH	65536	18313	15205	44	30	0.01271
 probe-probe_browser-full-r1-1798426600	8	200			STOP	write_file	17	15122	34440	0		HIGH	65536	13442		103	185	0.04465
 probe-probe_browser-full-r1-1798426600	9	200			STOP		17	15122	34440	0		HIGH	65536	13753	11393	122	32	0.0111
+probe-probe_chart-feedback_blind-r1-1798429120	0	200		kept_target:0	STOP	read_file,run_command	15	15202	33632	0		HIGH	65536	11813		175	32	0.03854
+probe-probe_chart-feedback_blind-r1-1798429120	1	200		kept_target:1	STOP	run_command	15	15202	33632	1	image/png	HIGH	65536	13334	9558	1185	116	0.03228
+probe-probe_chart-feedback_blind-r1-1798429120	2	200		kept_target:1	STOP	run_command	15	15202	33632	1	image/png	HIGH	65536	15813	13332	1305	681	0.03923
+probe-probe_chart-feedback_blind-r1-1798429120	3	200		kept_target:1	STOP	run_command	15	15202	33632	1	image/png	HIGH	65536	20304	15811	990	1894	0.05911
+probe-probe_chart-feedback_blind-r1-1798429120	4	200		kept_target:1	STOP	run_command	15	15202	33632	1	image/png	HIGH	65536	23600	20302	1637	1207	0.0556
+probe-probe_chart-feedback_blind-r1-1798429120	5	200		kept_target:1	STOP	run_command	15	15202	33632	1	image/png	HIGH	65536	26715	23598	1569	611	0.04559
+probe-probe_chart-feedback_blind-r1-1798429120	6	200		kept_target:1	STOP	run_command	15	15202	33632	1	image/png	HIGH	65536	29439	26713	1514	275	0.03902
+probe-probe_chart-feedback_blind-r1-1798429120	7	200		kept_target:1	STOP	run_command	15	15202	33632	1	image/png	HIGH	65536	32339	29437	925	516	0.03474
+probe-probe_chart-feedback_blind-r1-1798429120	8	200		kept_target:1	STOP	run_command	15	15202	33632	1	image/png	HIGH	65536	34820	32337	714	1084	0.03927
+probe-probe_chart-feedback_blind-r1-1798429120	9	200		kept_target:1	STOP	run_command	15	15202	33632	1	image/png	HIGH	65536	37220	34818	914	799	0.03812
+probe-probe_chart-feedback_blind-r1-1798429120	10	200		kept_target:1	STOP	run_command	15	15202	33632	1	image/png	HIGH	65536	40849	37218	1174	1300	0.05359
+probe-probe_chart-feedback_blind-r1-1798429120	11	200		kept_target:1	STOP	run_command	15	15202	33632	1	image/png	HIGH	65536	43894	40847	1291	196	0.03757
+probe-probe_chart-feedback_blind-r1-1798429120	12	200		kept_target:1	STOP	run_command	15	15202	33632	1	image/png	HIGH	65536	46334	43892	611	735	0.0341
+probe-probe_chart-feedback_blind-r1-1798429120	13	200		kept_target:1	STOP	run_command	15	15202	33632	1	image/png	HIGH	65536	48529	46332	722	489	0.03171
+probe-probe_chart-feedback_blind-r1-1798429120	14	200		kept_target:1	STOP	run_command	15	15202	33632	1	image/png	HIGH	65536	50409	46480	1124	426	0.04201
+probe-probe_chart-feedback_blind-r1-1798429120	15	200		kept_target:1	STOP	run_command	15	15202	33632	1	image/png	HIGH	65536	53179	50407	1214	573	0.04268
+probe-probe_chart-feedback_blind-r1-1798429120	16	200		kept_target:1	STOP		15	15202	33632	1	image/png	HIGH	65536	55139	51130	31	44	0.02082
+probe-probe_chart-feedback_blind-r1-1798429120	17	200		kept_target:1	STOP	run_command	15	15202	33632	1	image/png	HIGH	65536	55512	53177	1626	56	0.04021
+probe-probe_chart-feedback_blind-r1-1798429120	18	200		kept_target:1	STOP	run_command	15	15202	33632	1	image/png	HIGH	65536	58365	55215	1459	1258	0.05849
+probe-probe_chart-feedback_blind-r1-1798429120	19	200		kept_target:1	STOP	run_command	15	15202	33632	1	image/png	HIGH	65536	63222	58363	1414	491	0.05191
+probe-probe_chart-feedback_blind-r1-1798429120	20	200		kept_target:1	STOP	write_file	15	15202	33632	1	image/png	HIGH	65536	65276	63220	800	434	0.03416
+probe-probe_chart-feedback_blind-r1-1798429120	21	200		kept_target:1	STOP	run_command	15	15202	33632	1	image/png	HIGH	65536	66533	63227	501	45	0.02759
+probe-probe_chart-feedback_blind-r1-1798429120	22	200		kept_target:1	STOP	read_file,read_file	15	15202	33632	1	image/png	HIGH	65536	67186	64484	184	38	0.02111
+probe-probe_chart-feedback_blind-r1-1798429120	23	200		strip_media:2,kept_target:1	STOP	run_command	15	15202	33632	1	image/png	HIGH	65536	67491	65137	1250	93	0.03698
+probe-probe_chart-feedback_blind-r1-1798429120	24	200		strip_media:2,kept_target:1	STOP	run_command	15	15202	33632	1	image/png	HIGH	65536	70363	67489	43	365	0.02487
+probe-probe_chart-feedback_blind-r1-1798429120	25	200		strip_media:2,kept_target:1	STOP		15	15202	33632	1	image/png	HIGH	65536	70991	68314	535	25	0.02668
 probe-probe_chart-full-r1-1798428190	0	200			STOP	read_file,run_command	15	15102	33632	0		HIGH	65536	11794		174	64	0.03895
 probe-probe_chart-full-r1-1798428190	1	200			STOP	run_command	15	15102	33632	1	image/png	HIGH	65536	13346	9539	656	258	0.02656
 probe-probe_chart-full-r1-1798428190	2	200			STOP	run_command	15	15102	33632	1	image/png	HIGH	65536	15136	11589	1127	450	0.03603

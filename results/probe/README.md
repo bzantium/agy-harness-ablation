@@ -7,7 +7,7 @@ per run, sealed env, workspaces in ~/.cache/aha-runs. Every run is a row in `pro
 model call a row in `probe_calls.tsv` (both from `summarize.py`); request anatomy in
 `system_sections.tsv` and `tools.tsv` (from `anatomy.py` on a captured body; bodies themselves stay
 in the gitignored `.cache/proxy/bodies`). Cost at list price (USD per 1M: input 3.00, cached 0.15,
-output incl. thinking 15.00). Total probe spend: USD 4.9 over 24 runs (158 calls); agy plan quota
+output incl. thinking 15.00). Total probe spend: USD 5.9 over 25 runs (184 calls; the last is the feedback-blind smoke run: target kept on every call, 2 renders stripped, run completed); agy plan quota
 untouched (weekly Gemini bucket 85% remaining, `agy usage`, 2026-12-28).
 
 ## What agy sends (controllable on the API-key route)

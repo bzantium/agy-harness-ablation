@@ -4,6 +4,7 @@ probe-file_backup-full-cp2-r1-1798427753	file_backup	full-cp2	0	225.4	13	0.6363	
 probe-probe_browser-full-r1-1798426313	probe_browser	full	0	83.5	10	0.2612	"{""invoke_subagent"": 1, ""mcp_chrome_devtools_list_pages"": 1, ""read_file"": 1, ""run_command"": 2, ""send_message"": 1, ""write_file"": 1}"	{}	False			1.6.4
 probe-probe_browser-full-r1-1798426424	probe_browser	full	0	82.2	10	0.2718	"{""invoke_subagent"": 1, ""mcp_chrome_devtools_list_pages"": 1, ""run_command"": 3, ""send_message"": 1, ""write_file"": 1}"	{}	True			1.6.4
 probe-probe_browser-full-r1-1798426600	probe_browser	full	0	64.7	10	0.2356	"{""invoke_subagent"": 1, ""mcp_chrome_devtools_evaluate_script"": 1, ""mcp_chrome_devtools_list_pages"": 1, ""mcp_chrome_devtools_navigate_page"": 1, ""mcp_chrome_devtools_take_screenshot"": 1, ""mcp_chrome_devtools_take_snapshot"": 1, ""read_file"": 1, ""send_message"": 1, ""write_file"": 1}"	{}	True			1.6.4
+probe-probe_chart-feedback_blind-r1-1798429120	probe_chart	feedback_blind	0	408.1	26	1.006	"{""read_file"": 3, ""run_command"": 22, ""write_file"": 1}"	"{""strip_media"": ""keep_target""}"	False			1.6.4
 probe-probe_chart-full-r1-1798428190	probe_chart	full	0	356.5	28	0.9943	"{""edit_file"": 1, ""read_file"": 5, ""run_command"": 23, ""write_file"": 1}"	{}	False			1.6.4
 probe-probe_hello-effort_low-r1-1798427156	probe_hello	effort_low	0	8.3	2	0.049	"{""write_file"": 1}"	{}	False			1.6.4
 probe-probe_hello-effort_max-r1-1798427165	probe_hello	effort_max	1	0.9	0	0	{}	{}	False			1.6.4

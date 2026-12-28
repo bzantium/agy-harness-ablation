@@ -1,0 +1,1 @@
+{"system": {"drop_sections": ["artifacts", "conversation_transcript", "slash_commands", "messaging", "subagents", "skills", "cli_overrides"]}, "tool_desc": "short", "drop_tools": ["swarm", "invoke_subagent", "define_subagent", "manage_subagents", "send_message", "run_workflow"]}

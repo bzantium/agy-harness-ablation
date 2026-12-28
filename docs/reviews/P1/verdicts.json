@@ -1,0 +1,12 @@
+{"skeptics": 2, "verdicts": [
+{"idx":0,"real":true,"severity":"high","where":"repo"},
+{"idx":1,"real":true,"severity":"medium","where":"repo"},
+{"idx":2,"real":true,"severity":"high","where":"repo"},
+{"idx":3,"real":true,"severity":"high","where":"body"},
+{"idx":4,"real":true,"severity":"high","where":"body"},
+{"idx":5,"real":true,"severity":"medium","where":"body","note":"blind is not tautological (probe recovered values by pixel measuring); screenshots are covered by E1 pages once idx0 is fixed"},
+{"idx":6,"real":true,"severity":"medium","where":"repo"},
+{"idx":7,"real":true,"severity":"low","where":"repo"},
+{"idx":8,"real":false,"reason":"owner asked for the rules-vs-hooks section with the Gemini/Claude contrast; provenance of the reused numbers is an owner question"},
+{"idx":9,"real":"low, not sent to skeptics"},{"idx":10,"real":"low, not sent to skeptics"},{"idx":11,"real":"low, not sent to skeptics"}
+]}

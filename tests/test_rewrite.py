@@ -5,7 +5,11 @@ sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "bench", "proxy
 os.environ.setdefault("GEMINI_API_KEY", "unused")
 import rewrite_proxy as rp  # noqa: E402
 
-IMG = {"inlineData": {"data": "AAAA", "mimeType": "image/png"}, "mediaResolution": {"level": "MEDIA_RESOLUTION_HIGH"}}
+import base64, hashlib
+TARGET = base64.b64encode(b"target-bytes").decode()
+RENDER = base64.b64encode(b"render-bytes").decode()
+TARGET_SHA = hashlib.sha256(b"target-bytes").hexdigest()
+IMG = {"inlineData": {"data": TARGET, "mimeType": "image/png"}, "mediaResolution": {"level": "MEDIA_RESOLUTION_HIGH"}}
 
 
 def body():
@@ -50,12 +54,25 @@ def test_drop_sections():
     assert "<skills>" not in t and "<identity>" in t and "<guidelines>" in t
 
 
-def test_strip_media_all_and_after_first():
+def _with_render(b, idx):
+    b["contents"][idx]["parts"][0]["functionResponse"]["parts"][0]["inlineData"]["data"] = RENDER
+    return b
+
+
+def test_strip_media_all():
     out, _ = rp.rewrite(body(), {"strip_media": True})
     assert rp._count_media(out["contents"]) == 0
     assert "image omitted" in json.dumps(out["contents"][1])
-    out, _ = rp.rewrite(body(), {"strip_media": "after_first"})
-    assert rp._count_media(out["contents"][1]) == 1 and rp._count_media(out["contents"][2]) == 0
+
+
+def test_keep_target_keeps_rereads_and_strips_renders():
+    # contents[1] = target, contents[2] = a re-read of the target: both kept
+    out, _ = rp.rewrite(body(), {"strip_media": "keep_target", "keep_sha256": [TARGET_SHA]})
+    assert rp._count_media(out["contents"]) == 2
+    # a render first (as in a subagent's own screenshot), then the target: render stripped, target kept
+    b = _with_render(body(), 1)
+    out, _ = rp.rewrite(b, {"strip_media": "keep_target", "keep_sha256": [TARGET_SHA]})
+    assert rp._count_media(out["contents"][1]) == 0 and rp._count_media(out["contents"][2]) == 1
 
 
 def test_media_resolution_and_cap_and_plain_resend():
