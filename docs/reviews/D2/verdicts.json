@@ -1,0 +1,94 @@
+{
+ "round": "D2",
+ "batches": [
+  {
+   "batch": "verify:text:1",
+   "idx": [
+    0,
+    1,
+    2,
+    5,
+    6
+   ]
+  },
+  {
+   "batch": "verify:text:2",
+   "idx": [
+    7,
+    9
+   ]
+  },
+  {
+   "batch": "verify:scope:3",
+   "idx": [
+    13,
+    16
+   ]
+  }
+ ],
+ "verdicts": [
+  {
+   "idx": 0,
+   "real": true,
+   "severity": "high",
+   "where": "body",
+   "reason": "Confirmed. results.md lines 40-41 and 77: ChartMimic's own code-trace score is inconclusive for both removals (feedback-blind -0.068 [-0.175, 0.014], all-lean +0.01 [-0.065, 0.085]); only SSIM is equivalent. The post defines the chart score as SSIM alone (lines 65-66) and never names code-trace, so takeaways 1 and 4 claim more than the data. The -0.068 point estimate is not small. The reason for preferring SSIM can stay, but the headline wording must be limited to SSIM and the other metric named."
+  },
+  {
+   "idx": 1,
+   "real": true,
+   "severity": "medium",
+   "where": "repo",
+   "reason": "Confirmed in f2_problems.tsv: database_migration plain r1 0/39 0/23 0/25 and both mvvault plain runs 1/37 at cp1, while the recovery arm passed 35-39 at cp1 in those runs; xjq near-equal, l2m 0 everywhere. The 0.57 vs 0.30 gap comes mostly from 3 of 8 early stalls carried forward, so 'over the many retries of a session it added up' is a mechanism the data does not show. The headline number stands (CI per problem); one sentence in the post plus a results.md note."
+  },
+  {
+   "idx": 2,
+   "real": true,
+   "severity": "low",
+   "where": "repo",
+   "reason": "Partly confirmed: counts are right (plain 100 cuts; 26 of 64 recovery next calls thought >= 7,900). Overstated in one point: 16 of the 39 mvvault plain cuts happened during cp1 itself. The post already calls the per-cut effect inconclusive and results.md already reports first-cut-of-a-chain (0.448 vs 0.314 [-0.079, 0.358]); the 5,400 median is accurate. Nuance for repo docs, at most a clause in the post."
+  },
+  {
+   "idx": 5,
+   "real": true,
+   "severity": "medium",
+   "where": "body",
+   "reason": "Confirmed wording mismatch: the no-change result is the feedback-blind arm, where the target stayed readable (lines 163-165); the arm that refused every look was blind, which was inconclusive (lines 196-197). The preceding sentence makes the intended reading likely, but read literally the takeaway names the wrong arm. One-phrase fix that overlaps the idx 0 rewrite of the same takeaway."
+  },
+  {
+   "idx": 6,
+   "real": false,
+   "severity": "low",
+   "where": "repo",
+   "reason": "Refuted by why_a4_next_call.tsv: median thinking plus output per next call is exactly 8,000 in both arms (48 of 64 recovery and 82 of 100 plain calls reach 7,000 or more), so 'Both arms used about the whole budget' is accurate. The near-zero points spent the budget on the other panel's quantity."
+  },
+  {
+   "idx": 7,
+   "real": true,
+   "severity": "low",
+   "where": "repo",
+   "reason": "Real: results/probe/README.md (generationConfig row) records that agy sends thinkingLevel HIGH by default and bench/agy_run.py defaults --effort high, but the post never says so; the absolute shares (0.862 full vs 0.915 low, results.md E7) are also missing. One clause each in a short, inconclusive side part with no headline resting on it, so low."
+  },
+  {
+   "idx": 9,
+   "real": true,
+   "severity": "low",
+   "where": "repo",
+   "reason": "The traceability gap is real (no table or script records the first tool of a session), but the claim holds on data already on disk: in results/raw/agy164-2026-12-28/timelines/ the first tool event of every coding run (E2, E3, E7, E4) is run_command, 147 of 147; chart runs mostly open with read_file on target.png, which fits 'on the coding problems'. Checked per run, not per session inside multi-checkpoint runs. Fix: a first-tool counter in analysis/why.py and a results.md line; the hook needs no rewrite."
+  },
+  {
+   "idx": 13,
+   "real": true,
+   "severity": "low",
+   "where": "body",
+   "reason": "Word counts confirmed (image lines left out): loop 398, feedback 435, closing 448, so the D1 idx 10 fix did not make the core section the longest. The brief budgets the loop at 450 and the feedback section at 400; the blind paragraph (lines 196-197) takes a full sentence where the brief allows half, and line 227 repeats it. A trim of about 100 words with no headline claim at stake, so low. Correction to the action: the '+11% ... a hypothesis, not measured' sentence was the fix for D1 idx 8, so shorten it to a clause rather than cut it; the 'why Gemini prefers code' sentence and the blind sentence can go or shrink, 'and full blindness' can come off line 227, and the 89-word trace block can lose its two '...' comment lines."
+  },
+  {
+   "idx": 16,
+   "real": true,
+   "severity": "low",
+   "where": "repo",
+   "reason": "Confirmed in the plan.md experiments table: E5 still serves the dropped rules section with status open and has no section in results.md; E1b serves 'one sentence in the core section', but the post only says pages are left out; C1, C3 and E4 read 'open' or 'open (probe runs done)', and E1, E2, E3 and E7 are also stale 'open'. Bookkeeping only, the post is unaffected. Closing the rows is right; folding E1b in results.md is optional."
+  }
+ ]
+}

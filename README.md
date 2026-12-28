@@ -17,7 +17,7 @@ intervals over tasks, agy 1.6.4 on a WSL desktop.
 
 | part removed | tasks x repeats | score change | 95% CI | cost change |
 |---|---|---:|---:|---:|
-| prompt sections, tool text, multi-agent tools | 4 coding problems x 2 | 0.000 | [-0.006, 0.005] | -9% |
+| prompt sections, tool text, multi-agent tools | 4 coding problems x 2 | 0.000 | [-0.006, 0.005] | -8% |
 | recovery turn after a cut-off (8K cap) | 4 coding problems x 2 | **-0.275** | [-0.541, -0.009] | +18% |
 | thinking level high to low | 4 coding problems x 2 | +0.053 | [-0.021, 0.126] | **-77%** |
 | view of its own renders | 10 charts x 3 | +0.011 (SSIM) | [-0.019, 0.042] | +11% |
@@ -42,9 +42,10 @@ uv run python analysis/plots.py                            # docs/figures/
 uv run pytest -q                                           # rebuilt tables match the committed ones
 ```
 
-Rerunning the agents needs agy 1.6.4 signed in with a Google account (plan route), a Gemini API key
-for the proxy (`GEMINI_API_KEY`, API route), Google Chrome, and about USD 180 of API calls plus a
-third of a weekly plan bucket for three repeats:
+Rerunning the agents needs agy 1.6.4 signed in with a Google account (the sign-in route for E1 and
+E7, billed to the plan quota), a Gemini API key for the proxy (`GEMINI_API_KEY`, API route for E2,
+E3 and E4), and Google Chrome. The counted runs cost about USD 126 in API calls and about a third of
+a weekly plan bucket:
 
 ```bash
 bash scripts/setup_data.sh                  # ChartMimic, Design2Code, SlopCodeBench at pinned revisions; two venvs

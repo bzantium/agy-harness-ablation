@@ -32,3 +32,7 @@
 | D1-4 | draft | text | medium | repo | thinking-level part lacks cap, repeats, unit | verified | one clause | fixing |
 | D1-5 | draft | scope | medium | body | pages in three places, approved as one line | verified | one sentence in the method note | fixing |
 | D1-6 | draft | text | low | repo | eleven low gaps (D1 merged.json idx 3,4,6-12,14,15) | unverified | fixed in the same pass | fixing |
+| D2-1 | draft | text | high | body | takeaways rest on SSIM alone; code-trace inconclusive not named | verified | both metrics named; code-trace intervals given as inconclusive | fixing |
+| D2-2 | draft | text | medium | body | takeaway 4 reads as the blind arm | verified | "refused every look at its own renders" | fixing |
+| D2-3 | draft | text | medium | repo | E3 gap is 3 of 8 early stalls carried forward; sessions not independent | verified | per-problem sentence; results.md line | fixing |
+| D2-4 | draft | text | low | repo | 13 low gaps (D2 merged.json) | mixed | fixed in the same pass; README cost and repeats fixed; plan rows closed | fixing |

@@ -132,3 +132,20 @@ Cost: CPU only, no new agy runs. Unmeasurable parts are labelled hypotheses in t
 Reframe (owner, 2026-12-29): A1-A4 each become the "why" of one harness part in the post
 (A2 prompt and tools, A4 loop policy, A1 feedback channel; A3 a one-line page limitation). E1d page
 rerun not approved: E1-12 closes as a stated limitation.
+
+## Status at the end of the runs (2026-12-29)
+
+| id | status |
+|---|---|
+| E1 | done, 10 charts x 3 repeats (pages x 1); serves "the view of its own work" |
+| E1b | done, 1 repeat; repo only (pages say nothing about seeing, E1-12) |
+| E1c | not run (scope); parked |
+| E2 | done: coding 2 repeats, charts 1; repeat 3 stopped incomplete and excluded (owner) |
+| E3 | done, 2 repeats (repeat 3 not run, owner stop) |
+| E4 | done, 1 run; repo only |
+| E5 | closed: served the dropped rules section (owner decision 2026-12-29) |
+| E6 | closed: owner decision 2026-12-29 |
+| C1 | done; method note |
+| C3 | done (tests/test_rewrite.py); method note |
+| E7 | done, 2 repeats; xhigh parked |
+| A1, A2, A4 | done (analysis/why.py) |
