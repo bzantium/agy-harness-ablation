@@ -26,3 +26,9 @@
 | E1-10 | experiments | scope | medium | body | E7 third repeat, xhigh | unverified | E7 at 2 repeats; xhigh parked | done |
 | E1-11 | experiments | scope | low | repo | inject_cut repo check | unverified | not run | done |
 | E1-12 | experiments | experiment | high | body | Page null is our own artifact: COMMON hook refused the first `which chromium ...` in every page run ("Starting a browser ... is disabled"), then no browser subagent call | verified (why_a3_pages.tsv, 16/16) | E1d rerun with a neutral refusal text asked of main (plan quota only); else a stated limit | closed: limitation (owner, 2026-12-29, rerun not approved) |
+| D1-1 | draft | code | high | body | "about 90% of cut calls thinking-only" wrong (a4 ignored output tokens); mechanism is budget moved from thinking to writing | verified | why.py a4 rewritten (58% vs 76% cut while thinking; next call writes output 59% vs 41%) | fixing |
+| D1-2 | draft | text | high | body | "checks in code, not by looking" contradicted (3.5 looks a run in full) | verified | reword with 3.5 and 22% | fixing |
+| D1-3 | draft | text | medium | body | "nothing I removed mattered" breaks owner condition (a) | verified | reword with inconclusive parts | fixing |
+| D1-4 | draft | text | medium | repo | thinking-level part lacks cap, repeats, unit | verified | one clause | fixing |
+| D1-5 | draft | scope | medium | body | pages in three places, approved as one line | verified | one sentence in the method note | fixing |
+| D1-6 | draft | text | low | repo | eleven low gaps (D1 merged.json idx 3,4,6-12,14,15) | unverified | fixed in the same pass | fixing |
