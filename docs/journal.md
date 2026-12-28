@@ -117,3 +117,19 @@
   52%, colours 25%); full never calls the six tools lean removes (0 of 707 calls); every page run
   hit our own browser-command refusal before any render (E1-12); after a cut-off, the recovery
   turn shortens the next thought (median 5,400 vs 8,000 tokens).
+
+## Round 6: Phase 3 draft, harness-parts rework (2026-12-29)
+
+- First draft led with the pixel-measuring finding (owner-approved story of the morning). A claim
+  checker found 18 overstatements (equivalence margin vs half-width, 503 retried not fatal, seven
+  app sections, page cause stated as fact, l2m floor); all folded into the rework.
+- Owner change of course (relayed by main, brief): the post goes part by part through the
+  harness; vision is one part. New tables in analysis/why.py: why_parts (score and paired cost
+  change per removed part, with CIs), why_a2_input_per_run / by_call, why_a4_next_call. Effort low
+  costs 77% less per problem (paired, CI -87 to -68%) with no detectable loss.
+- Figures: parts (main), prompt_by_call, cutoff_next in the post; feedback_mix and output_cost kept
+  in docs/figures only. Cover: three machine-teardown candidates, A (bench) chosen.
+- Fresh readers 1-3 on the rendered preview (docs/reviews/F1): all three remembered the promise;
+  fixes each round (terms, method note, ending scoped to the tight budget and the one loop policy tested).
+- Numbers still marked FINAL: E2 F2 and E3 repeat 3 not landed; rerun summary.py, why.py, plots.py,
+  then recheck the loop section and the parts figure.

@@ -1,4 +1,4 @@
 exp	arm	runs	calls	max_tokens	safety
 E2	api_all_lean	18	640	0	0
-E2	api_full	18	671	0	0
+E2	api_full	19	701	0	0
 E4	api_inject_cut	1	72	0	0

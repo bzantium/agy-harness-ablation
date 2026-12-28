@@ -133,6 +133,7 @@ E2	l2m	api_all_lean	1	api	0.6546		24	0	0	0	3.061	3.061	1123	agy164-2026-12-28/E2
 E2	l2m	api_all_lean	2	api	0.6546		18	0	0	0	3.064	3.064	1112	agy164-2026-12-28/E2__l2m__api_all_lean__r2.json
 E2	l2m	api_full	1	api	0.6546		24	0	0	0	3.223	3.223	1180	agy164-2026-12-28/E2__l2m__api_full__r1.json
 E2	l2m	api_full	2	api	0.6546		25	0	0	0	3.511	3.511	1204	agy164-2026-12-28/E2__l2m__api_full__r2.json
+E2	l2m	api_full	3	api	0.6546		28	0	0	0	3.375	3.375	1152	agy164-2026-12-28/E2__l2m__api_full__r3.json
 E2	mvvault	api_all_lean	1	api	0.9195		33	0	0	0	3.104	3.104	1151	agy164-2026-12-28/E2__mvvault__api_all_lean__r1.json
 E2	mvvault	api_all_lean	2	api	0.9125		33	0	0	0	3.042	3.042	1084	agy164-2026-12-28/E2__mvvault__api_all_lean__r2.json
 E2	mvvault	api_full	1	api	0.9125		35	0	0	0	3.066	3.066	1063	agy164-2026-12-28/E2__mvvault__api_full__r1.json

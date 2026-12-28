@@ -1,14 +1,22 @@
 """Figures from results/*.tsv with plotkit: name.png and name-dark.png in docs/figures/.
 
-    uv run python analysis/plots.py
+    .venv/bin/python analysis/plots.py
+
+The figures carry no title, subtitle or source line (the post's text says what each shows); the
+empty band plotkit leaves above the plot is cropped by _trim_top. Every number is read from a
+results file, so rerunning analysis/summary.py and analysis/why.py and then this script refreshes
+them when the last API repeats land.
 """
 import csv
 import os
+import random
+from pathlib import Path
 
 import plotkit as pk
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 FIG = os.path.join(ROOT, "docs", "figures")
+ARMS = [("plan_full", "full"), ("plan_feedback_blind", "feedback-blind"), ("plan_blind", "blind")]
 
 
 def tsv(name):
@@ -16,26 +24,187 @@ def tsv(name):
         return list(csv.DictReader(f, delimiter="\t"))
 
 
-def example(size="blog"):
-    rows = tsv("example")
-    by_tag = {}  # one line per run tag (the source column starts with it)
-    for r in rows:
-        by_tag.setdefault(r["source"].split("/")[0], []).append(r)
-    xs = sorted({int(r["size"]) for r in rows})
+def ci(s):
+    lo, hi = s.strip("[]").split(",")
+    return float(lo), float(hi)
+
+
+def feedback_mix(size="blog"):
+    """What the agent does to check its chart, per run, in each E1 arm."""
+    rows = tsv("why_a1_feedback")
+    get = {(r["arm"], r["feedback"]): float(r["per_run"]) for r in rows}
     t = pk.current()
-    fig, ax = pk.figure(size, title="TITLE STATES THE FINDING",
-                        subtitle="What is plotted, units, hardware", note="Source: results/example.tsv")  # fmt: skip
-    pk.style_axes(ax, "ms")
-    pk.category_axis(ax, xs, "size")
-    for color, (tag, rs) in zip(t.series, by_tag.items()):  # at most three series
-        rs = sorted(rs, key=lambda r: int(r["size"]))
-        ys = [float(r["ms"]) for r in rs]
-        pk.line(ax, [xs.index(int(r["size"])) for r in rs], ys, color, tag, f"{ys[-1]:.2f}")
-    if len(by_tag) > 1:
-        pk.legend(ax, [(tag, c) for c, tag in zip(t.series, by_tag)], kind="line")
+    parts = [  # (label, feedback kinds, colour)
+        ("measures the target in code", ["measures target in code"], t.blue),
+        ("compares its render with the target in code", ["compares render to target in code"], t.aqua),
+        ("asks to see an image file", ["looks at target", "looks at own image"], t.orange),
+        ("measures its own render in code", ["measures own render in code"], t.gray),
+    ]
+    fig, ax = pk.figure(size, height=3.5, title="", left=1.75, right=0.7, top=0.75, bottom=0.55)
+    pk.bare_axes(ax)
+    n = len(ARMS)
+    ax.set_ylim(n - 0.5, -0.5)
+    totals = [sum(get.get((a, k), 0) for _, ks, _ in parts for k in ks) for a, _ in ARMS]
+    ax.set_xlim(0, max(totals) * 1.12)
+    ax.set_xticks([])
+    ax.set_yticks(range(n), [lab for _, lab in ARMS], color=t.ink, fontsize=pk.fs(10))
+    h = pk.bar_width(ax, 26, "y")
+    for i, (arm, _) in enumerate(ARMS):
+        vals = [sum(get.get((arm, k), 0) for k in ks) for _, ks, _ in parts]
+        spans = pk.stacked_bar(ax, i, vals, [c for *_, c in parts], h, horizontal=True)
+        for (a, b), v, (_, _, c) in zip(spans, vals, parts):
+            pk.label_inside(ax, f"{v:.1f}", a, b, i, c, size=8.5)
+        pk.value_label(ax, f"{sum(vals):.0f} a run", (sum(vals), i), 8, 0, ha="left", va="center",
+                       size=9.5)  # fmt: skip
+    pk.legend(ax, [(lab, c) for lab, _, c in parts], loc="lower left", bbox_to_anchor=(0, 1.0),
+              ncol=2, fontsize=9)  # fmt: skip
     return fig
 
 
+def output_cost(size="blog"):
+    """Each ablated arm against full: render SSIM difference and cost difference, 95% CIs."""
+    e1 = {(r["arm"], r["metric"]): r for r in tsv("e1") if r["tasks"] == "charts"}
+    pr = {(r["arm_vs_plan_full"], r["metric"]): r for r in tsv("e1_probes")}
+    t = pk.current()
+    fig, axes = pk.figure(size, height=3.4, title="", ncols=2, left=1.55, right=0.5, top=0.35,
+                          bottom=0.85, wspace=0.12)  # fmt: skip
+    arms = ARMS[1:]
+    colors = [t.blue, t.orange]
+    panels = [
+        ("render SSIM, arm minus full", lambda a: (float(e1[(a, "ssim")]["diff"]), *ci(e1[(a, "ssim")]["ci95"])), "{:+.2f}"),
+        ("cost per run vs full (%)", lambda a: tuple(100 * v / float(pr[(a, "usd_eq")]["full_mean"]) for v in
+                                                    (float(pr[(a, "usd_eq")]["diff"]), *ci(pr[(a, "usd_eq")]["ci95"]))), "{:+.0f}%"),
+    ]
+    for k, (ax, (xlabel, get, fmt)) in enumerate(zip(axes, panels)):
+        pk.style_axes(ax, None, xlabel, grid="x", yfmt=None, xfmt=fmt.replace("%", ""), baseline=False)
+        ax.axvline(0, color=t.gray, lw=1.2, zorder=1)
+        vals = [get(a) for a, _ in arms]
+        lo = min(v[1] for v in vals); hi = max(v[2] for v in vals)
+        pad = (hi - lo) * 0.25
+        ax.set_xlim(min(lo, 0) - pad, max(hi, 0) + pad * 1.6)
+        pk.category_axis(ax, [lab for _, lab in arms] if k == 0 else ["", ""], axis="y")
+        ax.set_ylim(len(arms) - 0.5, -0.5)
+        if k == 0:
+            ax.tick_params(axis="y", labelfontfamily=pk.SANS, labelcolor=t.ink, labelsize=pk.fs(10))
+        else:
+            ax.tick_params(axis="y", length=0)
+        for i, ((mid, a, b), c) in enumerate(zip(vals, colors)):
+            pk.range_dot(ax, i, a, mid, b, c)
+            pk.value_label(ax, fmt.format(mid), (b, i), 8, 0, ha="left", va="center", size=9)
+    return fig
+
+
+def parts(size="blog"):
+    """One row per removed harness part: score change (left) and cost change (right), 95% CIs."""
+    rows = tsv("why_parts")
+    t = pk.current()
+    labels = {
+        ("E2", "scb"): "lean prompt and tools (coding)",
+        ("E2", "chart"): "lean prompt and tools (charts)",
+        ("E3", "scb"): "no recovery turn, 8K cap (coding)",
+        ("E7", "scb"): "thinking level low (coding)",
+        ("E1", "chart"): "no view of own renders (charts)",
+    }
+    fig, axes = pk.figure(size, height=3.9, title="", ncols=2, left=2.75, right=0.6, top=0.35,
+                          bottom=0.85, wspace=0.14)  # fmt: skip
+    n = len(rows)
+    panels = [
+        ("score change, removed minus full", "score_diff", "ci95", 1.0, "{:+.2f}"),
+        ("cost change per run (%)", "cost_change_pct", "cost_ci95", 1.0, "{:+.0f}%"),
+    ]
+    for k, (ax, (xlabel, col, cicol, _, fmt)) in enumerate(zip(axes, panels)):
+        pk.style_axes(ax, None, xlabel, grid="x", yfmt=None, xfmt=fmt.replace("%", ""), baseline=False)
+        ax.axvline(0, color=t.gray, lw=1.2, zorder=1)
+        vals = [(float(r[col]), *ci(r[cicol])) for r in rows]
+        lo = min(v[1] for v in vals); hi = max(v[2] for v in vals)
+        pad = (hi - lo) * 0.12
+        ax.set_xlim(min(lo, 0) - pad, max(hi, 0) + pad * 2.2)
+        ax.set_ylim(n - 0.5, -0.5)
+        ax.set_yticks(range(n), [labels[(r["exp"], r["tasks"])] for r in rows] if k == 0 else [""] * n)
+        ax.tick_params(axis="y", length=0, labelfontfamily=pk.SANS, labelcolor=t.ink, labelsize=pk.fs(10))
+        for i, ((mid, a, b), r) in enumerate(zip(vals, rows)):
+            sl, sh = ci(r["ci95"])
+            c = t.orange if (sl > 0 or sh < 0) else t.blue   # the score CI excludes 0
+            pk.range_dot(ax, i, a, mid, b, c)
+            pk.value_label(ax, fmt.format(mid).replace("-0.00", "0.00").replace("+0.00", "0.00"), (b, i), 8, 0,
+                           ha="left", va="center", size=9)  # fmt: skip
+    return fig
+
+
+def prompt_by_call(size="blog"):
+    """Prompt tokens per call on the ten charts: full vs all-lean, median over runs."""
+    rows = [r for r in tsv("why_a2_input_by_call") if r["kind"] == "chart"]
+    t = pk.current()
+    fig, ax = pk.figure(size, height=3.8, title="", left=0.95, right=1.6, top=0.4, bottom=0.75)
+    pk.style_axes(ax, "prompt tokens per call", "model call", yfmt=lambda v, _=None: f"{v / 1000:.0f}K")
+    last = 20  # most runs reach call 20 in both arms (why_a2_input_by_call lists how many)
+    series = [("api_full", "full", t.gray), ("api_all_lean", "all-lean", t.blue)]
+    for arm, lab, c in series:
+        rs = [r for r in rows if r["arm"] == arm and int(r["call"]) <= last]
+        xs = [int(r["call"]) for r in rs]
+        ys = [float(r["median_prompt_tokens"]) for r in rs]
+        pk.line(ax, xs, ys, c, lab, lab)
+        pk.value_label(ax, f"{ys[0] / 1000:.1f}K", (xs[0], ys[0]), 0, 8, size=9)
+    ax.set_xlim(0.5, last + 0.5)
+    ax.set_ylim(0, None)
+    ax.set_xticks([1, 5, 10, 15, 20])
+    return fig
+
+
+def cutoff_next(size="blog"):
+    """E3: thinking tokens of the call right after a cut-off, recovery turn vs plain resend."""
+    rows = tsv("why_a4_next_call")
+    t = pk.current()
+    arms = [("api_cap8k", "recovery turn", t.blue), ("api_cap8k_plain", "plain resend", t.gray)]
+    fig, ax = pk.figure(size, height=3.2, title="", left=1.6, right=0.8, top=0.4, bottom=0.8)
+    pk.style_axes(ax, None, "thinking tokens in the next call", grid="x", yfmt=None,
+                  xfmt=lambda v, _=None: f"{v / 1000:.0f}K", baseline=False)  # fmt: skip
+    ax.set_ylim(len(arms) - 0.5, -0.5)
+    pk.category_axis(ax, [lab for _, lab, _ in arms], axis="y")
+    ax.tick_params(axis="y", labelfontfamily=pk.SANS, labelcolor=t.ink, labelsize=pk.fs(10))
+    ax.axvline(8000, color=t.ink2, lw=1, ls=(0, (4, 3)), zorder=1)
+    ax.text(8000, -0.47, "  output cap", color=t.ink2, fontsize=pk.fs(8.5), ha="left", va="top")
+    rnd = random.Random(0)
+    for i, (arm, _, c) in enumerate(arms):
+        xs = sorted(float(r["next_call_thoughts"]) for r in rows if r["arm"] == arm)
+        ys = [i + rnd.uniform(-0.22, 0.22) for _ in xs]
+        ax.scatter(xs, ys, s=22, color=c, alpha=0.55, lw=0, zorder=3)
+        med = xs[len(xs) // 2] if len(xs) % 2 else (xs[len(xs) // 2 - 1] + xs[len(xs) // 2]) / 2
+        ax.plot([med, med], [i - 0.32, i + 0.32], color=t.ink, lw=2.2, zorder=4, solid_capstyle="round")
+        pk.value_label(ax, f"median {med:,.0f}", (med, i), -10, 0, size=9, ha="right", va="center",
+                       weight="bold", bbox=dict(fc=t.bg, ec="none", pad=2), zorder=6)  # fmt: skip
+    ax.set_xlim(0, 9400)
+    return fig
+
+
+def _trim_top(folder, margin=24):
+    """Figures carry no title or source line (owner's rule): crop the empty bands plotkit leaves."""
+    from PIL import Image, ImageChops
+    for f in sorted(Path(folder).glob("*.png")):
+        if f.name.startswith("cover"):
+            continue
+        im = Image.open(f)
+        rgb = im.convert("RGB")
+        bg = Image.new("RGB", rgb.size, rgb.getpixel((rgb.width - 1, 0)))
+        box = ImageChops.difference(rgb, bg).getbbox()
+        if box:
+            top = max(0, box[1] - margin)
+            bottom = min(im.height, box[3] + margin)
+            if top > 0 or bottom < im.height:
+                im.crop((0, top, im.width, bottom)).save(f)
+
+
 if __name__ == "__main__":
-    r = pk.render_both(example, "example", FIG, alt="ONE SENTENCE WITH THE KEY NUMBERS.")
-    print(r.picture("docs/figures/"))
+    figs = [
+        (parts, "Removing each harness part, against the full harness: the lean prompt and tools change scores by 0.00 (coding) and -0.004 (charts) at 9 to 11% less cost; dropping the recovery turn under an 8K cap lowers the coding score by 0.28 (CI -0.54 to -0.01) at 18% more cost; thinking level low changes it by +0.05 (CI -0.02 to +0.13) at 77% less cost; refusing its own renders changes chart SSIM by +0.01 at 11% more cost."),
+        (feedback_mix, "In every arm most of Gemini's checks read the target's pixels in code (about 18 a run with the full harness, 12 measuring the target alone and 6 comparing a render with it); refusing it a look at its own renders halves its looks at images, and hiding the target too raises the target reads to 27 a run."),
+        (output_cost, "Against the full harness, feedback-blind changes render SSIM by +0.01 (CI -0.02 to +0.04) at about 11% more cost; blind changes it by -0.09 (CI -0.28 to +0.02) at about a third more cost."),
+        (prompt_by_call, "On the ten charts the lean rewrite starts each run at 3.7K prompt tokens instead of 11.9K, and the gap of about 8K stays fixed while the conversation grows, so by call 20 it is a small share of the prompt."),
+        (cutoff_next, "After a cut-off under an 8,000-token cap, the next call thinks for a median 5,400 tokens after agy's recovery turn and runs into the cap again (8,000) after a plain resend."),
+    ]
+    out = []
+    for fn, alt in figs:
+        out.append(pk.render_both(fn, fn.__name__, FIG, alt=alt))
+    _trim_top(FIG)
+    for r in out:
+        print(r.picture("docs/figures/"))

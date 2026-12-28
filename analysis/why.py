@@ -157,6 +157,32 @@ def a2():
     return ["arm", "runs", "tool_calls", "calls_to_tools_lean_removes", "tool_mix"], rows
 
 
+def prompt_tokens(u):
+    """Tokens the model read on one call: new input plus the cached prefix (agy reports them apart)."""
+    return (u.get("input_tokens") or 0) + (u.get("cache_read_tokens") or 0)
+
+
+def a2_input():
+    """E2: prompt size per call, full vs all-lean. The lean rewrite saves a fixed block on every
+    call, so its share of the prompt shrinks as the conversation grows."""
+    per_run, by_call = [], []
+    for kind, pat in (("chart", "f1_chart"), ("scb", "-cp")):
+        for arm in ("api_full", "api_all_lean"):
+            runs = [[prompt_tokens(e["usage"]) for e in t["events"] if e["k"] == "resp"]
+                    for t in load("cnt-E2-") if arm_of(t["run"])[2] == arm and pat in t["run"]]
+            runs = [r for r in runs if r]
+            if not runs:
+                continue
+            per_run.append([arm, kind, len(runs), round(st.median(r[0] for r in runs)),
+                            round(st.mean(sum(r) for r in runs)), round(st.mean(len(r) for r in runs), 1)])
+            for i in range(max(map(len, runs))):
+                xs = [r[i] for r in runs if len(r) > i]
+                if len(xs) >= max(3, len(runs) // 2):   # only call indices most runs reach
+                    by_call.append([arm, kind, i + 1, len(xs), round(st.median(xs))])
+    return (["arm", "kind", "runs", "first_call_prompt_tokens", "mean_prompt_tokens_per_run", "calls_per_run"], per_run,
+            ["arm", "kind", "call", "runs", "median_prompt_tokens"], by_call)
+
+
 def a3():
     """Pages: did any run try to render, and what stopped it?"""
     rows = []
@@ -201,6 +227,63 @@ def a4():
             "next_call_makes_a_tool_call", "median_thoughts_uncut_calls"], rows
 
 
+def a4_events():
+    """E3, one row per cut-off call: the thinking tokens of the call after it, and whether that call finished."""
+    rows = []
+    for t in load("cnt-E3-"):
+        exp, task, arm, rep = arm_of(t["run"])
+        cs = sorted(t["calls"], key=lambda c: c["i"] or 0)
+        for a, b in zip(cs, cs[1:]):
+            if a["finish"] == "MAX_TOKENS":
+                rows.append([arm, t["run"], a["i"], b["thoughts"], int(b["finish"] != "MAX_TOKENS")])
+    return ["arm", "run", "cut_call", "next_call_thoughts", "next_call_finishes"], rows
+
+
+PARTS = [  # (part removed, exp, task filter, base arm, arm, score metric)
+    ("prompt sections, tool text, multi-agent tools", "E2", "scb", "api_full", "api_all_lean", "score"),
+    ("prompt sections, tool text, multi-agent tools", "E2", "chart", "api_full", "api_all_lean", "ssim"),
+    ("recovery turn after a cut-off (8K cap)", "E3", "scb", "api_cap8k", "api_cap8k_plain", "score"),
+    ("thinking level high to low", "E7", "scb", "plan_full", "plan_low", "score"),
+    ("view of its own renders", "E1", "chart", "plan_full", "plan_feedback_blind", "ssim"),
+]
+
+
+def parts():
+    """One row per removed harness part: score change and cost change, arm minus base, paired per
+    task (median over repeats, mean over tasks, bootstrap over tasks as in summary.py)."""
+    import csv
+    import random
+    cells = list(csv.DictReader(open(os.path.join(ROOT, "results", "cells.tsv")), delimiter="\t"))
+
+    def per_task(exp, kind, arm, metric):
+        by = collections.defaultdict(list)
+        for c in cells:
+            k = "chart" if "chart" in c["task"] else "page" if "page" in c["task"] else "scb"
+            if c["exp"] == exp and k == kind and c["arm"] == arm and c[metric] not in ("", None):
+                by[c["task"]].append(float(c[metric]))
+        return {t: st.median(v) for t, v in by.items()}, max((len(v) for v in by.values()), default=0)
+
+    def boot(xs, scale=1.0):
+        rng = random.Random(20261228)
+        bs = sorted(st.mean(rng.choice(xs) for _ in xs) for _ in range(4000))
+        return round(st.mean(xs) * scale, 3), round(bs[100] * scale, 3), round(bs[3899] * scale, 3)
+
+    rows = []
+    for part, exp, kind, base, arm, metric in PARTS:
+        a, reps = per_task(exp, kind, arm, metric)
+        b, _ = per_task(exp, kind, base, metric)
+        ts = sorted(set(a) & set(b))
+        d, lo, hi = boot([a[t] - b[t] for t in ts])
+        ua, _ = per_task(exp, kind, arm, "usd_eq")
+        ub, _ = per_task(exp, kind, base, "usd_eq")
+        base_cost = st.mean(ub[t] for t in ts)
+        c, clo, chi = boot([ua[t] - ub[t] for t in ts], 100 / base_cost)
+        rows.append([part, exp, kind, metric, base, arm, len(ts), reps, d, f"[{lo}, {hi}]",
+                     round(c), f"[{round(clo)}, {round(chi)}]"])
+    return ["part_removed", "exp", "tasks", "metric", "base_arm", "arm", "n_tasks", "reps", "score_diff", "ci95",
+            "cost_change_pct", "cost_ci95"], rows
+
+
 def write(name, header, rows):
     with open(os.path.join(ROOT, "results", f"why_{name}.tsv"), "w") as f:
         f.write("\t".join(header) + "\n")
@@ -216,7 +299,11 @@ def main():
         extract()
     h, r, mh, mr = a1()
     write("a1_feedback", h, r); write("a1_measures", mh, mr)
-    write("a2_tools", *a2()); write("a3_pages", *a3()); write("a4_cutoffs", *a4())
+    write("a2_tools", *a2())
+    ph, pr, ch, cr = a2_input()
+    write("a2_input_per_run", ph, pr); write("a2_input_by_call", ch, cr)
+    write("a3_pages", *a3()); write("a4_cutoffs", *a4()); write("a4_next_call", *a4_events())
+    write("parts", *parts())
     print("wrote results/why_*.tsv")
 
 

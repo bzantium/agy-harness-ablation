@@ -83,7 +83,7 @@ What the agent did instead:
 | arm | kind | runs | first_call_input_tokens | median_input_per_call | calls_per_run | subagent_runs | usd_per_run |
 |---|---|---:|---:|---:|---:|---:|---:|
 | api_full | chart | 10 | 11,919 | 41,664 | 27.8 | 0 | 1.112 |
-| api_full | scb | 8 | 12,989 | 46,080 | 49.1 | 0 | 3.526 |
+| api_full | scb | 9 | 12,540 | 47,478 | 47 | 0 | 3.51 |
 | api_all_lean | chart | 10 | 3,698 | 32,693 | 26.3 | 0 | 0.991 |
 | api_all_lean | scb | 8 | 4,791 | 34,159 | 47.1 | 0 | 3.227 |
 <!-- /AUTO:e2_tokens -->
@@ -113,7 +113,7 @@ What the agent did instead:
 | tasks | n_tasks | plan_full_mean | api_full_mean | diff | ci95 | plan_usd_eq_per_run | api_usd_eq_per_run |
 |---|---:|---:|---:|---:|---|---:|---:|
 | charts | 10 | 0.756 | 0.718 | -0.038 | [-0.175, 0.079] | 1.189 | 1.112 |
-| F2 (SCB) | 4 | 0.862 | 0.864 | 0.002 | [0.0, 0.007] | 3.57 | 3.526 |
+| F2 (SCB) | 4 | 0.862 | 0.864 | 0.002 | [0.0, 0.007] | 3.57 | 3.51 |
 <!-- /AUTO:c1 -->
 
 ## Spend
@@ -123,7 +123,7 @@ What the agent did instead:
 |---|---|---:|---:|---:|
 | E1 | plan | 102 | 0 | 135.22 |
 | E1b | plan | 4 | 0 | 3.68 |
-| E2 | api | 36 | 75.06 | 75.06 |
+| E2 | api | 37 | 78.43 | 78.43 |
 | E3 | api | 16 | 48.73 | 48.73 |
 | E4 | api | 1 | 2.43 | 2.43 |
 | E7 | plan | 16 | 0 | 35.27 |
