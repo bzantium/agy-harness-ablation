@@ -1,4 +1,4 @@
-exp	task	arm	rep	passed_cp1_cp2_cp3	score	cutoffs_per_cp
+exp	task	arm	rep	passed_per_cp	score	cutoffs_per_cp
 E2	database_migration	api_all_lean	1	39/39 20/23 25/25	0.957	0 0 0
 E2	database_migration	api_all_lean	2	39/39 11/23 25/25	0.826	0 0 0
 E2	database_migration	api_full	1	39/39 11/23 25/25	0.826	0 0 0

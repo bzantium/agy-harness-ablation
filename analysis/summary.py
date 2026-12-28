@@ -57,7 +57,11 @@ def cells(dirs, exp=None):
                  "own_media_reads": 0, "denied_media": 0, "calls": sum(x.get("calls", 0) for x in px),
                  "input_per_call": [v for x in px for v in x.get("input_per_call", [])],
                  "first_step_input": (s[0] or {}).get("first_step_input"),
-                 "finish": [f for x in px for f in x.get("finish", [])], "cps": cps}
+                 "finish": [f for x in px for f in x.get("finish", [])], "cps": cps,
+                 "events": _sum_events(x.get("events") for x in px),
+                 "truncated_outputs": sum(x.get("truncated_outputs", 0) for x in s),
+                 "compactions": sum(x.get("compactions", 0) for x in s),
+                 "max_prompt_tokens": max((x.get("max_prompt_tokens", 0) for x in s), default=0)}
         else:
             s, px = d.get("stream") or {}, d.get("proxy") or {}
             kind = "chart" if r["task"].startswith("f1_chart") else "page"
@@ -71,9 +75,19 @@ def cells(dirs, exp=None):
                  "own_media_reads": s.get("own_media_reads", 0), "target_reads": s.get("target_reads", 0),
                  "denied_media": s.get("denied_media", 0), "denied_screenshot": s.get("denied_screenshot", 0),
                  "calls": px.get("calls", 0), "input_per_call": px.get("input_per_call", []),
-                 "first_step_input": s.get("first_step_input"), "finish": px.get("finish", []), "grade": d.get("grade")}
+                 "first_step_input": s.get("first_step_input"), "finish": px.get("finish", []), "grade": d.get("grade"),
+                 "events": _sum_events([px.get("events")]), "truncated_outputs": s.get("truncated_outputs", 0),
+                 "compactions": s.get("compactions", 0), "max_prompt_tokens": s.get("max_prompt_tokens", 0)}
         c.update(exp=r["exp"], task=r["task"], arm=r["arm"], rep=r["rep"], route=r["route"], source=f"{tag}/{rel}")
         out.append(c)
+    return out
+
+
+def _sum_events(evs):
+    out = {}
+    for e in evs:
+        for k, v in (e or {}).items():
+            out[k] = out.get(k, 0) + v
     return out
 
 
@@ -109,7 +123,9 @@ def noise(cs, arm, metric="score"):
     return round(st.median(rs), 3) if rs else ""
 
 
-def _cmp_rows(cs, pairs, groups):
+def _cmp_rows(cs, pairs, groups, rule=None):
+    """rule(paired result) -> verdict; default: verdict(lo, hi), the equivalence rule."""
+    rule = rule or (lambda r: verdict(r["lo"], r["hi"]))
     rows = []
     for gname, kinds in groups:
         sub = [c for c in cs if c["kind"] in kinds]
@@ -120,7 +136,7 @@ def _cmp_rows(cs, pairs, groups):
                     n_rep = max((c["rep"] for c in sub if c["arm"] == arm), default=0)
                     rows.append([gname, metric, base, arm, r["n_tasks"], n_rep, r["base"], r["arm"], r["diff"],
                                  f"[{r['lo']}, {r['hi']}]", round((r["hi"] - r["lo"]) / 2, 3), noise(sub, base, metric),
-                                 noise(sub, arm, metric), verdict(r["lo"], r["hi"])])
+                                 noise(sub, arm, metric), rule(r)])
     return rows
 
 
@@ -136,6 +152,16 @@ def verdict(lo, hi, margin=MARGIN):
         return "worse"
     if lo > 0 and (lo + hi) / 2 >= margin:
         return "better"
+    return "inconclusive"
+
+
+def verdict_noninferior(lo, diff, margin=MARGIN):
+    """X5 (plan.md, review P2): low is better if the CI lies above 0 and diff >= margin, non-inferior
+    if the CI's lower bound is above -margin, else inconclusive."""
+    if lo > 0 and diff >= margin:
+        return "better"
+    if lo > -margin:
+        return "non-inferior"
     return "inconclusive"
 
 
@@ -299,10 +325,10 @@ def e3(dirs):
 def f2_problems(dirs):
     """Per problem and checkpoint: tests passed / total, every F2 arm, one column per repeat."""
     rows = []
-    for c in [c for c in cells(dirs, {"E2", "E3", "E4", "E7"}) if c["kind"] == "scb"]:
+    for c in [c for c in cells(dirs, {"E2", "E3", "E4", "E7", "X1", "X5"}) if c["kind"] == "scb"]:
         rows.append([c["exp"], c["task"], c["arm"], c["rep"], " ".join(f"{cp['passed']}/{cp['total']}" for cp in c["cps"]),
                      round(c["score"], 3), " ".join(str(((cp.get("proxy") or {}).get("finish") or []).count("MAX_TOKENS")) for cp in c["cps"]) if c["route"] == "api" else ""])
-    return ["exp", "task", "arm", "rep", "passed_cp1_cp2_cp3", "score", "cutoffs_per_cp"], sorted(rows)
+    return ["exp", "task", "arm", "rep", "passed_per_cp", "score", "cutoffs_per_cp"], sorted(rows)
 
 
 def natural_cutoffs(dirs):
@@ -314,6 +340,65 @@ def natural_cutoffs(dirs):
     for e, a, n, m, sft in rows:
         k = (e, a); x = agg.setdefault(k, [0, 0, 0, 0]); x[0] += 1; x[1] += n; x[2] += m; x[3] += sft
     return ["exp", "arm", "runs", "calls", "max_tokens", "safety"], [[*k, *v] for k, v in sorted(agg.items())]
+
+
+def x1(dirs):
+    """X1 prompt ballast, F2 round 2: all-lean vs full, equivalence rule (95% CI inside +/-0.05)."""
+    cs = cells(dirs, {"X1"})
+    return CMP_HEADER, _cmp_rows(cs, [("api_all_lean", "api_full")], [("F2 (SCB)", {"scb"})])
+
+
+def x5(dirs):
+    """X5 thinking level, F2 round 2: low minus high (plan route), non-inferiority rule."""
+    cs = cells(dirs, {"X5"})
+    return CMP_HEADER, _cmp_rows(cs, [("plan_low", "plan_full")], [("F2 (SCB)", {"scb"})],
+                                 rule=lambda r: verdict_noninferior(r["lo"], r["diff"]))
+
+
+EVENT_KEYS = ["max_tokens", "safety", "empty", "upstream_error", "http_429", "http_503", "http_5xx_other"]
+
+
+def x_events(dirs):
+    """Natural events per 100 model calls on the API route (agy's default output cap), by arm and
+    task, plus an all-tasks row per arm. Injected faults (E4) and capped arms (E3) are left out."""
+    cs = [c for c in cells(dirs, {"E2", "X1", "X2"}) if c["route"] == "api"]
+    header = ["exp", "arm", "task", "runs", "calls", "events", *[f"{k}_per100" for k in EVENT_KEYS],
+              "recovery_turns_per100", "events_per100"]
+    rows = []
+    groups = sorted({(c["exp"], c["arm"]) for c in cs})
+    for e, arm in groups:
+        sub = [c for c in cs if c["exp"] == e and c["arm"] == arm]
+        for task in sorted({c["task"] for c in sub}) + ["all"]:
+            g = [c for c in sub if task in ("all", c["task"])]
+            ev = _sum_events(c["events"] for c in g)
+            n = ev.get("gen_calls", 0)
+            if not n:
+                continue
+            tot = sum(ev.get(k, 0) for k in EVENT_KEYS)
+            per = lambda v: round(100 * v / n, 2)
+            rows.append([e, arm, task, len(g), n, tot, *[per(ev.get(k, 0)) for k in EVENT_KEYS],
+                         per(ev.get("recovery_turns_new", 0)), per(tot)])
+    return header, rows
+
+
+def x4_context(dirs):
+    """X4, agy's context management in every session: run_command outputs cut at about 10 KB,
+    history compactions, and the largest prompt; the ablation runs only if one fires in >= 10% of
+    sessions (a session = one agy run: an F1 cell or one F2 checkpoint)."""
+    header = ["exp", "arm", "sessions", "truncated_outputs", "sessions_with_truncation", "compactions",
+              "sessions_with_compaction", "max_prompt_tokens"]
+    rows = []
+    cs = cells(dirs)
+    for e, arm in sorted({(c["exp"], c["arm"]) for c in cs}):
+        sess = []
+        for c in cs:
+            if c["exp"] == e and c["arm"] == arm:
+                sess += [cp.get("stream") or {} for cp in c["cps"]] if c["kind"] == "scb" else [
+                    {k: c[k] for k in ("truncated_outputs", "compactions", "max_prompt_tokens")}]
+        rows.append([e, arm, len(sess), sum(x.get("truncated_outputs", 0) for x in sess),
+                     sum(1 for x in sess if x.get("truncated_outputs")), sum(x.get("compactions", 0) for x in sess),
+                     sum(1 for x in sess if x.get("compactions")), max((x.get("max_prompt_tokens", 0) for x in sess), default=0)])
+    return header, rows
 
 
 def e7(dirs):
@@ -364,7 +449,8 @@ def failures(dirs):
 
 TABLES = {"cells": cells_table, "e1": e1, "e1_behavior": e1_behavior, "e1_probes": e1_probes,
           "agent_failures": agent_failures, "f2_problems": f2_problems, "natural_cutoffs": natural_cutoffs, "e1b": e1b, "e2": e2, "e2_tokens": e2_tokens,
-          "e3": e3, "e7": e7, "c1": c1, "spend": spend, "failures": failures}
+          "e3": e3, "e7": e7, "c1": c1, "x1": x1, "x5": x5, "x_events": x_events, "x4_context": x4_context,
+          "spend": spend, "failures": failures}
 
 
 # ------------------------------------------------------------------------------------ plumbing

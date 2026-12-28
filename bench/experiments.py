@@ -17,6 +17,9 @@ CHARTS = [t for t in F1_TASKS if t.startswith("f1_chart_")]
 PAGES = [t for t in F1_TASKS if t.startswith("f1_page_")]
 F2_PROBLEMS = ["l2m", "xjq", "mvvault", "database_migration"]  # seed 20261228: 2 Easy + 2 Medium
 F2_CHECKPOINTS = (1, 3)
+# Round 2 (docs/plan.md "Round 2 design"): the 4 problems above plus 6 more, checkpoints 1 to 4.
+F2_R2 = F2_PROBLEMS + ["cfgpipe", "forge", "migrate_configs", "env_manager", "etl_pipeline", "recli"]
+F2_R2_CHECKPOINTS = (1, 4)
 
 
 def hooks(name):
@@ -52,4 +55,10 @@ EXPERIMENTS = {
     "E2": {"tasks": CHARTS + F2_PROBLEMS, "arms": ["api_full", "api_all_lean"], "rep_limit": {"f1_": 1}},
     "E3": {"tasks": F2_PROBLEMS, "arms": ["api_cap8k", "api_cap8k_plain"]},
     "E4": {"tasks": ["xjq"], "arms": ["api_inject_cut"]},  # the fault map on a real task: one cut per checkpoint
+    # Round 2 (RUN_TAG agy164-2026-12-29). checkpoints: F2 range for the experiment (default
+    # F2_CHECKPOINTS); arm_reps: arm -> last repeat run for that arm.
+    "X1": {"tasks": F2_R2, "arms": ["api_full", "api_all_lean"], "checkpoints": F2_R2_CHECKPOINTS,
+           "arm_reps": {"api_full": 1, "api_all_lean": 1}},
+    "X5": {"tasks": F2_R2, "arms": ["plan_full", "plan_low"], "checkpoints": F2_R2_CHECKPOINTS,
+           "arm_reps": {"plan_full": 1, "plan_low": 2}},
 }

@@ -134,6 +134,56 @@ Two counters of target measurement appear in the post, and they nest:
 the target's pixels; why_a1_feedback splits it into "measures target in code" (target alone, 12)
 and "compares render to target in code" (6). The 95%-before-the-first-draft share refers to the 12.
 
+## Round 2 (RUN_TAG agy164-2026-12-29; docs/plan.md "Round 2 design")
+
+F2 is 10 SlopCodeBench problems, checkpoints 1 to 4, one agy session per checkpoint. The grader
+passes every test of every checkpoint 1 to 4 on each problem's reference solution
+(`bench/scb.py --problem <p> --reference`).
+
+### X1. Prompt ballast, all-lean vs full (API route; equivalent if the 95% CI is inside +/-0.05)
+
+<!-- AUTO:x1 -->
+(no rows)
+<!-- /AUTO:x1 -->
+
+### X5. Thinking level, low minus high (plan route; non-inferior if the CI's lower bound is above -0.05, better if it is above 0 and diff >= 0.05)
+
+<!-- AUTO:x5 -->
+(no rows)
+<!-- /AUTO:x5 -->
+
+### Natural events per 100 calls (API route, default output cap)
+
+Counted per model call from the proxy log; injected faults are left out. `empty` is an HTTP 200
+with no visible text and no function call (finish not MAX_TOKENS or safety); `upstream_error` is a
+connection error the proxy returned to agy as a 503. Round 1's E2 rows are the baseline.
+
+<!-- AUTO:x_events -->
+(no rows)
+<!-- /AUTO:x_events -->
+
+### X4. agy's context management in every session
+
+`truncated_outputs`: run_command outputs agy cut at about 10 KB; `compactions`: history summaries
+(stream steps of type checkpoint); `max_prompt_tokens`: the largest prompt of any model step.
+Round 1 cells were backfilled from their run folders (analysis/backfill.py).
+
+<!-- AUTO:x4_context -->
+| exp | arm | sessions | truncated_outputs | sessions_with_truncation | compactions | sessions_with_compaction | max_prompt_tokens |
+|---|---|---:|---:|---:|---:|---:|---:|
+| E1 | plan_blind | 34 | 0 | 0 | 0 | 0 | 0 |
+| E1 | plan_feedback_blind | 34 | 0 | 0 | 0 | 0 | 0 |
+| E1 | plan_full | 34 | 0 | 0 | 0 | 0 | 0 |
+| E1b | plan_nobrowser | 4 | 0 | 0 | 0 | 0 | 0 |
+| E2 | api_all_lean | 34 | 0 | 0 | 0 | 0 | 0 |
+| E2 | api_full | 34 | 0 | 0 | 0 | 0 | 0 |
+| E3 | api_cap8k | 24 | 0 | 0 | 0 | 0 | 0 |
+| E3 | api_cap8k_plain | 24 | 0 | 0 | 0 | 0 | 0 |
+| E4 | api_inject_cut | 3 | 0 | 0 | 0 | 0 | 0 |
+| E7 | plan_full | 24 | 0 | 0 | 0 | 0 | 0 |
+| E7 | plan_low | 24 | 0 | 0 | 0 | 0 | 0 |
+<!-- /AUTO:x4_context -->
+
 ## Spend
 
 <!-- AUTO:spend -->

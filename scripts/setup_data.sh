@@ -25,6 +25,12 @@ git -C .cache/scb-problems checkout -q 9cd9ca3
 [ -x .cache/f1-venv/bin/python ] || { uv venv -q -p 3.11 .cache/f1-venv && uv pip install -q -p .cache/f1-venv/bin/python \
   matplotlib==3.8.4 numpy==1.26.4 pandas==2.1.4 scipy==1.12.0 seaborn==0.13.2 squarify==0.4.3 networkx==3.2.1 \
   python-dotenv==1.0.1 matplotlib-venn==0.11.10 pillow==13.0.0 scikit-image==0.22.0 colormath==3.0.0; }
-[ -x .cache/scb-venv/bin/python ] || { uv venv -q -p 3.12 .cache/scb-venv && uv pip install -q -p .cache/scb-venv/bin/python \
-  beautifulsoup4==4.15.0 cssselect==1.6.0 deepdiff==9.3.0 httpx==0.29.0 jsonschema==4.26.0 lxml==6.2.1 matplotlib==3.11.2 numpy==2.5.5 pandas==3.1.2 pyarrow==27.0.0 pytest==9.2.0 pyyaml==6.0.5 requests==2.34.2 ; }
+# The SCB venv is installed (or topped up) from this pinned list on every run, then its lib/ is made
+# read-only again so the agent cannot change it. toml: migrate_configs writes TOML (round 2).
+[ -x .cache/scb-venv/bin/python ] || uv venv -q -p 3.12 .cache/scb-venv
+chmod -R u+w .cache/scb-venv/lib
+uv pip install -q -p .cache/scb-venv/bin/python \
+  beautifulsoup4==4.15.0 cssselect==1.6.0 deepdiff==9.3.0 httpx==0.29.0 jsonschema==4.26.0 lxml==6.2.1 matplotlib==3.11.2 \
+  numpy==2.5.5 pandas==3.1.2 pyarrow==27.0.0 pytest==9.2.0 pyyaml==6.0.5 requests==2.34.2 toml==0.10.2
+chmod -R a-w .cache/scb-venv/lib
 echo "data and graders ready in .cache/"

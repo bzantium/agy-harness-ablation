@@ -13,12 +13,15 @@ before each run):
    "fault": {"kind": "max_tokens"|"http500"|"safety", "call_index": 3}}
 Missing keys mean "leave as agy sent it".
 
+An upstream connection error (aiohttp ClientError, ServerDisconnectedError, a timeout) before the
+response starts is logged with "event": "upstream_error" and returned to agy as HTTP 503.
+
 Log lines (to $PROXY_LOG) hold counts, settings and usage only, never text. With $BODY_DIR set,
 full request bodies (after rewriting) are dumped there for local inspection (gitignored).
 """
 import asyncio, base64, copy, hashlib, json, os, re, time
 
-from aiohttp import ClientSession, ClientTimeout, web
+from aiohttp import ClientError, ClientSession, ClientTimeout, web
 
 UPSTREAM = os.environ.get("UPSTREAM", "https://generativelanguage.googleapis.com")
 LOCAL_KEY = os.environ.get("PROXY_LOCAL_KEY", "sk-local-agy")
@@ -313,20 +316,43 @@ async def handle(request):
     headers = {k: v for k, v in request.headers.items()
                if k.lower() not in ("host", "x-goog-api-key", "content-length", "accept-encoding")}
     headers["x-goog-api-key"] = REAL_KEY
-    resp = web.StreamResponse()
+    resp = None
     collected = bytearray()
-    async with ClientSession(timeout=ClientTimeout(total=1800)) as s:
-        async with s.request(request.method, UPSTREAM + request.path, params=q, data=body_out, headers=headers) as up:
-            resp.set_status(up.status)
-            for k, v in up.headers.items():
-                if k.lower() in ("content-type",):
-                    resp.headers[k] = v
-            await resp.prepare(request)
-            async for chunk in up.content.iter_any():
-                collected.extend(chunk)
-                await resp.write(chunk)
-            rec["status"] = up.status
-    await resp.write_eof()
+    try:
+        async with ClientSession(timeout=ClientTimeout(total=1800)) as s:
+            async with s.request(request.method, UPSTREAM + request.path, params=q, data=body_out, headers=headers) as up:
+                rec["status"] = up.status
+                resp = web.StreamResponse()
+                resp.set_status(up.status)
+                for k, v in up.headers.items():
+                    if k.lower() in ("content-type",):
+                        resp.headers[k] = v
+                await resp.prepare(request)
+                async for chunk in up.content.iter_any():
+                    collected.extend(chunk)
+                    try:
+                        await resp.write(chunk)
+                    except ConnectionResetError:  # agy closed its side; not an upstream error
+                        rec["event"] = "client_gone"
+                        break
+    except (ClientError, asyncio.TimeoutError) as e:
+        # Upstream connection error (disconnect, reset, timeout). Before any byte went to agy it
+        # becomes a 503 UNAVAILABLE, which agy resends (an unhandled exception here was a 500 and
+        # ended the session). Mid-stream the status is already sent: log it and drop the
+        # connection, so agy sees a broken stream rather than a short but clean one.
+        rec.update({"event": "upstream_error", "upstream_error": f"{type(e).__name__}: {str(e)[:160]}",
+                    "latency_s": round(time.time() - t0, 3)})
+        if resp is None or not resp.prepared:
+            rec["status"] = 503
+            rec["returned"] = 503
+            _log(rec)
+            return web.json_response({"error": {"code": 503, "status": "UNAVAILABLE",
+                                                "message": "upstream connection error (proxy)"}}, status=503)
+        rec["event"] = "upstream_error_midstream"
+        _log(rec)
+        raise
+    if rec.get("event") != "client_gone":
+        await resp.write_eof()
     if is_gen:
         usage, finish, calls, text_chars = _usage_from_stream(bytes(collected))
         rec.update({"usage": usage, "finish": finish, "calls_out": calls, "text_chars": text_chars})

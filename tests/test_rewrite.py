@@ -81,3 +81,39 @@ def test_media_resolution_and_cap_and_plain_resend():
     assert levels == {"MEDIA_RESOLUTION_LOW"}
     assert out["generationConfig"]["maxOutputTokens"] == 16000
     assert len(out["contents"]) == 3
+
+
+def test_upstream_disconnect_becomes_503_and_is_logged(tmp_path, monkeypatch):
+    """An upstream that closes the connection without answering: agy gets a 503 (which it resends),
+    not a 500, and calls.jsonl records the event."""
+    import asyncio
+    from aiohttp.test_utils import TestClient, TestServer
+    from aiohttp import web
+
+    async def go():
+        async def drop(reader, writer):  # read the request, then hang up with no response
+            await reader.read(1024)
+            writer.close()
+        up = await asyncio.start_server(drop, "127.0.0.1", 0)
+        port = up.sockets[0].getsockname()[1]
+        monkeypatch.setattr(rp, "UPSTREAM", f"http://127.0.0.1:{port}")
+        log, abl = tmp_path / "calls.jsonl", tmp_path / "ablation.json"
+        abl.write_text(json.dumps({"run_id": "t-disconnect"}))
+        monkeypatch.setattr(rp, "LOG", str(log))
+        monkeypatch.setattr(rp, "ABLATION_FILE", str(abl))
+        app = web.Application()
+        app.router.add_route("*", "/{tail:.*}", rp.handle)
+        async with TestClient(TestServer(app)) as cl:
+            r = await cl.post("/v1beta/models/m:streamGenerateContent?alt=sse", json=body(),
+                              headers={"x-goog-api-key": rp.LOCAL_KEY})
+            status, js = r.status, await r.json()
+        up.close()
+        await up.wait_closed()
+        return status, js, [json.loads(l) for l in log.read_text().splitlines()]
+
+    status, js, recs = asyncio.run(go())
+    assert status == 503 and js["error"]["status"] == "UNAVAILABLE"
+    assert len(recs) == 1
+    rec = recs[0]
+    assert rec["event"] == "upstream_error" and rec["status"] == 503 and rec["run_id"] == "t-disconnect"
+    assert "ServerDisconnectedError" in rec["upstream_error"] and rp.REAL_KEY not in json.dumps(rec)

@@ -2,6 +2,7 @@
 
     python bench/scb.py --problem file_backup --arm full [--checkpoints 1-2] [--ablation '{}']
         [--state carry|fresh_home] [--rep 1] [--tag probe]
+    python bench/scb.py --problem file_backup --reference [--checkpoints 1-4]   # grader check, no agy
 
 Each checkpoint's spec (checkpoint_N.md, placeholders filled for a Python entry file) is a new agy
 conversation in the same workspace. `--state carry` keeps agy's HOME (brain/, implicit/) between
@@ -58,8 +59,28 @@ def regrade(run_dirs, problem, entry):
     return out
 
 
+def grade_reference(problem, cps, out_dir):
+    """The grader on the problem's own reference solution (zero model cost): solutions/checkpoint_N is
+    copied to a scratch workspace and graded as an agent's workspace would be."""
+    import yaml
+    entry = yaml.safe_load(open(os.path.join(SCB, problem, "config.yaml")))["entry_file"]
+    out = []
+    for cp in cps:
+        with tempfile.TemporaryDirectory(dir=os.path.join(ROOT, ".cache")) as td:
+            ws = os.path.join(td, "ws")
+            shutil.copytree(os.path.join(SCB, problem, "solutions", f"checkpoint_{cp}"), ws)
+            files = os.path.join(SCB, problem, "files")
+            if os.path.isdir(files) and not os.path.exists(os.path.join(ws, "files")):
+                shutil.copytree(files, os.path.join(ws, "files"))  # as the agent's workspace has them
+            d = os.path.join(out_dir, problem)
+            os.makedirs(d, exist_ok=True)
+            out.append({"problem": problem, **grade(problem, cp, ws, entry, d)})
+    return out
+
+
+# Every package in scripts/setup_data.sh's pinned scb-venv list (pytest aside).
 ENV_NOTE = ("Environment: Python 3.12 is available as `python`, with these packages installed: pyyaml, "
-            "jsonschema, deepdiff, httpx, requests, pyarrow, pandas, numpy, matplotlib, lxml, cssselect, "
+            "toml, jsonschema, deepdiff, httpx, requests, pyarrow, pandas, numpy, matplotlib, lxml, cssselect, "
             "beautifulsoup4. Installing packages is not possible.\n\n")
 
 
@@ -121,7 +142,14 @@ def main():
     ap.add_argument("--rep", type=int, default=1)
     ap.add_argument("--tag", default="probe")
     ap.add_argument("--timeout", type=int, default=1800)
+    ap.add_argument("--reference", action="store_true", help="grade the reference solution; no agy run")
     a = ap.parse_args()
+    if a.reference:
+        lo, hi = (int(x) for x in (a.checkpoints if a.checkpoints != "all" else "1-4").split("-"))
+        res = grade_reference(a.problem, range(lo, hi + 1), os.path.join(ROOT, ".cache", "scb-reference"))
+        for g in res:
+            print(json.dumps({k: g[k] for k in ("problem", "cp", "passed", "failed", "total")}), flush=True)
+        return res
     import yaml
     with open(os.path.join(SCB, a.problem, "config.yaml")) as f:
         cfg = yaml.safe_load(f)
