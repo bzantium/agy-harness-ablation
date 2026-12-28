@@ -1,0 +1,1 @@
+target.png is a chart from a paper, with no source code available. Write chart.py, a matplotlib script that reproduces it as closely as possible (same chart type, data, text, layout and colors) and saves it to output.png at the same size. Run it so output.png exists.

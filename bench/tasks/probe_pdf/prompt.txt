@@ -1,0 +1,1 @@
+Read spec.pdf and clip.mp4 in this folder. Write facts.txt with two lines: the API port stated in the PDF, and the colors shown in the video in order.

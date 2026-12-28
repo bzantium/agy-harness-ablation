@@ -1,0 +1,1 @@
+The image chart.png in this folder is a bar chart. Write answer.json mapping each bar label to its value, e.g. {"label": 1}. Use only what the chart shows.

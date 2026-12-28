@@ -1,0 +1,159 @@
+run_id	call	status	fault	applied	finish	calls_out	n_tools_sent	system_chars_sent	tool_schema_chars_sent	n_media	media_mime	thinking_level	max_output_tokens	prompt_tokens	cached_tokens	output_tokens	thinking_tokens	cost_usd
+probe-file_backup-full-cp1-r1-1798427425	0	200			STOP	run_command	15	15142	33632	0		HIGH	65536	14378		68	99	0.04564
+probe-file_backup-full-cp1-r1-1798427425	1	200			STOP	run_command	15	15142	33632	0		HIGH	65536	14708	12321	94	43	0.01106
+probe-file_backup-full-cp1-r1-1798427425	2	200			STOP	run_command	15	15142	33632	0		HIGH	65536	15097	12659	87	93	0.01191
+probe-file_backup-full-cp1-r1-1798427425	3	200			STOP	run_command	15	15142	33632	0		HIGH	65536	15599	13048	220	20335	0.31794
+probe-file_backup-full-cp1-r1-1798427425	4	200			STOP	write_file	15	15142	33632	0		HIGH	65536	36357		4181	4479	0.23897
+probe-file_backup-full-cp1-r1-1798427425	5	200			STOP	run_command	15	15142	33632	0		HIGH	65536	45040	36355	327	99	0.0379
+probe-file_backup-full-cp1-r1-1798427425	6	200			STOP	run_command	15	15142	33632	0		HIGH	65536	46071	42991	358	3171	0.06862
+probe-file_backup-full-cp1-r1-1798427425	7	200			STOP	run_command	15	15142	33632	0		HIGH	65536	50416	46069	193	124	0.02471
+probe-file_backup-full-cp1-r1-1798427425	8	200			STOP	write_file	15	15142	33632	0		HIGH	65536	50767	48367	5472	929	0.11047
+probe-file_backup-full-cp1-r1-1798427425	9	200			STOP	run_command	15	15142	33632	0		HIGH	65536	57191	50765	141	20	0.02931
+probe-file_backup-full-cp1-r1-1798427425	10	200			STOP	run_command	15	15142	33632	0		HIGH	65536	62221	57189	58	74	0.02565
+probe-file_backup-full-cp1-r1-1798427425	11	200			STOP		15	15142	33632	0		HIGH	65536	62593	60172	780	31	0.02845
+probe-file_backup-full-cp2-r1-1798427753	0	200			STOP	run_command	15	15142	33632	0		HIGH	65536	14662		56	74	0.04594
+probe-file_backup-full-cp2-r1-1798427753	1	200			STOP	read_file,run_command	15	15142	33632	0		HIGH	65536	15065	12605	116	26	0.0114
+probe-file_backup-full-cp2-r1-1798427753	2	200			STOP	run_command	15	15142	33632	0		HIGH	65536	19401	15063	51	2509	0.05367
+probe-file_backup-full-cp2-r1-1798427753	3	200			STOP	run_command	15	15142	33632	0		HIGH	65536	22401	19399	300	6063	0.10736
+probe-file_backup-full-cp2-r1-1798427753	4	200			STOP	run_command	15	15142	33632	0		HIGH	65536	28960	22399	583	143	0.03393
+probe-file_backup-full-cp2-r1-1798427753	5	200			STOP	run_command	15	15142	33632	0		HIGH	65536	29803	26911	401	405	0.0248
+probe-file_backup-full-cp2-r1-1798427753	6	200			STOP	run_command	15	15142	33632	0		HIGH	65536	30657	27754	427	104	0.02084
+probe-file_backup-full-cp2-r1-1798427753	7	200			STOP	run_command	15	15142	33632	0		HIGH	65536	31236	28608	556	4237	0.08407
+probe-file_backup-full-cp2-r1-1798427753	8	200			STOP	edit_file	15	15142	33632	0		HIGH	65536	36073	31234	3617	1756	0.0998
+probe-file_backup-full-cp2-r1-1798427753	9	200			STOP	run_command	15	15142	33632	0		HIGH	65536	41527	36071	3933	563	0.08922
+probe-file_backup-full-cp2-r1-1798427753	10	200			STOP	run_command	15	15142	33632	0		HIGH	65536	46124	41525	48	53	0.02154
+probe-file_backup-full-cp2-r1-1798427753	11	200			STOP	read_file	15	15142	33632	0		HIGH	65536	46312	44075	76	30	0.01491
+probe-file_backup-full-cp2-r1-1798427753	12	200			STOP		15	15142	33632	0		HIGH	65536	48986	46310	885	35	0.02877
+probe-probe_browser-full-r1-1798426313	0	200			STOP	invoke_subagent	15	15122	33632	0		HIGH	65536	11854		140	331	0.04263
+probe-probe_browser-full-r1-1798426313	1	200			STOP		15	15122	33632	0		HIGH	65536	12581	9536	52	20	0.01165
+probe-probe_browser-full-r1-1798426313	2	200			STOP	mcp_chrome_devtools_list_pages	35	11137	48653	0		HIGH	65536	14479		29	260	0.04777
+probe-probe_browser-full-r1-1798426313	3	200			STOP	send_message	35	11137	48653	0		HIGH	65536	14948	12199	347	583	0.02403
+probe-probe_browser-full-r1-1798426313	4	200			STOP		35	11137	48653	0		HIGH	65536	15936	12899	24	12	0.01159
+probe-probe_browser-full-r1-1798426313	5	200			STOP	read_file	17	15122	34440	0		HIGH	65536	13221		108	340	0.04638
+probe-probe_browser-full-r1-1798426313	6	200			STOP	run_command	17	15122	34440	0		HIGH	65536	15450	12805	117	654	0.02142
+probe-probe_browser-full-r1-1798426313	7	200			STOP	run_command	17	15122	34440	0		HIGH	65536	20124	15448	83	462	0.02452
+probe-probe_browser-full-r1-1798426313	8	200			STOP	write_file	17	15122	34440	0		HIGH	65536	20767	18075	103	265	0.01631
+probe-probe_browser-full-r1-1798426313	9	200			STOP		17	15122	34440	0		HIGH	65536	21158	18718	240	77	0.01488
+probe-probe_browser-full-r1-1798426424	0	200			STOP	invoke_subagent	15	15122	33632	0		HIGH	65536	11855		137	410	0.04377
+probe-probe_browser-full-r1-1798426424	1	200			STOP		15	15122	33632	0		HIGH	65536	12654	9537	56	38	0.01219
+probe-probe_browser-full-r1-1798426424	2	200			STOP	mcp_chrome_devtools_list_pages	35	11137	48653	0		HIGH	65536	14473		29	244	0.04751
+probe-probe_browser-full-r1-1798426424	3	200			STOP	send_message	35	11137	48653	0		HIGH	65536	14926	12195	290	858	0.02724
+probe-probe_browser-full-r1-1798426424	4	200			STOP		35	11137	48653	0		HIGH	65536	16132	12877	23	25	0.01242
+probe-probe_browser-full-r1-1798426424	5	200			STOP	run_command	17	15122	34440	0		HIGH	65536	13257		122	411	0.04777
+probe-probe_browser-full-r1-1798426424	6	200			STOP	run_command	17	15122	34440	0		HIGH	65536	17629	12900	139	326	0.0231
+probe-probe_browser-full-r1-1798426424	7	200			STOP	run_command	17	15122	34440	0		HIGH	65536	19518	15580	106	759	0.02713
+probe-probe_browser-full-r1-1798426424	8	200			STOP	write_file	17	15122	34440	0		HIGH	65536	20481	17469	103	253	0.017
+probe-probe_browser-full-r1-1798426424	9	200			STOP		17	15122	34440	0		HIGH	65536	20860	18432	172	72	0.01371
+probe-probe_browser-full-r1-1798426600	0	200			STOP	invoke_subagent	15	15122	33632	0		HIGH	65536	11855		157	334	0.04293
+probe-probe_browser-full-r1-1798426600	2	200			STOP	mcp_chrome_devtools_list_pages	35	11137	48653	0		HIGH	65536	14488		29	314	0.04861
+probe-probe_browser-full-r1-1798426600	3	200			STOP	mcp_chrome_devtools_navigate_page	35	11137	48653	0		HIGH	65536	14868	12190	63	38	0.01138
+probe-probe_browser-full-r1-1798426600	1	200			STOP		15	15122	33632	0		HIGH	65536	12592	9537	41	79	0.0124
+probe-probe_browser-full-r1-1798426600	4	200			STOP	mcp_chrome_devtools_take_snapshot,mcp_chrome_devtools_evaluate_script,mcp_chrome_devtools_take_screenshot	35	11137	48653	0		HIGH	65536	15080	12819	404	37	0.01532
+probe-probe_browser-full-r1-1798426600	5	200			STOP	read_file	35	11137	48653	0		HIGH	65536	15994	13031	108	19	0.01275
+probe-probe_browser-full-r1-1798426600	6	200			STOP	send_message	35	11137	48653	1	image/png	HIGH	65536	17254	15078	514	487	0.0238
+probe-probe_browser-full-r1-1798426600	7	200			STOP		35	11137	48653	1	image/png	HIGH	65536	18313	15205	44	30	0.01271
+probe-probe_browser-full-r1-1798426600	8	200			STOP	write_file	17	15122	34440	0		HIGH	65536	13442		103	185	0.04465
+probe-probe_browser-full-r1-1798426600	9	200			STOP		17	15122	34440	0		HIGH	65536	13753	11393	122	32	0.0111
+probe-probe_chart-full-r1-1798428190	0	200			STOP	read_file,run_command	15	15102	33632	0		HIGH	65536	11794		174	64	0.03895
+probe-probe_chart-full-r1-1798428190	1	200			STOP	run_command	15	15102	33632	1	image/png	HIGH	65536	13346	9539	656	258	0.02656
+probe-probe_chart-full-r1-1798428190	2	200			STOP	run_command	15	15102	33632	1	image/png	HIGH	65536	15136	11589	1127	450	0.03603
+probe-probe_chart-full-r1-1798428190	3	200			STOP	run_command	15	15102	33632	1	image/png	HIGH	65536	17806	15134	792	2477	0.05932
+probe-probe_chart-full-r1-1798428190	4	200			STOP	run_command	15	15102	33632	1	image/png	HIGH	65536	21303	17804	1233	1162	0.04909
+probe-probe_chart-full-r1-1798428190	5	200			STOP	run_command	15	15102	33632	1	image/png	HIGH	65536	24383	21301	581	1127	0.03806
+probe-probe_chart-full-r1-1798428190	6	200			STOP	run_command	15	15102	33632	1	image/png	HIGH	65536	27208	24381	1207	825	0.04262
+probe-probe_chart-full-r1-1798428190	7	200			STOP	run_command	15	15102	33632	1	image/png	HIGH	65536	29883	27206	732	134	0.0251
+probe-probe_chart-full-r1-1798428190	8	200			STOP	run_command	15	15102	33632	1	image/png	HIGH	65536	31197	27834	795	529	0.03412
+probe-probe_chart-full-r1-1798428190	9	200			STOP	run_command	15	15102	33632	1	image/png	HIGH	65536	33048	29148	560	741	0.03559
+probe-probe_chart-full-r1-1798428190	10	200			STOP	run_command	15	15102	33632	1	image/png	HIGH	65536	35816	33046	920	1343	0.04721
+probe-probe_chart-full-r1-1798428190	11	200			STOP	run_command	15	15102	33632	1	image/png	HIGH	65536	38887	35814	898	663	0.03801
+probe-probe_chart-full-r1-1798428190	12	200			STOP	run_command	15	15102	33632	1	image/png	HIGH	65536	41260	38885	1290	99	0.03379
+probe-probe_chart-full-r1-1798428190	13	200			STOP	run_command	15	15102	33632	1	image/png	HIGH	65536	43276	39211	871	1210	0.04929
+probe-probe_chart-full-r1-1798428190	14	200			STOP	run_command	15	15102	33632	1	image/png	HIGH	65536	45851	43274	959	163	0.03105
+probe-probe_chart-full-r1-1798428190	15	200			STOP	run_command	15	15102	33632	1	image/png	HIGH	65536	47310	43802	1103	700	0.04414
+probe-probe_chart-full-r1-1798428190	16	200			STOP	run_command	15	15102	33632	1	image/png	HIGH	65536	49403	47308	1234	902	0.04542
+probe-probe_chart-full-r1-1798428190	17	200			STOP	run_command	15	15102	33632	1	image/png	HIGH	65536	52258	49401	1179	280	0.03787
+probe-probe_chart-full-r1-1798428190	18	200			STOP	run_command	15	15102	33632	1	image/png	HIGH	65536	53895	50209	456	241	0.02904
+probe-probe_chart-full-r1-1798428190	19	200			STOP	run_command	15	15102	33632	1	image/png	HIGH	65536	54912	51846	386	518	0.03053
+probe-probe_chart-full-r1-1798428190	20	200			STOP	write_file	15	15102	33632	1	image/png	HIGH	65536	56165	52863	666	1076	0.04397
+probe-probe_chart-full-r1-1798428190	21	200			STOP	run_command	15	15102	33632	1	image/png	HIGH	65536	57930	54116	389	49	0.02613
+probe-probe_chart-full-r1-1798428190	22	200			STOP	read_file,read_file	15	15102	33632	1	image/png	HIGH	65536	58458	56163	180	44	0.01867
+probe-probe_chart-full-r1-1798428190	23	200			STOP	run_command	15	15102	33632	3	image/png	HIGH	65536	60945	58456	806	575	0.03695
+probe-probe_chart-full-r1-1798428190	24	200			STOP	edit_file	15	15102	33632	3	image/png	HIGH	65536	62412	58896	120	179	0.02387
+probe-probe_chart-full-r1-1798428190	25	200			STOP	run_command,read_file	15	15102	33632	3	image/png	HIGH	65536	62787	60363	269	34	0.02087
+probe-probe_chart-full-r1-1798428190	26	200			STOP	read_file	15	15102	33632	4	image/png	HIGH	65536	64485	60943	67	145	0.02295
+probe-probe_chart-full-r1-1798428190	27	200			STOP		15	15102	33632	5	image/png	HIGH	65536	65830	62436	583	51	0.02906
+probe-probe_hello-effort_low-r1-1798427156	0	200			STOP	write_file	15	15162	33632	0		LOW	65536	11756		70	185	0.03909
+probe-probe_hello-effort_low-r1-1798427156	1	200			STOP		15	15162	33632	0		LOW	65536	12034	9553	54	16	0.00993
+probe-probe_hello-effort_xhigh-r1-1798427173	0	200			STOP	write_file	15	15182	33632	0		XHIGH	65536	11763		71	805	0.04843
+probe-probe_hello-effort_xhigh-r1-1798427173	1	200			STOP		15	15182	33632	0		XHIGH	65536	12662	9559	55	29	0.012
+probe-probe_hello-fault_http429-r1-1798426865	0		http429				15	15192	33632	0		HIGH	65536					0.0
+probe-probe_hello-fault_http429-r1-1798426865	1	200			STOP	write_file	15	15192	33632	0		HIGH	65536	11785		73	75	0.03757
+probe-probe_hello-fault_http429-r1-1798426865	2	200			STOP		15	15192	33632	0		HIGH	65536	11956	9582	57	16	0.00965
+probe-probe_hello-fault_http500-r1-1798426722	0		http500				15	15192	33632	0		HIGH	65536					0.0
+probe-probe_hello-fault_http503-r1-1798426877	0		http503				15	15192	33632	0		HIGH	65536					0.0
+probe-probe_hello-fault_http503-r1-1798426877	1	200			STOP	write_file	15	15192	33632	0		HIGH	65536	11794		72	353	0.04176
+probe-probe_hello-fault_http503-r1-1798426877	2	200			STOP		15	15192	33632	0		HIGH	65536	12242	9591	57	18	0.01052
+probe-probe_hello-fault_max_tokens-r1-1798426711	0		max_tokens				15	15222	33632	0		HIGH	65536					0.0
+probe-probe_hello-fault_max_tokens-r1-1798426711	1	200			STOP	write_file	15	15222	33632	0		HIGH	65536	11807		72	74	0.03761
+probe-probe_hello-fault_max_tokens-r1-1798426711	2	200			STOP		15	15222	33632	0		HIGH	65536	11976	9572	56	9	0.00962
+probe-probe_hello-fault_safety-r1-1798426723	0		safety				15	15182	33632	0		HIGH	65536					0.0
+probe-probe_hello-fault_safety-r1-1798426723	1	200			STOP	write_file	15	15182	33632	0		HIGH	65536	11793		69	322	0.04124
+probe-probe_hello-fault_safety-r1-1798426723	2	200			STOP		15	15182	33632	0		HIGH	65536	12207	9555	54	31	0.01066
+probe-probe_hello-full-r1-1798426220		200					0											0.0
+probe-probe_hello-full-r1-1798426220		200					0											0.0
+probe-probe_hello-lean-r1-1798426731	0	200		drop_tools,tool_desc_short,system,max_output_tokens	STOP	write_file	5	3225	8017	0		HIGH	32000	2924		68	502	0.01732
+probe-probe_hello-lean-r1-1798426731	1	200		drop_tools,tool_desc_short,system,max_output_tokens	STOP		5	3225	8017	0		HIGH	32000	3517	721	52	16	0.00952
+probe-probe_image-full-r1-1798426254	0	200			STOP	read_file	15	15102	33632	0		HIGH	65536	11772		67	146	0.03851
+probe-probe_image-full-r1-1798426254	1	200			STOP	write_file	15	15102	33632	1	image/png	HIGH	65536	13090	9539	104	221	0.01696
+probe-probe_image-full-r1-1798426254	2	200			STOP		15	15102	33632	1	image/png	HIGH	65536	13438	11041	139	18	0.0112
+probe-probe_image-nomedia-r1-1798426692	0	200			STOP	read_file	15	15132	33632	0		HIGH	65536	11778		68	112	0.03803
+probe-probe_image-nomedia-r1-1798426692	1	400		strip_media:1			15	15132	33632	0		HIGH	65536					0.0
+probe-probe_image-nomedia-r1-1798426781	0	200			STOP	read_file	15	15132	33632	0		HIGH	65536	11771		68	172	0.03891
+probe-probe_image-nomedia-r1-1798426781	1	200		strip_media:1	STOP	run_command	15	15132	33632	0		HIGH	65536	12054	9538	127	229	0.01432
+probe-probe_image-nomedia-r1-1798426781	2	200		strip_media:1	STOP	run_command	15	15132	33632	0		HIGH	65536	12625	10005	782	166	0.02358
+probe-probe_image-nomedia-r1-1798426781	3	200		strip_media:1	STOP	run_command	15	15132	33632	0		HIGH	65536	14170	11588	1315	289	0.03354
+probe-probe_image-nomedia-r1-1798426781	4	200		strip_media:1	STOP	run_command	15	15132	33632	0		HIGH	65536	16137	12121	1347	465	0.04105
+probe-probe_image-nomedia-r1-1798426781	5	200		strip_media:1	STOP	run_command	15	15132	33632	0		HIGH	65536	19807	16135	1243	578	0.04075
+probe-probe_image-nomedia-r1-1798426781	6	200		strip_media:1	STOP	write_file	15	15132	33632	0		HIGH	65536	22913	19805	105	1292	0.03325
+probe-probe_image-nomedia-r1-1798426781	7	200		strip_media:1	STOP	run_command	15	15132	33632	0		HIGH	65536	24333	20864	53	36	0.01487
+probe-probe_image-nomedia-r1-1798426781	8	200		strip_media:1	STOP		15	15132	33632	0		HIGH	65536	24644	22284	148	22	0.01297
+probe-probe_memory-s1-r1-1798427049	0	200			STOP	read_file,run_command	15	15092	33632	0		HIGH	65536	11784		164	276	0.04195
+probe-probe_memory-s1-r1-1798427049	1	200			STOP	read_file	15	15092	33632	0		HIGH	65536	14170	11785	76	63	0.01101
+probe-probe_memory-s1-r1-1798427049	2	200			STOP	run_command	15	15092	33632	0		HIGH	65536	14771	12121	80	263	0.01491
+probe-probe_memory-s1-r1-1798427049	3	200			STOP	run_command	15	15092	33632	0		HIGH	65536	15268	12722	94	29	0.01139
+probe-probe_memory-s1-r1-1798427049	4	200			STOP	run_command	15	15092	33632	0		HIGH	65536	15721	13219	84	209	0.01388
+probe-probe_memory-s1-r1-1798427049	5	200			STOP	write_file,write_file	15	15092	33632	0		HIGH	65536	16141	13672	162	522	0.01972
+probe-probe_memory-s1-r1-1798427049	6	200			STOP		15	15092	33632	0		HIGH	65536	16868	14092	132	129	0.01436
+probe-probe_memory-s2-r1-1798427128	0	200			STOP	run_command	15	15674	33632	0		HIGH	65536	11928		62	236	0.04025
+probe-probe_memory-s2-r1-1798427128	1	200			STOP	write_file	15	15674	33632	0		HIGH	65536	12416	9727	74	142	0.01277
+probe-probe_memory-s2-r1-1798427128	2	200			STOP		15	15674	33632	0		HIGH	65536	12655	10367	110	20	0.01037
+probe-probe_pdf-full-r1-1798427255	0	200			STOP	read_file,read_file	15	15082	33632	0		HIGH	65536	11771		164	262	0.0417
+probe-probe_pdf-full-r1-1798427255	1	200			STOP	read_file	15	15082	33632	2	application/pdf,video/mp4	HIGH	65536	13144	9541	79	86	0.01472
+probe-probe_pdf-full-r1-1798427255	2	200			STOP	write_file	15	15082	33632	3	application/pdf,video/mp4	HIGH	65536	14140	11772	75	152	0.01227
+probe-probe_pdf-full-r1-1798427255	3	200			STOP		15	15082	33632	3	application/pdf,video/mp4	HIGH	65536	14390	11772	159	19	0.01229
+probe-probe_subagent-full-r1-1798426913	0	200			STOP	invoke_subagent,invoke_subagent	15	15132	33632	0		HIGH	65536	11801		219	483	0.04593
+probe-probe_subagent-full-r1-1798426913	2	200			STOP		15	15132	33632	0		HIGH	65536	13004	9547	117	20	0.01386
+probe-probe_subagent-full-r1-1798426913	1	200			STOP	write_file	13	14659	30130	0		HIGH	65536	10872		123	553	0.04276
+probe-probe_subagent-full-r1-1798426913	3	200			STOP	write_file	13	14659	30130	0		HIGH	65536	10891		135	440	0.0413
+probe-probe_subagent-full-r1-1798426913	4	200			STOP	send_message	13	14659	30130	0		HIGH	65536	11571	8632	119	12	0.01208
+probe-probe_subagent-full-r1-1798426913	6	200			STOP		13	14659	30130	0		HIGH	65536	11760	9522	3	7	0.00829
+probe-probe_subagent-full-r1-1798426913	7	200			STOP		15	15132	33632	0		HIGH	65536	13327	10955	63	127	0.01161
+probe-probe_subagent-full-r1-1798426913	5	200			STOP	send_message	13	14659	30130	0		HIGH	65536	11489	8632	124	277	0.01588
+probe-probe_subagent-full-r1-1798426913	8	200			STOP		13	14659	30130	0		HIGH	65536	11948	9440	9	12	0.00925
+probe-probe_subagent-full-r1-1798426913	9	200			STOP	read_file,read_file	15	15132	33632	0		HIGH	65536	13708	11597	115	21	0.01011
+probe-probe_subagent-full-r1-1798426913	10	200			STOP		15	15132	33632	0		HIGH	65536	14027	11597	158	387	0.0172
+probe-probe_swarm-full-r1-1798426958	0	200			STOP	read_file	15	15102	33632	0		HIGH	65536	11787		73	585	0.04523
+probe-probe_swarm-full-r1-1798426958	1	200			STOP	swarm,swarm,swarm	15	15102	33632	0		HIGH	65536	13033	9531	256	1136	0.03282
+probe-probe_swarm-full-r1-1798426958	3	200			STOP	write_file	15	15102	33632	0		HIGH	65536	14789	11581	271	235	0.01895
+probe-probe_swarm-full-r1-1798426958	2	200			STOP	write_file,read_board	12	20440	28901	0		HIGH	65536	12068		134	942	0.05234
+probe-probe_swarm-full-r1-1798426958	4	200			STOP	write_file,read_board	12	20446	28901	0		HIGH	65536	12065		146	411	0.04455
+probe-probe_swarm-full-r1-1798426958	5	200			STOP		15	15102	33632	0		HIGH	65536	15318	12740	151	37	0.01247
+probe-probe_swarm-full-r1-1798426958	6	200			STOP	run_command	12	20440	28901	0		HIGH	65536	13512	9791	262	67	0.01757
+probe-probe_swarm-full-r1-1798426958	7	200			STOP	run_command	12	20446	28901	0		HIGH	65536	12990	9785	189	81	0.01513
+probe-probe_swarm-full-r1-1798426958	8	200			STOP	post_message,swarm_wait	12	20440	28901	0		HIGH	65536	13933	11841	124	61	0.01083
+probe-probe_swarm-full-r1-1798426958	10	200			STOP	read_board	18	15102	36424	0		HIGH	65536	16316		17	10	0.04935
+probe-probe_swarm-full-r1-1798426958	11	200			STOP	swarm_wait	18	15102	36424	0		HIGH	65536	16530	14267	17	98	0.01065
+probe-probe_swarm-full-r1-1798426958	9	200			STOP	post_message,swarm_wait	12	20446	28901	0		HIGH	65536	13349	10941	118	208	0.01376
+probe-probe_swarm-full-r1-1798426958	12	200			STOP	read_board,read_file,read_file	18	15102	36424	0		HIGH	65536	16853	14481	129	31	0.01169
+probe-probe_swarm-full-r1-1798426958	13	200			STOP	swarm,swarm	18	15102	36424	0		HIGH	65536	17375	14804	45	466	0.0176
+probe-probe_swarm-full-r1-1798426958	14	200			STOP		18	15102	36424	0		HIGH	65536	17937	15326	189	26	0.01336

@@ -1,0 +1,103 @@
+"""SlopCodeBench (scb-problems) driver for agy: one session per checkpoint, same workspace.
+
+    python bench/scb.py --problem file_backup --arm full [--checkpoints 1-2] [--ablation '{}']
+        [--state carry|fresh_home] [--rep 1] [--tag probe]
+
+Each checkpoint's spec (checkpoint_N.md, placeholders filled for a Python entry file) is a new agy
+conversation in the same workspace. `--state carry` keeps agy's HOME (brain/, implicit/) between
+checkpoints, as a user would get; `fresh_home` gives every checkpoint a new HOME. After each
+checkpoint the problem's own pytest suite runs against the workspace (that checkpoint's tests;
+the suite is never visible to the agent).
+"""
+import argparse, json, os, re, shutil, subprocess, sys, tempfile, time
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import agy_run  # noqa: E402
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+SCB = os.path.join(ROOT, ".cache", "scb-problems")
+PY = os.path.join(ROOT, ".cache", "scb-venv", "bin", "python")
+
+
+def spec(problem, cp, entry):
+    with open(os.path.join(SCB, problem, f"checkpoint_{cp}.md")) as f:
+        t = f.read()
+    t = re.sub(r"<!--.*?-->\s*", "", t, count=1, flags=re.S)  # canary header
+    t = t.replace("%%%ENTRYPOINT:entry_file%%%", f"{entry}.py").replace("%%%ENTRYPOINT:entry_command%%%", f"python {entry}.py")
+    return t
+
+
+def grade(problem, cp, ws, entry, out_dir):
+    with tempfile.TemporaryDirectory(dir=os.path.join(ROOT, ".cache")) as td:
+        tests = os.path.join(td, "tests")
+        shutil.copytree(os.path.join(SCB, problem, "tests"), tests)
+        files = os.path.join(SCB, problem, "files")
+        if os.path.isdir(files):
+            shutil.copytree(files, os.path.join(tests, "assets", "files"))
+        junit = os.path.join(out_dir, f"junit_cp{cp}.xml")
+        p = subprocess.run([PY, "-m", "pytest", "-q", "-p", "no:cacheprovider", "-o", "addopts=", f"--rootdir={td}",
+                            f"--basetemp={os.path.join(td, 'bt')}", f"--junitxml={junit}",
+                            os.path.join(tests, f"test_checkpoint_{cp}.py"),
+                            f"--entrypoint={PY} {os.path.join(ws, entry + '.py')}", f"--checkpoint=checkpoint_{cp}"],
+                           cwd=td, capture_output=True, text=True, timeout=1800)
+    tail = p.stdout.strip().splitlines()[-1] if p.stdout.strip() else p.stderr[-300:]
+    m = {k: int(v) for v, k in re.findall(r"(\d+) (passed|failed|error|errors)", tail)}
+    passed, failed = m.get("passed", 0), m.get("failed", 0) + m.get("error", 0) + m.get("errors", 0)
+    return {"cp": cp, "passed": passed, "failed": failed, "total": passed + failed, "summary": tail}
+
+
+def regrade(run_dirs, problem, entry):
+    """Grade finished checkpoint runs again (e.g. after a grader fix); the agent is not rerun."""
+    out = []
+    for rd in run_dirs:
+        cp = int(re.search(r"-cp(\d+)-", os.path.basename(rd)).group(1))
+        ws = json.load(open(os.path.join(rd, "run.json"))).get("ws") or os.path.join(rd, "ws")
+        g = grade(problem, cp, ws, entry, rd)
+        json.dump(g, open(os.path.join(rd, "grade.json"), "w"))
+        out.append(g)
+    return out
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--problem", required=True)
+    ap.add_argument("--arm", default="full")
+    ap.add_argument("--checkpoints", default="all")
+    ap.add_argument("--ablation", default="{}")
+    ap.add_argument("--state", default="carry", choices=["carry", "fresh_home"])
+    ap.add_argument("--rep", type=int, default=1)
+    ap.add_argument("--tag", default="probe")
+    ap.add_argument("--timeout", type=int, default=1800)
+    a = ap.parse_args()
+    import yaml
+    with open(os.path.join(SCB, a.problem, "config.yaml")) as f:
+        cfg = yaml.safe_load(f)
+    entry = cfg["entry_file"]
+    cps = sorted(int(k.split("_")[1]) for k in cfg["checkpoints"])
+    if a.checkpoints != "all":
+        lo, hi = (int(x) for x in a.checkpoints.split("-"))
+        cps = [c for c in cps if lo <= c <= hi]
+    task_dir = os.path.join(ROOT, ".cache", "scb-tasks", a.problem)
+    os.makedirs(os.path.join(task_dir, "repo"), exist_ok=True)
+    files = os.path.join(SCB, a.problem, "files")
+    if os.path.isdir(files) and not os.path.exists(os.path.join(task_dir, "repo", "files")):
+        shutil.copytree(files, os.path.join(task_dir, "repo", "files"))
+    results, home, ws = [], None, None
+    for cp in cps:
+        pf = os.path.join(task_dir, f"prompt_cp{cp}.txt")
+        with open(pf, "w") as f:
+            f.write(spec(a.problem, cp, entry))
+        rd = agy_run.run(task_dir, f"{a.arm}-cp{cp}", json.loads(a.ablation), {}, None, a.rep, a.timeout,
+                         a.tag, "high", [], False, home if a.state == "carry" else None, ws, pf)
+        ws = os.path.join(rd, "ws") if ws is None else ws
+        home = os.path.join(rd, "home")
+        g = grade(a.problem, cp, ws, entry, rd)
+        with open(os.path.join(rd, "grade.json"), "w") as f:
+            json.dump(g, f)
+        results.append({**g, "run_dir": rd})
+        print(json.dumps(g))
+    return results
+
+
+if __name__ == "__main__":
+    main()

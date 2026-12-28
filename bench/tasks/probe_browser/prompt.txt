@@ -1,0 +1,1 @@
+/browser Open http://127.0.0.1:8899/ and report the exact heading text shown on the rendered page and the page background color. Write them to seen.txt.

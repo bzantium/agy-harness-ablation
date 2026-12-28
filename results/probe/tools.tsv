@@ -1,0 +1,16 @@
+tool	schema_chars	description_chars	short_schema_chars	multi_agent_or_background
+read_file	8660	503	3436	False
+run_command	2164	502	874	False
+manage_task	923	281	727	False
+update_steps	2463	1700	739	False
+send_message	515	87	488	True
+schedule	2140	617	948	False
+invoke_subagent	1677	365	895	True
+define_subagent	1042	154	951	True
+manage_subagents	787	232	594	True
+write_file	1798	321	1357	False
+edit_file	2983	823	1623	False
+search_web	450	108	382	False
+run_workflow	1835	626	839	True
+swarm	5156	2939	1580	True
+ask_question	1039	175	857	False
