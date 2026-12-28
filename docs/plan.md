@@ -1,12 +1,37 @@
 # Experiment plan
 
-All arms run agy 1.6.4 headless (`-p`, `--dangerously-skip-permissions`, `--model gemini-4-neon-high`)
-on the API-key route through `bench/proxy/rewrite_proxy.py`, which applies the arm's rewrite to
-every request agy (and any subagent it starts) sends, and logs usage per call. Fresh HOME per run
-(per problem for multi-session arms), sealed env (SHELL=/bin/bash, empty ZDOTDIR, placeholder key
-only), workspaces in ~/.cache/aha-runs. Runs are serial (the proxy reads one active ablation).
-Cost is recomputed from the proxy log at list price (USD per 1M: input 3.00, cached 0.15,
-output incl. thinking 15.00).
+Revised 2026-12-28 (round 2) for the owner's rule: use the agy plan quota wherever possible.
+
+Two routes, and **both arms of every comparison run on the same route**:
+
+- **Plan route** (sign-in, plan quota, no API charge): every arm that needs no request rewriting.
+  Per-run HOME holding only agy's three sign-in files (`bench/agy_run.py --route plan`), no proxy,
+  no `modelProvider`. Ablations here are done with agy's own hooks (`bench/hooks/ablate_hook.py`,
+  installed as the run HOME's global hooks.json; the workspace holds no hook files). Usage comes
+  from agy's own stream (per-step and result usage); no request bodies exist on this route.
+- **API route** (API key through `bench/proxy/rewrite_proxy.py`): only comparisons that must
+  rewrite requests (system sections, tool schemas, the recovery turn), each with its own API full
+  arm. The proxy applies the rewrite to every request agy and its subagents send and logs usage.
+
+Common: agy 1.6.4 headless (`-p`, `--dangerously-skip-permissions`, `--model gemini-4-neon-high`
+unless the arm is about effort), fresh HOME per run (per problem for multi-session arms), sealed
+env (SHELL=/bin/bash, empty ZDOTDIR, no key in the agent env), workspaces in ~/.cache/aha-runs,
+runs serial. API cost at list price (USD per 1M: input 3.00, cached 0.15, output incl. thinking
+15.00). Plan quota read with `agy usage` before and after each block.
+
+What the plan-route hooks can and cannot do (probed 2026-12-28, results/probe/README.md "Plan
+route and hooks"):
+
+- PreToolUse `deny` on `read_file` of media works on the plan route, and hooks fire inside the
+  browser subagent too (its `mcp_chrome_devtools_*` calls pass the same hook), so screenshots can be
+  denied there. The agent is told the call was blocked (the reason string) and compensates.
+- PreToolUse `deny` on tools by name works (invoke_subagent denied; the agent did the work itself).
+  The tool stays in the schema, so this is "calls refused", not "tool absent".
+- PostToolUse `overwriteResult` replaces only the text of a result: the image part of a read_file
+  result is still sent (body dump). No hook can strip media; silent stripping stays API-only.
+- `permissions.deny` `read_file(*.png)` in settings did not block an image read; not used.
+- GEMINI.md (`<user_rules>`) and SessionStart/PreInvocation `injectSteps` can add instructions on
+  the plan route but cannot remove system sections or tool schemas; lean arms stay API.
 
 ## Task families
 
@@ -23,15 +48,16 @@ where the question is whether agy uses them unprompted.
 
 | id | question (hypothesis) | serves | where | thread | setup | metric | repeats | est. USD | status |
 |---|---|---|---|---|---|---|---:|---:|---|
-| E1 | H1: does Gemini under agy depend on seeing its own work through media in tool results? | "Gemini's eyes are in the tool results" (core, main figure) | body | T1 | F1, 14 tasks x 3 arms (bench/arms): full; feedback-blind (`keep_target`: media whose bytes match the task's target kept, every other image stripped in parent and subagent requests, so the agent cannot see its own renders or screenshots; on pages the DOM snapshot stays, which is the screenshot-replaced-by-DOM case); blind (all media stripped; upper bound, also hides the spec) | visual score per task; calls, tokens, wall time; when and how often the agent views its own render (full arm); compensation classes (pixel measuring, render diffing, DOM) | 3 | 140 | open |
-| E1b | does resolution or the browser matter beyond media on/off? | one sentence in the core section | repo | T1 | 6 of the 14 tasks: low-res (`lowres`); the 4 pages with browser off (no Chrome) | same | 2 | 22 | parked until the repeat-1 checkpoint (P1-8) |
-| E2 | H2, H3: are the IDE prompt sections, verbose tool schemas and multi-agent tools ballast? | "The parts that look heavy" | body | T2 | F2 (4 problems x first 3 checkpoints) and the 10 F1 charts, arms: full (shared with E1/E3); all-lean (`all_lean`: 7 sections dropped, descriptions shortened, the 6 multi-agent tools removed, no output cap). Stage 2 only if all-lean is not equivalent: one arm per component (`lean_system`, `short_tools`, `no_multiagent`; needs approval if over the cap) | test pass fraction (F2), visual score (F1 charts); input tokens per call (from sent_upstream logs); tool-use counts (any subagent or swarm call in full) | 3 | 90 | open |
-| E3 | H4: what does agy's recovery turn buy when the output budget is tight? | "The loop decides what a failure costs" | body | T3 | F2 arms: `cap8k` (agy's recovery turn) vs `cap8k_plain` (the recovery turn dropped: a plain resend); the unit is the cut-off event. Repo check: `inject_cut` vs `inject_cut_plain` (one injected cut at call 3, so both arms get the same event) | per event: next attempt succeeds, retries used, run survives; per checkpoint: pass fraction; at the default cap (all full-arm runs): natural cut-offs, safety blocks, retryable errors per run | 3 | 60 | open |
+| E1 | H1: does Gemini under agy depend on seeing its own work through media in tool results? | "Gemini's eyes are in the tool results" (core, main figure) | body | T1 | **plan route**, F1 14 tasks x 3 arms via hooks: full (`{}` hooks, logging only); feedback-blind (`media_reads: deny_non_target` plus `deny_tools: [mcp_chrome_devtools_take_screenshot]`: reading any media file whose bytes are not one of the task's input files is refused, in the parent and the browser subagent, so the agent cannot look at its own renders or screenshots; DOM snapshot and scripts stay, which is the screenshot-replaced-by-DOM case); blind (`media_reads: deny_all` plus the screenshot deny: the target can't be viewed either; upper bound) | visual score per task; agy-reported tokens, steps, wall time; refused media reads per run (hook log); compensation classes (pixel measuring, render diffing, DOM) | 3 | plan ~32 pts | open |
+| E1b | does the browser matter beyond media on/off? | one sentence in the core section | repo | T1 | **plan route**, the 4 pages with browser off (no Chrome started) vs E1's plan full | same | 3 | plan ~3 pts | open |
+| E1c | does image resolution matter? | repo note | repo | T1 | API route, 6 of the 14 tasks: `lowres` vs API full | same as E1 | 2 | 24 | parked (needs main's OK) |
+| E2 | H2, H3: are the IDE prompt sections, verbose tool schemas and multi-agent tools ballast? | "The parts that look heavy" | body | T2 | **API route**, F2 (4 problems x first 3 checkpoints) and the 10 F1 charts, arms: API full (`full`, own baseline, not shared with E1); all-lean (`all_lean`: 7 sections dropped, descriptions shortened, the 6 multi-agent tools removed). Stage 2 only if all-lean is not equivalent and the owner approves the extra spend | test pass fraction (F2), visual score (F1 charts); input tokens per call (sent_upstream logs); tool-use counts | 3 | 118 | open |
+| E3 | H4: what does agy's recovery turn buy when the output budget is tight? | "The loop decides what a failure costs" | body | T3 | **API route**, F2 arms: `cap8k` (agy's recovery turn) vs `cap8k_plain` (recovery turn dropped: plain resend); the unit is the cut-off event. Repo check: `inject_cut` vs `inject_cut_plain` (one injected cut at call 3). Natural cut-offs and safety blocks at the default cap are counted in E2's API full runs and E1's plan runs (agy stream) | per event: next attempt succeeds, retries used, run survives; per checkpoint: pass fraction | 3 | 60 | open |
 | E4 | fault-injection map of agy's loop | same section, one figure | body | T3 | the 5 probe runs (probe_hello) plus one F2 checkpoint with an injected cut, to show it on a real task | what agy does (backoff and resend, recovery turn, fatal), retries, whether the run survives | 1 | 2 | open (probe runs done) |
-| E5 | session state: does agy's HOME carry anything between checkpoints? | one sentence in "Rules in the prompt, rules in the loop" | repo | T4 | no new runs (P1-7): diff the system text and contents of consecutive full-arm F2 requests (timestamps masked) for anything from brain/ or implicit/; count checkpoints where the agent writes GEMINI.md or another rules file unprompted. Only if rules files appear: a `<user_rules>`-stripped arm, 2 repeats (about USD 20, needs approval) | presence of carried content; rules files written and injected | 0 | 0 | open |
-| E6 | rules layer vs hooks layer | "Rules in the prompt, rules in the loop" | body | T5 | reuse antigravity-guardrails results (no new runs): rules held 0/24 for Gemini, 6/12 and 1/12 for Claude; hooks denied every live risky call for both | as reported there | 0 | 0 | open |
-| C1 | route check: plan route vs API route, full arm | method note | repo | T6 | only if the owner moves the full arm to the plan (P1-9): 6 F1 charts + 2 F2 checkpoints on both routes | agy-reported tokens vs proxy tokens; score | 2 | plan quota only (about 2%) | open (conditional) |
-| C2 | effort xhigh vs high on the full arm | parked unless E2 shows thinking-limited failures | repo | T6 | F2 | pass fraction, thinking tokens | 1 | 15 | parked |
+| E5 | session state: does agy's HOME carry anything between checkpoints? | one sentence in "Rules in the prompt, rules in the loop" | repo | T4 | no new runs: diff system text and contents of consecutive E2 API-full F2 requests (timestamps masked) for anything from brain/ or implicit/; count checkpoints where the agent writes GEMINI.md or another rules file unprompted (E2 API full and E7 plan full) | presence of carried content; rules files written and injected | 0 | 0 | open |
+| E6 | rules layer vs hooks layer | "Rules in the prompt, rules in the loop" | body | T5 | reuse the earlier guardrails study (no new runs; copied with provenance to docs/guardrails_summary.md and results/guardrails/): rules held 0/24 for Gemini, 6/12 and 1/12 for Claude; hooks denied every live risky call for both | as reported there | 0 | 0 | open |
+| C1 | route check: plan full vs API full | method note | repo | T6 | no extra runs: the 10 charts (E1 plan full vs E2 API full) and the 12 F2 checkpoints (E7 plan full vs E2 API full), 3 repeats each | score difference with bootstrap CI; agy-reported tokens per run on both routes | 0 | 0 | open |
+| E7 | effort: what does thinking level buy on long sessions? | one paragraph in "The parts that look heavy" | body | T6 | **plan route**, F2 arms: plan full (high) vs `--effort low`; xhigh only if low is equivalent and quota allows | pass fraction, thinking tokens (agy-reported) | 3 | plan ~11 pts | open |
 | C3 | rewrite fidelity | method note | repo | T2 | proxy unit test: each rewrite changes only its target; zero-ablation arm sends byte-identical bodies | pass/fail | 0 | 0 | open |
 
 ## Decision rules (fixed before E1, revised after plan review P1)
@@ -56,15 +82,38 @@ where the question is whether agy uses them unprompted.
 
 ## Compute
 
-Probes before Gate A: USD 4.9 of API (results/probe), no plan quota.
+Probes before Gate A: USD 5.9 of API (results/probe) plus USD 0.8 for the hook probes; plan quota:
+5 small plan runs, weekly bucket unchanged at 85% (5-hour bucket 100% to 99%).
 
-Estimate from the probes (chart run USD 0.99, the blind arm about 1.3x longer as in probe_image; SCB
-checkpoint USD 0.64 to 0.95, taken as 0.8; a page run assumed like a chart): E1 140, E2 90 (F2 full
-30, F2 lean 30, chart lean 30), E3 60, E4 2, E5 0, C1 plan quota only if chosen; E1b 22 parked.
-Total about USD 290, plus 30% for follow-ups (more SCB problems if the detectable difference is too
-wide, stage 2 of E2): **proposed cap USD 400**, with a checkpoint after repeat 1 of E1 to E3 (about
-USD 100): re-estimate, and if the projection passes the cap, drop the third repeat of E2's chart arm
-first, then E1's blind arm to two repeats. Option for the owner: run the full arm on the plan quota
-(the natural route), about USD 70 moved to roughly 11% of the weekly Gemini bucket; it puts a route
-difference between the full arm and every ablated arm (then C1 measures it), and E3 still needs
-API runs.
+**API route** (proxy comparisons only; chart run USD 1.0, SCB checkpoint USD 0.8): E2 118 (F2
+full 29, F2 lean 29, charts full 30, charts lean 30), E3 60, E4 2. Total about USD 180; with 30%
+margin **proposed cap USD 240** (was 400). E1c parked (USD 24, needs main's OK).
+
+**Plan route** (quota): the previous repo's runs give about 0.23 weekly points per USD of
+list-price compute (54 small runs worth USD 27.7 took 6.3 points; 18 hard runs took 5.0). Per run:
+chart about 0.23 points (blind about 0.3), SCB checkpoint about 0.18. E1 126 runs about 32 points,
+E1b 12 runs about 3, E7 72 checkpoints about 11. Total about 46 points, about 60 with 30% margin.
+
+Schedule against the bucket (85% now, resets 2027-01-02T01:59Z, floor 20%): before the reset run
+E1 repeat 1 and E1b (about 14 points, to about 71%) plus E7 repeat 1 (about 4, to about 67%), then
+re-estimate the per-run cost from `agy usage`. Remaining plan blocks (about 28 points) run before
+the reset only if the bucket stays above 35% after them, otherwise after the reset. Expected low
+point about 39% (all in this week) or about 67% (split). Plan blocks stop at 25% whatever the plan
+says; an arm moves to the API route only with main's OK. The owner's own agy use shares this
+bucket.
+
+Checkpoint after repeat 1 of every experiment (about USD 60 API, about 18 points): re-estimate
+both; if the API projection passes the cap, drop the third repeat of E2's chart arms first.
+
+What the route split costs the post:
+
+- E1, E1b and E7 have no request bodies: what the model saw is shown by the hook log (which reads
+  were refused) and agy's stream, not by captured requests; input tokens are agy-reported per step.
+- Feedback-blind is now "viewing refused with a reason" (the agent knows), not "image silently
+  replaced inside a successful result". That is the realistic case (a harness without visual
+  feedback), but the post must not describe it as silent stripping.
+- Effects are compared within a route only. E1's effect (plan) and E2's effect (API) each have their
+  own full arm; the post compares their sizes as differences, not their raw scores.
+- C1 (plan full vs API full) can show whether outcomes and agy-reported tokens agree across routes;
+  it cannot show that the requests are the same (the plan backend's request is not visible) or why
+  they differ.

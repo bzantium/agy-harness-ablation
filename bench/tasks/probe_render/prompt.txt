@@ -1,0 +1,1 @@
+target.png is a bar chart. Write plot.py that recreates it with matplotlib and saves render.png. Then open render.png and target.png and compare them visually, fix any difference you see once, and write done.txt with one line saying whether they now match.

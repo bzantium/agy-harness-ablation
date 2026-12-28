@@ -8,7 +8,9 @@
   Docker 29.10 (not needed so far), Google Chrome for agy's browser subagent (one headless instance
   per run, started by the runner). Gemini API key on the owner's credits, used only by the rewriting
   proxy (`bench/proxy/rewrite_proxy.py`); agy holds a placeholder key. agy plan quota (weekly Gemini
-  85% remaining on 2026-12-28, floor 20%).
+  85% remaining on 2026-12-28, floor 20%): since round 2 every arm that needs no request rewriting
+  runs on the plan route with agy's own hooks (E1, E1b, E7); only E2 and E3 use the proxy, each
+  with its own API full arm (docs/plan.md).
 - **Reader:** ML and LLM researchers and engineers who build or evaluate agents. They know what a
   coding agent and a system prompt are, and may have read the previous post; they want to know what
   a vendor harness is made of and which parts matter for the model, not how to configure a tool.
@@ -58,8 +60,8 @@
   component) rather than one answer; the last three posts used a decision table, S2 and S3, so S2 is
   allowed (not all three).
 - **Hypotheses** (decision rules in docs/plan.md):
-  - H1 (senses): with the target image kept, blinding the agent to its own renders and screenshots
-    (feedback-blind) lowers visual scores; removing all media (blind) is the upper bound, since it
+  - H1 (senses, plan route): with the target image kept, refusing the agent every look at its own
+    renders and screenshots (feedback-blind, done with a PreToolUse hook; the agent is told) lowers visual scores; removing all media (blind) is the upper bound, since it
     also hides the spec. False if feedback-blind is within the equivalence margin of full (the agent
     checks its work by measuring pixels instead, as in the chart probe, where 19 of 28 calls
     measured the target before it looked at its render).
@@ -103,12 +105,25 @@
   desktop app and cloud modes; MCP servers and plugins beyond the built-in browser subagent; plan
   pricing; a security evaluation (the guardrails section reuses existing results only); rewriting
   agy itself (only its requests and its config are changed).
-- **Companion repo:** working name `agy-harness-ablation` (~/project/agy-harness-ablation), local
-  only until Gate A.
+- **Companion repo:** `agy-harness-ablation`, github.com/bzantium/agy-harness-ablation (private).
 - **Published:** not yet; **Announced:** not yet
 - **Going public:** not yet
 
 ## Gate A
 
-- **Approved:** not yet
+- **Owner decisions, 2026-12-28 (relayed by main, "as proposed"):**
+  1. Repo name `agy-harness-ablation` approved; GitHub repo private, author bzantium, no trailers;
+     secret scan before the first push.
+  2. Guardrails section: copy the summary table and its sources into this repo
+     (docs/guardrails_summary.md, with provenance to the original run tags); do not link the private
+     guardrails repo.
+  3. Headless Chrome: one per page-task run, closed right after; Chrome runs in series, never more
+     than one of ours at a time; autoblog's Chrome untouched.
+  4. Task families F1 (ChartMimic 10 + Design2Code 4) and F2 (SlopCodeBench, 4 problems x first 3
+     checkpoints) approved; the parallel-task family stays out.
+  5. Use the agy plan quota wherever possible (no API charge): every arm that needs no request
+     rewriting runs on the plan route; same-route rule for every comparison; weekly bucket above 20%;
+     re-estimate after repeat 1; an arm moves to API only with main's OK. Plan redesigned (journal
+     round 2).
+- **Approved:** not yet (the API cap waits on the plan-quota redesign)
 - **Compute cap:** not yet

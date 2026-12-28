@@ -46,3 +46,23 @@
 - **Next:** Gate A (owner). After approval: GitHub repo (private), ChartMimic and Design2Code task
   builders and graders, SCB problem choice (4 Easy/Medium, chosen before any counted run), then
   repeat 1 of E1 to E3 and the cost checkpoint.
+
+## Round 2: plan-quota redesign (2026-12-28)
+
+- **Asked:** the owner wants the agy plan quota used wherever possible; same-route rule for every
+  comparison; probes at most USD 5 API and 3% plan.
+- **Owner decisions (same day):** repo name approved (GitHub private), guardrails table copied with
+  provenance, one headless Chrome per page run in series, F1 and F2 approved, parallel family out.
+  Recorded in docs/brief.md.
+- **Probes:** 7 hook runs (results/probe/README.md "Plan route and hooks"), USD 0.84 API, weekly
+  bucket unchanged at 85%. PreToolUse deny works on the plan route, in the browser subagent too;
+  PostToolUse overwriteResult leaves the image part in the request; permissions.deny with a glob did
+  not block a read.
+- **Changes:** `bench/agy_run.py --route plan --hook-config`, `bench/hooks/ablate_hook.py`, frozen
+  hook arms (bench/arms/*.hooks.json). E1 and E1b moved to the plan route, E7 (effort) added on the
+  plan route, E2 gets its own API full arm, C1 needs no extra runs, lowres parked as E1c. API cap
+  proposal USD 240 (estimate 180 plus 30%); plan about 46 points (60 with margin), scheduled around
+  the 2027-01-02 reset. docs/guardrails_summary.md and results/guardrails/ copied from the earlier
+  study.
+- **Next:** main relays the owner's OK on the cap; then task builders, graders, SCB problem choice,
+  repeat 1 and the checkpoint.

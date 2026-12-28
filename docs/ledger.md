@@ -13,3 +13,4 @@
 | P1-9 | plan | scope | low | repo | C1 matters only if the full arm moves to the plan | unverified | run C1 only if the owner picks the plan option | done (plan) |
 | P1-10 | plan | scope | low | repo | E4 repeats rerun mapped paths | unverified | probe runs plus one F2 injection, no repeats | done (plan) |
 | P1-11 | plan | experiment | low | repo | E1 estimate low | unverified | recounted (USD 140) | done (plan) |
+| R2-1 | owner | route | high | plan | use plan quota wherever possible, same-route pairs | verified (hook probes) | E1/E1b/E7 on plan via hooks; E2/E3 on API with own full | done (plan) |

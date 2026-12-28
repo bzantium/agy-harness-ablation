@@ -19,6 +19,7 @@ PROXY_KEY = os.environ.get("PROXY_LOCAL_KEY", "sk-local-agy")
 ABLATION_FILE = os.path.join(ROOT, ".cache", "proxy", "ablation.json")
 CALLS = os.path.join(ROOT, ".cache", "proxy", "calls.jsonl")
 MODEL = "gemini-4-neon"
+PLAN_TOKENS = ["antigravity-oauth-token-unified", "antigravity-oauth-token-unified-session", "installation_id"]
 
 
 def git(ws, *a):
@@ -26,7 +27,7 @@ def git(ws, *a):
                    check=True, capture_output=True)
 
 
-def run(task_dir, arm, ablation, settings, hooks, rep, timeout, tag, effort, extra_args, with_chrome=False, reuse_home=None, reuse_ws=None, prompt_file=None):
+def run(task_dir, arm, ablation, settings, hooks, rep, timeout, tag, effort, extra_args, with_chrome=False, reuse_home=None, reuse_ws=None, prompt_file=None, route="api", hook_config=None):
     task = os.path.basename(os.path.normpath(task_dir))
     run_id = f"{tag}-{task}-{arm}-r{rep}-{int(time.time())}"
     rd = os.path.join(RUNS, run_id)
@@ -49,10 +50,36 @@ def run(task_dir, arm, ablation, settings, hooks, rep, timeout, tag, effort, ext
         git(ws, "init", "-q"); git(ws, "add", "-A"); git(ws, "commit", "-qm", "init", "--allow-empty")
     cfg = os.path.join(home, ".gemini", "antigravity-cli")
     os.makedirs(cfg, exist_ok=True)
-    st = {"modelProvider": "gemini", **(settings or {})}
+    if route == "plan":
+        # Sign-in route: the plan quota, with a copy of agy's three sign-in files and nothing else
+        # from ~/.gemini (no brain/, implicit/, conversations or settings). Never a proxy.
+        for fn in PLAN_TOKENS:
+            src_tok = os.path.join(HOME, ".gemini", "antigravity-cli", fn)
+            if os.path.exists(src_tok) and not os.path.exists(os.path.join(cfg, fn)):
+                shutil.copy2(src_tok, os.path.join(cfg, fn))
+        st = dict(settings or {})
+    else:
+        st = {"modelProvider": "gemini", **(settings or {})}
     with open(os.path.join(cfg, "settings.json"), "w") as f:
         json.dump(st, f)
-    if hooks:
+    if hook_config is not None:
+        # Global hooks in the run's own HOME (the agent's workspace holds no hook files).
+        hd = os.path.join(home, ".gemini", "config")
+        os.makedirs(hd, exist_ok=True)
+        shutil.copy(os.path.join(ROOT, "bench", "hooks", "ablate_hook.py"), hd)
+        hc = dict(hook_config)
+        if hc.get("media_reads") == "deny_non_target" and "keep_sha256" not in hc:
+            import hashlib
+            hc["keep_sha256"] = sorted({hashlib.sha256(open(os.path.join(dp, fn), "rb").read()).hexdigest()
+                                        for dp, _, fns in os.walk(src) for fn in fns}) if os.path.isdir(src) else []
+        with open(os.path.join(hd, "hook_config.json"), "w") as f:
+            json.dump(hc, f)
+        hooks_json = {"ablate": {
+            "PreToolUse": [{"matcher": "*", "hooks": [{"type": "command", "command": "python3 ./ablate_hook.py pre", "timeout": 10}]}],
+            "PostToolUse": [{"matcher": "*", "hooks": [{"type": "command", "command": "python3 ./ablate_hook.py post", "timeout": 10}]}]}}
+        with open(os.path.join(hd, "hooks.json"), "w") as f:
+            json.dump(hooks_json, f)
+    elif hooks:
         os.makedirs(os.path.join(home, ".gemini", "config"), exist_ok=True)
         shutil.copy(hooks, os.path.join(home, ".gemini", "config", "hooks.json"))
     with open(prompt_file or os.path.join(task_dir, "prompt.txt")) as f:
@@ -63,14 +90,16 @@ def run(task_dir, arm, ablation, settings, hooks, rep, timeout, tag, effort, ext
         import hashlib
         ab["keep_sha256"] = sorted({hashlib.sha256(open(os.path.join(dp, fn), "rb").read()).hexdigest()
                                     for dp, _, fns in os.walk(src) for fn in fns}) if os.path.isdir(src) else []
-    with open(ABLATION_FILE, "w") as f:
-        json.dump(ab, f)
+    if route == "api":
+        with open(ABLATION_FILE, "w") as f:
+            json.dump(ab, f)
     venv = os.environ.get("AHA_VENV")  # task venv first on PATH (the grader uses the same python)
     path = (f"{venv}/bin:" if venv else "") + f"{os.path.join(HOME, '.local', 'bin')}:/usr/local/bin:/usr/bin:/bin"
     env = {"HOME": home, "PATH": path,
            "LANG": "C.UTF-8", "TERM": "dumb", "NO_COLOR": "1", "USER": os.environ.get("USER", "dev"),
-           "SHELL": "/bin/bash", "ZDOTDIR": zd, "GEMINI_API_KEY": PROXY_KEY,
-           "GOOGLE_GEMINI_BASE_URL": PROXY}
+           "SHELL": "/bin/bash", "ZDOTDIR": zd}
+    if route == "api":
+        env.update({"GEMINI_API_KEY": PROXY_KEY, "GOOGLE_GEMINI_BASE_URL": PROXY})
     cmd = [AGY, "-p", prompt, "--output-format", "stream-json", "--dangerously-skip-permissions",
            "--print-timeout", f"{timeout}s", "--model", f"{MODEL}-{effort}", *extra_args]
     chrome = None
@@ -102,11 +131,11 @@ def run(task_dir, arm, ablation, settings, hooks, rep, timeout, tag, effort, ext
         except subprocess.TimeoutExpired:
             chrome.kill()
     calls = []
-    if os.path.exists(CALLS):
+    if route == "api" and os.path.exists(CALLS):
         with open(CALLS) as f:
             calls = [json.loads(l) for l in f if f'"{run_id}"' in l]
     res = {"run_id": run_id, "task": task, "arm": arm, "rep": rep, "rc": p.returncode,
-           "wall_s": round(t1 - t0, 1), "chrome": with_chrome, "n_calls": len(calls), "ablation": ablation, "settings": st,
+           "wall_s": round(t1 - t0, 1), "chrome": with_chrome, "n_calls": len(calls), "ablation": ablation, "settings": st, "route": route, "hook_config": hook_config,
            "agy_version": subprocess.run([AGY, "--version"], capture_output=True, text=True).stdout.strip()}
     with open(os.path.join(rd, "calls.jsonl"), "w") as f:
         for c in calls:
@@ -132,7 +161,10 @@ if __name__ == "__main__":
     ap.add_argument("--reuse-home")
     ap.add_argument("--reuse-ws")
     ap.add_argument("--prompt-file")
+    ap.add_argument("--route", default="api", choices=["api", "plan"])
+    ap.add_argument("--hook-config")
     ap.add_argument("extra", nargs="*")
     a = ap.parse_args()
     run(a.task, a.arm, json.loads(a.ablation), json.loads(a.settings), a.hooks, a.rep, a.timeout, a.tag,
-        a.effort, a.extra, a.chrome, a.reuse_home, a.reuse_ws, a.prompt_file)
+        a.effort, a.extra, a.chrome, a.reuse_home, a.reuse_ws, a.prompt_file, a.route,
+        json.loads(a.hook_config) if a.hook_config else None)

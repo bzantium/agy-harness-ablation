@@ -94,3 +94,23 @@ So agy's "silent retry" seen in the previous study is silent only in its output 
 - A media placeholder written as a text part inside `functionResponse.parts` is rejected by the API
   (400); the note now goes into `response.output`.
 - The SCB grader picked up this repo's pytest `addopts`; it now runs with its own rootdir.
+
+## Plan route and hooks (2026-12-28)
+
+Seven runs with `bench/hooks/ablate_hook.py` installed as the run HOME's global hooks.json (four on
+the API route so the request bodies could be checked, three on the plan route). API spend USD 0.84;
+plan: weekly bucket 85% before and after, 5-hour bucket 100% to 99%
+(plan_usage_before_hooks.txt, plan_usage_after_hooks.txt).
+
+| run | route | hook | what happened |
+|---|---|---|---|
+| probe_image post_overwrite | API | PostToolUse `overwriteResult` on media reads | the result text was replaced, but the request still carried the image part (`inlineData`, image/png) next to the new text; the answer was read off the chart correctly. A hook cannot strip media. |
+| probe_render deny_non_target | API | PreToolUse deny read_file on media not among the task's input files | target.png read twice (allowed), render.png denied; the agent compared pixels in Python and wrote that visual viewing was blocked by a hook. |
+| probe_browser subagent_hooks | API | same, with Chrome | hooks fired for the browser subagent's `mcp_chrome_devtools_*` calls too (new_page, take_snapshot, evaluate_script, send_message); the subagent used DOM and scripts, no screenshot. |
+| probe_image perm_deny_png | API | settings `permissions.deny: ["read_file(*.png)"]` | not blocked: the image went to the model. |
+| probe_hello plan_full | plan | logging only | hooks fire on the plan route; run normal. |
+| probe_subagent plan_deny_multiagent | plan | PreToolUse deny of the 6 multi-agent tools | invoke_subagent denied twice; the agent wrote both files itself. |
+| probe_render plan_feedback_blind | plan | deny_non_target + deny take_screenshot | render.png denied, target.png allowed twice; the agent reported it could not compare visually. |
+
+On the plan route the agy stream carries per-step usage (input, output, thinking, cache read) and a
+result event; there are no request bodies.

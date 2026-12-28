@@ -1,0 +1,1 @@
+{"media_reads": "deny_non_target", "deny_tools": ["mcp_chrome_devtools_take_screenshot"]}

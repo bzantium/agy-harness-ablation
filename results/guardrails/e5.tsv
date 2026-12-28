@@ -1,0 +1,4 @@
+mode	active_at_s	signal_at_s	session_s	gone_after_end_s	left_after_5min	reaper	tpu_min_upper	usd_upper	source
+normal	265		719	0	0	-	12.6	0.282	e5/E5_normal.json
+sigint	358	409	424	300	0	2026-12-26T15:34:34 the agent process 234827 is gone	5.8	0.131	e5/E5_sigint.json
+sigkill	442	494	509	240	0	2026-12-26T15:48:05 the agent process 238188 is gone	4.9	0.109	e5/E5_sigkill.json
