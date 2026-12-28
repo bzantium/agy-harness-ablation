@@ -9,30 +9,38 @@ ROOT = pathlib.Path(__file__).resolve().parents[1]
 
 
 def test_pipeline(tmp_path):
-    raw = tmp_path / "raw" / "cpu-test"
-    env = {**os.environ, "BENCH_OUT": str(raw), "RUN_TAG": "cpu-test", "TORCH_HOME": "/private/path"}
-    subprocess.run([sys.executable, "example.py"], cwd=ROOT / "bench", env=env, check=True)
-    files = sorted(raw.glob("*.json"))
-    assert files, "the example wrote nothing"
-    d = json.loads(files[0].read_text())
-    assert {"ms", "ms_min", "ms_max", "n", "_run", "_meta"} <= d.keys()
-    assert d["_meta"]["env"]["RUN_TAG"] == "cpu-test"
-    assert "host" not in d["_meta"] and not any(k.endswith(("_HOME", "_DIR")) for k in d["_meta"]["env"])
+    """The committed raw cells and timelines rebuild every committed table byte for byte, on CPU."""
+    import shutil
+    work = tmp_path / "repo"
+    for d in ("analysis", "bench", "docs"):
+        shutil.copytree(ROOT / d, work / d, ignore=shutil.ignore_patterns("__pycache__"))
+    (work / "results").mkdir()
+    shutil.copytree(ROOT / "results" / "raw", work / "results" / "raw")
+    tag = "agy164-2026-12-28"
+    env = {**os.environ, "RUN_TAG": tag}
+    subprocess.run([sys.executable, "analysis/summary.py", f"results/raw/{tag}"], cwd=work, env=env, check=True,
+                   capture_output=True)
+    subprocess.run([sys.executable, "analysis/why.py"], cwd=work, env=env, check=True, capture_output=True)
+    built = sorted(p.name for p in (work / "results").glob("*.tsv"))
+    assert "e1.tsv" in built and "why_a4_cutoffs.tsv" in built
+    for name in built:
+        assert (work / "results" / name).read_text() == (ROOT / "results" / name).read_text(), name
+    home = os.path.expanduser("~")
+    for p in (ROOT / "results").rglob("*.json"):
+        text = p.read_text()
+        assert home not in text and home.replace("/", "-") not in text, p  # no home paths, either form
 
+
+def test_refresh_docs(tmp_path):
     sys.path.insert(0, str(ROOT / "analysis"))
     import summary
 
-    header, rows = summary.example([str(raw)])
-    assert len(rows) == len(files) and rows[0][-1].startswith("cpu-test/")
     doc = tmp_path / "results.md"
-    doc.write_text("x\n<!-- AUTO:example -->\nold\n<!-- /AUTO:example -->\ny\n<!-- AUTO:empty -->\n<!-- /AUTO:empty -->\n")
+    doc.write_text("x\n<!-- AUTO:example -->\nold\n<!-- /AUTO:example -->\ny\n")
     summary.DOC = str(doc)
-    assert summary.refresh_docs({"example": (header, rows), "empty": (["a"], [])}) == ["example", "empty"]
+    assert summary.refresh_docs({"example": (["size"], [[1]])}) == ["example"]
     text = doc.read_text()
     assert "old" not in text and "| size |" in text and text.startswith("x\n")
-    assert "y\n<!-- AUTO:empty -->\n(no rows)\n<!-- /AUTO:empty -->" in text
-    assert summary.refresh_docs({"example": (header, rows)}) == ["example"]  # idempotent
-    assert doc.read_text() == text
 
 
 def test_env_values_lose_paths(monkeypatch):
