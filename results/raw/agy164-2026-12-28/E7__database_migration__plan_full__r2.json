@@ -44,7 +44,10 @@
      "run_command",
      "update_steps",
      "write_file"
-    ]
+    ],
+    "truncated_outputs": 0,
+    "compactions": 0,
+    "max_prompt_tokens": 55533
    },
    "proxy": {},
    "rules_files": []
@@ -93,7 +96,10 @@
      "read_file",
      "run_command",
      "update_steps"
-    ]
+    ],
+    "truncated_outputs": 0,
+    "compactions": 0,
+    "max_prompt_tokens": 97211
    },
    "proxy": {},
    "rules_files": []
@@ -142,7 +148,10 @@
      "read_file",
      "run_command",
      "update_steps"
-    ]
+    ],
+    "truncated_outputs": 0,
+    "compactions": 0,
+    "max_prompt_tokens": 128798
    },
    "proxy": {},
    "rules_files": []
@@ -177,5 +186,9 @@
  "_backfill": {
   "git_sha": "8033c6f",
   "what": "stream features recomputed from the run folder"
+ },
+ "_backfill_x4": {
+  "git_sha": "91d0405",
+  "what": "X4 context counts and natural events added from the run folder"
  }
 }

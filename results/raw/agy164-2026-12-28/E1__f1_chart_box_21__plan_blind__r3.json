@@ -45,7 +45,10 @@
    "read_file",
    "run_command",
    "write_file"
-  ]
+  ],
+  "truncated_outputs": 0,
+  "compactions": 0,
+  "max_prompt_tokens": 93967
  },
  "proxy": {},
  "_run": {
@@ -75,5 +78,9 @@
   "env": {
    "RUN_TAG": "agy164-2026-12-28"
   }
+ },
+ "_backfill_x4": {
+  "git_sha": "91d0405",
+  "what": "X4 context counts and natural events added from the run folder"
  }
 }

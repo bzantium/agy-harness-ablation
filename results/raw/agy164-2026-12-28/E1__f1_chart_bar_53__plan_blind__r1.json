@@ -45,7 +45,10 @@
    "read_file",
    "run_command",
    "write_file"
-  ]
+  ],
+  "truncated_outputs": 1,
+  "compactions": 0,
+  "max_prompt_tokens": 97706
  },
  "proxy": {},
  "_run": {
@@ -79,5 +82,9 @@
  "_backfill": {
   "git_sha": "8033c6f",
   "what": "stream features recomputed from the run folder"
+ },
+ "_backfill_x4": {
+  "git_sha": "91d0405",
+  "what": "X4 context counts and natural events added from the run folder"
  }
 }

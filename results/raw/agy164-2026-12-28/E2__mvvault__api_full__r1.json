@@ -42,7 +42,10 @@
      "edit_file",
      "run_command",
      "write_file"
-    ]
+    ],
+    "truncated_outputs": 0,
+    "compactions": 0,
+    "max_prompt_tokens": 53796
    },
    "proxy": {
     "calls": 9,
@@ -82,7 +85,18 @@
      43
     ],
     "recovery_turns": 0,
-    "faults": []
+    "faults": [],
+    "events": {
+     "gen_calls": 9,
+     "max_tokens": 0,
+     "safety": 0,
+     "empty": 0,
+     "upstream_error": 0,
+     "http_429": 0,
+     "http_503": 0,
+     "http_5xx_other": 0,
+     "recovery_turns_new": 0
+    }
    },
    "rules_files": []
   },
@@ -130,7 +144,10 @@
      "read_file",
      "run_command",
      "write_file"
-    ]
+    ],
+    "truncated_outputs": 0,
+    "compactions": 0,
+    "max_prompt_tokens": 72598
    },
    "proxy": {
     "calls": 14,
@@ -185,7 +202,18 @@
      27
     ],
     "recovery_turns": 0,
-    "faults": []
+    "faults": [],
+    "events": {
+     "gen_calls": 14,
+     "max_tokens": 0,
+     "safety": 0,
+     "empty": 0,
+     "upstream_error": 0,
+     "http_429": 0,
+     "http_503": 0,
+     "http_5xx_other": 0,
+     "recovery_turns_new": 0
+    }
    },
    "rules_files": []
   },
@@ -235,7 +263,10 @@
      "run_command",
      "update_steps",
      "write_file"
-    ]
+    ],
+    "truncated_outputs": 0,
+    "compactions": 0,
+    "max_prompt_tokens": 79064
    },
    "proxy": {
     "calls": 11,
@@ -281,7 +312,18 @@
      12
     ],
     "recovery_turns": 0,
-    "faults": []
+    "faults": [],
+    "events": {
+     "gen_calls": 11,
+     "max_tokens": 0,
+     "safety": 0,
+     "empty": 0,
+     "upstream_error": 0,
+     "http_429": 0,
+     "http_503": 0,
+     "http_5xx_other": 0,
+     "recovery_turns_new": 0
+    }
    },
    "rules_files": []
   }
@@ -315,5 +357,9 @@
  "_backfill": {
   "git_sha": "8033c6f",
   "what": "stream features recomputed from the run folder"
+ },
+ "_backfill_x4": {
+  "git_sha": "91d0405",
+  "what": "X4 context counts and natural events added from the run folder"
  }
 }

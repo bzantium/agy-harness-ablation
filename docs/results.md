@@ -159,7 +159,38 @@ with no visible text and no function call (finish not MAX_TOKENS or safety); `up
 connection error the proxy returned to agy as a 503. Round 1's E2 rows are the baseline.
 
 <!-- AUTO:x_events -->
-(no rows)
+| exp | arm | task | runs | calls | events | max_tokens_per100 | safety_per100 | empty_per100 | upstream_error_per100 | http_429_per100 | http_503_per100 | http_5xx_other_per100 | recovery_turns_per100 | events_per100 |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| E2 | api_all_lean | database_migration | 2 | 120 | 0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 |
+| E2 | api_all_lean | f1_chart_area_16 | 1 | 28 | 0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 |
+| E2 | api_all_lean | f1_chart_bar_53 | 1 | 17 | 0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 |
+| E2 | api_all_lean | f1_chart_box_21 | 1 | 20 | 0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 |
+| E2 | api_all_lean | f1_chart_errorbar_17 | 1 | 20 | 0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 |
+| E2 | api_all_lean | f1_chart_heatmap_3 | 1 | 23 | 0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 |
+| E2 | api_all_lean | f1_chart_line_49 | 1 | 30 | 0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 |
+| E2 | api_all_lean | f1_chart_pie_20 | 1 | 33 | 0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 |
+| E2 | api_all_lean | f1_chart_radar_14 | 1 | 21 | 0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 |
+| E2 | api_all_lean | f1_chart_scatter_17 | 1 | 37 | 0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 |
+| E2 | api_all_lean | f1_chart_violin_16 | 1 | 34 | 0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 |
+| E2 | api_all_lean | l2m | 2 | 45 | 0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 |
+| E2 | api_all_lean | mvvault | 2 | 67 | 0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 |
+| E2 | api_all_lean | xjq | 2 | 145 | 0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 |
+| E2 | api_all_lean | all | 18 | 640 | 0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 |
+| E2 | api_full | database_migration | 2 | 124 | 0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 |
+| E2 | api_full | f1_chart_area_16 | 1 | 20 | 0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 |
+| E2 | api_full | f1_chart_bar_53 | 1 | 18 | 0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 |
+| E2 | api_full | f1_chart_box_21 | 1 | 22 | 0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 |
+| E2 | api_full | f1_chart_errorbar_17 | 1 | 21 | 0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 |
+| E2 | api_full | f1_chart_heatmap_3 | 1 | 31 | 0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 |
+| E2 | api_full | f1_chart_line_49 | 1 | 28 | 0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 |
+| E2 | api_full | f1_chart_pie_20 | 1 | 34 | 0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 |
+| E2 | api_full | f1_chart_radar_14 | 1 | 31 | 0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 |
+| E2 | api_full | f1_chart_scatter_17 | 1 | 37 | 0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 |
+| E2 | api_full | f1_chart_violin_16 | 1 | 36 | 0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 |
+| E2 | api_full | l2m | 2 | 50 | 0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 |
+| E2 | api_full | mvvault | 2 | 69 | 0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 |
+| E2 | api_full | xjq | 2 | 150 | 0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 |
+| E2 | api_full | all | 18 | 671 | 0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 |
 <!-- /AUTO:x_events -->
 
 ### X4. agy's context management in every session
@@ -171,17 +202,17 @@ Round 1 cells were backfilled from their run folders (analysis/backfill.py).
 <!-- AUTO:x4_context -->
 | exp | arm | sessions | truncated_outputs | sessions_with_truncation | compactions | sessions_with_compaction | max_prompt_tokens |
 |---|---|---:|---:|---:|---:|---:|---:|
-| E1 | plan_blind | 34 | 0 | 0 | 0 | 0 | 0 |
-| E1 | plan_feedback_blind | 34 | 0 | 0 | 0 | 0 | 0 |
-| E1 | plan_full | 34 | 0 | 0 | 0 | 0 | 0 |
-| E1b | plan_nobrowser | 4 | 0 | 0 | 0 | 0 | 0 |
-| E2 | api_all_lean | 34 | 0 | 0 | 0 | 0 | 0 |
-| E2 | api_full | 34 | 0 | 0 | 0 | 0 | 0 |
-| E3 | api_cap8k | 24 | 0 | 0 | 0 | 0 | 0 |
-| E3 | api_cap8k_plain | 24 | 0 | 0 | 0 | 0 | 0 |
-| E4 | api_inject_cut | 3 | 0 | 0 | 0 | 0 | 0 |
-| E7 | plan_full | 24 | 0 | 0 | 0 | 0 | 0 |
-| E7 | plan_low | 24 | 0 | 0 | 0 | 0 | 0 |
+| E1 | plan_blind | 34 | 60 | 32 | 0 | 0 | 155,788 |
+| E1 | plan_feedback_blind | 34 | 1 | 1 | 0 | 0 | 122,662 |
+| E1 | plan_full | 34 | 0 | 0 | 0 | 0 | 118,759 |
+| E1b | plan_nobrowser | 4 | 0 | 0 | 0 | 0 | 86,399 |
+| E2 | api_all_lean | 34 | 0 | 0 | 0 | 0 | 129,654 |
+| E2 | api_full | 34 | 0 | 0 | 0 | 0 | 124,997 |
+| E3 | api_cap8k | 24 | 0 | 0 | 0 | 0 | 80,007 |
+| E3 | api_cap8k_plain | 24 | 0 | 0 | 0 | 0 | 79,509 |
+| E4 | api_inject_cut | 3 | 0 | 0 | 0 | 0 | 69,763 |
+| E7 | plan_full | 24 | 0 | 0 | 0 | 0 | 129,701 |
+| E7 | plan_low | 24 | 0 | 0 | 0 | 0 | 42,322 |
 <!-- /AUTO:x4_context -->
 
 ## Spend
