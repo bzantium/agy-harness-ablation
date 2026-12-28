@@ -239,8 +239,8 @@ def a4_events():
         cs = sorted(t["calls"], key=lambda c: c["i"] or 0)
         for a, b in zip(cs, cs[1:]):
             if a["finish"] == "MAX_TOKENS":
-                rows.append([arm, t["run"], a["i"], b["thoughts"], int(b["finish"] != "MAX_TOKENS")])
-    return ["arm", "run", "cut_call", "next_call_thoughts", "next_call_finishes"], rows
+                rows.append([arm, t["run"], a["i"], b["thoughts"], b["out"] or 0, int(b["finish"] != "MAX_TOKENS")])
+    return ["arm", "run", "cut_call", "next_call_thoughts", "next_call_output", "next_call_finishes"], rows
 
 
 PARTS = [  # (part removed, exp, task filter, base arm, arm, score metric)

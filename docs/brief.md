@@ -71,11 +71,12 @@
   its ablation), borrowing 1 Investigation for the turn (the obvious suspects, the long prompt and the
   fat schemas, turn out to be ballast), because the material is one system taken apart part by part
   and the reader leaves with a model of which parts matter and why.
-- **Flow:** T5 Ki, seung, jeon, gyeol: set up the harness and what it sends (ki) → develop by
-  removing the parts that look heavy (seung) → the turn: the parts that carry are the ones that let
-  Gemini see and the loop's policies (jeon) → bring it together as what this means for harness and
-  model builders and for evaluation (gyeol). The last three posts used other flows (T3 in the
-  previous post).
+- **Flow:** T5 Ki, seung, jeon, gyeol, revised for the reframe (2026-12-29): set up the harness and
+  what it sends (ki) → develop by removing the parts that look heavy, prompt and tools (seung) → the
+  turn: the one part that carries is the loop's recovery from a cut-off, under a tight budget; then
+  thinking level and the view of its own renders, which the model does without (jeon) → rules in
+  the prompt vs the loop, and what this says for harness, model and benchmark builders (gyeol).
+  The last three posts used other flows (T3 in the previous post).
 - **Summary form:** S2 Key takeaways, because the post has several transferable points (one per
   component) rather than one answer; the last three posts used a decision table, S2 and S3, so S2 is
   allowed (not all three).
@@ -98,19 +99,20 @@
   - Session state (a checked fact, not a hypothesis after P1): what carries between SlopCodeBench
     checkpoints is the workspace and any rules file the agent writes (injected as `<user_rules>`),
     not agy's HOME state; checked from request diffs of the full-arm runs.
-- **Structure:**
+- **Structure** (current draft, order fixed by the reframe):
 
   | part | section | job | words |
   |---|---|---|---:|
-  | ki | (opening) Looking at its own work | hook: under agy Gemini rebuilds a chart, renders it and opens the render to compare; blind to its own render, it diffs pixels instead (probe and E1 transcripts); motive: the previous post found the harness barely moves pass rate, so which of its parts are doing anything at all | 300 |
-  | ki | (summary block) Key takeaways | S2, one sentence per component | 120 |
-  | ki | What agy sends Gemini | the harness in one picture: system sections, 15 tools, media in tool results, subagents, the loop; how the ablation works (a proxy that rewrites agy's real requests on the API-key route); the task families, once | 450 |
-  | seung | The parts that look heavy | E2 and E3: system prompt, tool schemas, multi-agent tools removed; scores vs tokens; why (the model's coding prior does not need the IDE manual) | 600 |
-  | jeon (core) | Gemini's eyes are in the tool results | E1: feedback-blind vs full as the headline (blind as the upper bound); how often and when the agent looks at its own render; how it compensates (pixel measuring, DOM snapshots); main figure | 850 |
-  | jeon | The loop decides what a failure costs | E3: per cut-off event at an 8K cap, recovery turn vs plain resend; how often the policy fires at the default cap; E4 fault map (429, 503, 500, cut-off, safety block) | 500 |
-  | jeon | Rules in the prompt, rules in the loop | folds in the guardrails study (owner, 2026-12-28): the same prompt rules held for Gemini and not for Claude; hooks held for both, whatever the model; agy's cross-session memory is itself a prompt-layer rules file | 350 |
-  | gyeol | What this means | for harness builders, model builders and benchmark makers; "my read is" framing | 450 |
-  | ending | Further reading, repo line | | 80 |
+  | ki | (opening) | agy's package on every call; follow-up to the harness comparison post; the question: which parts hold Gemini up | 250 |
+  | ki | Key takeaways | S2, one per part | 170 |
+  | ki | What agy sends, and how I took it apart | system sections, tools, media, loop; full vs arm, two setups; task families; method note (scale, C1, pages in one sentence); main figure (parts) | 500 |
+  | seung | The prompt and the tools: an app that isn't running | E2, why (A2: 0 of 707 calls), prompt size per call | 350 |
+  | jeon (core) | The loop: what happens when a thought runs out | E3 at an 8K cap, default cap never fires (E4 counts), why (A4: budget moves from thinking to writing), cutoff_next figure | 450 |
+  | jeon | The thinking level: not needed on these problems | E7, short, no mechanism examined | 80 |
+  | jeon | The view of its own work: Gemini measures instead | E1 feedback-blind, why (A1: spec extraction before the first draft), blind in half a sentence | 400 |
+  | gyeol | Rules in the prompt, rules in the loop | guardrails summary | 250 |
+  | gyeol | A harness earns its keep where the model can't help itself | harness, model and benchmark builders; conclusion | 450 |
+  | ending | repo line (#reproduce), Further reading | | 80 |
 
 - **One post or a series:** one post.
 - **Title candidates:** (1) "Taking Apart Google's Agent Harness: What Actually Carries Gemini"

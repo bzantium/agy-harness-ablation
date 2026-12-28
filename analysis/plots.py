@@ -152,28 +152,36 @@ def prompt_by_call(size="blog"):
 
 
 def cutoff_next(size="blog"):
-    """E3: thinking tokens of the call right after a cut-off, recovery turn vs plain resend."""
+    """E3: the call right after a cut-off, recovery turn vs plain resend: its thinking tokens (left)
+    and its output tokens (right). Both arms spend about the whole cap; the recovery turn moves part
+    of it from thinking to writing."""
     rows = tsv("why_a4_next_call")
     t = pk.current()
     arms = [("api_cap8k", "recovery turn", t.blue), ("api_cap8k_plain", "plain resend", t.gray)]
-    fig, ax = pk.figure(size, height=3.2, title="", left=1.6, right=0.8, top=0.4, bottom=0.8)
-    pk.style_axes(ax, None, "thinking tokens in the next call", grid="x", yfmt=None,
-                  xfmt=lambda v, _=None: f"{v / 1000:.0f}K", baseline=False)  # fmt: skip
-    ax.set_ylim(len(arms) - 0.5, -0.5)
-    pk.category_axis(ax, [lab for _, lab, _ in arms], axis="y")
-    ax.tick_params(axis="y", labelfontfamily=pk.SANS, labelcolor=t.ink, labelsize=pk.fs(10))
-    ax.axvline(8000, color=t.ink2, lw=1, ls=(0, (4, 3)), zorder=1)
-    ax.text(8000, -0.47, "  output cap", color=t.ink2, fontsize=pk.fs(8.5), ha="left", va="top")
-    rnd = random.Random(0)
-    for i, (arm, _, c) in enumerate(arms):
-        xs = sorted(float(r["next_call_thoughts"]) for r in rows if r["arm"] == arm)
-        ys = [i + rnd.uniform(-0.22, 0.22) for _ in xs]
-        ax.scatter(xs, ys, s=22, color=c, alpha=0.55, lw=0, zorder=3)
-        med = xs[len(xs) // 2] if len(xs) % 2 else (xs[len(xs) // 2 - 1] + xs[len(xs) // 2]) / 2
-        ax.plot([med, med], [i - 0.32, i + 0.32], color=t.ink, lw=2.2, zorder=4, solid_capstyle="round")
-        pk.value_label(ax, f"median {med:,.0f}", (med, i), -10, 0, size=9, ha="right", va="center",
-                       weight="bold", bbox=dict(fc=t.bg, ec="none", pad=2), zorder=6)  # fmt: skip
-    ax.set_xlim(0, 9400)
+    fig, axes = pk.figure(size, height=3.3, title="", ncols=2, left=1.6, right=0.5, top=0.45, bottom=0.8,
+                          wspace=0.3)  # fmt: skip
+    for k, (ax, col, xlabel) in enumerate(zip(axes, ("next_call_thoughts", "next_call_output"),
+                                              ("thinking tokens in the next call", "output tokens in the next call"))):
+        pk.style_axes(ax, None, xlabel, grid="x", yfmt=None, xfmt=lambda v, _=None: f"{v / 1000:.0f}K", baseline=False)
+        ax.set_ylim(len(arms) - 0.5, -0.5)
+        pk.category_axis(ax, [lab for _, lab, _ in arms] if k == 0 else ["", ""], axis="y")
+        ax.tick_params(axis="y", length=0, labelfontfamily=pk.SANS, labelcolor=t.ink, labelsize=pk.fs(10))
+        if k == 0:
+            ax.axvline(8000, color=t.ink2, lw=1, ls=(0, (4, 3)), zorder=1)
+            ax.text(8000, 1.47, " cap", color=t.ink2, fontsize=pk.fs(8.5), ha="left", va="bottom")
+        rnd = random.Random(k)
+        for i, (arm, _, c) in enumerate(arms):
+            xs = sorted(float(r[col]) for r in rows if r["arm"] == arm)
+            ys = [i + rnd.uniform(-0.22, 0.22) for _ in xs]
+            ax.scatter(xs, ys, s=20, color=c, alpha=0.55, lw=0, zorder=3)
+            n = len(xs)
+            med = xs[n // 2] if n % 2 else (xs[n // 2 - 1] + xs[n // 2]) / 2
+            ax.plot([med, med], [i - 0.32, i + 0.32], color=t.ink, lw=2.2, zorder=4, solid_capstyle="round")
+            left = k == 0
+            pk.value_label(ax, f"median {med:,.0f}", (med, i - 0.3), -6 if left else 6, 0, size=9, va="center",
+                           ha="right" if left else "left", weight="bold", bbox=dict(fc=t.bg, ec="none", pad=1.5),
+                           zorder=6)  # fmt: skip
+        ax.set_xlim(-300, 8600)
     return fig
 
 
@@ -200,7 +208,7 @@ if __name__ == "__main__":
         (feedback_mix, "In every arm most of Gemini's checks read the target's pixels in code (about 18 a run with the full harness, 12 measuring the target alone and 6 comparing a render with it); refusing it a look at its own renders halves its looks at images, and hiding the target too raises the target reads to 27 a run."),
         (output_cost, "Against the full harness, feedback-blind changes render SSIM by +0.01 (CI -0.02 to +0.04) at about 11% more cost; blind changes it by -0.09 (CI -0.28 to +0.02) at about a third more cost."),
         (prompt_by_call, "On the ten charts the lean rewrite starts each run at 3.7K prompt tokens instead of 11.9K, and the gap of about 8K stays fixed while the conversation grows, so by call 20 it is a small share of the prompt."),
-        (cutoff_next, "After a cut-off under an 8,000-token cap, the next call thinks for a median 5,400 tokens after agy's recovery turn and runs into the cap again (8,000) after a plain resend."),
+        (cutoff_next, "After a cut-off under an 8,000-token cap, the next call thinks for a median 5,400 tokens and writes a median 286 output tokens after agy's recovery turn; after a plain resend it thinks to the cap (median 8,000) and writes nothing (median 0)."),
     ]
     out = []
     for fn, alt in figs:

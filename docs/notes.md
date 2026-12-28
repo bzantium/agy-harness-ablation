@@ -2,6 +2,15 @@
 
 ## Parked threads
 
+### Why the page tasks never rendered (A3, moved from plan.md in D1)
+
+- **Seen so far:** in 16 of 16 page runs the first shell command (`which chromium google-chrome ...`)
+  was refused by our COMMON hook ("Starting a browser ... is disabled"), and no run called the
+  browser subagent (why_a3_pages.tsv). Likely the refusal wording read as "no browser at all".
+- **Next experiment:** E1d, the four pages with a neutral refusal text (plan quota only).
+- **Why parked:** owner reframe 2026-12-29: pages are one sentence in the method note, no rerun.
+- **Own post?** no; possibly a note on refusal wording as prompt.
+
 ### Thinking effort xhigh (C2)
 
 - **Seen so far:** `--effort xhigh` sends `thinkingLevel: XHIGH` (probe effort_xhigh); `max` is refused.

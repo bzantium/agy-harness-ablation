@@ -1,4 +1,4 @@
 tasks	metric	base_arm	arm	n_tasks	reps	base_mean	arm_mean	diff	ci95	half_width	base_noise	arm_noise	verdict
 charts	score	api_full	api_all_lean	10	1	0.718	0.728	0.01	[-0.065, 0.085]	0.075			inconclusive
 charts	ssim	api_full	api_all_lean	10	1	0.936	0.931	-0.004	[-0.034, 0.02]	0.027			equivalent
-F2 (SCB)	score	api_full	api_all_lean	4	2	0.864	0.865	0.0	[-0.006, 0.005]	0.005	0.013	0.007	equivalent
+F2 (SCB)	score	api_full	api_all_lean	4	3	0.864	0.865	0.0	[-0.006, 0.005]	0.005	0.013	0.007	equivalent

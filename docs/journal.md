@@ -133,3 +133,19 @@
   fixes each round (terms, method note, ending scoped to the tight budget and the one loop policy tested).
 - Numbers still marked FINAL: E2 F2 and E3 repeat 3 not landed; rerun summary.py, why.py, plots.py,
   then recheck the loop section and the parts figure.
+
+## Round 7: draft review D1 acted on (2026-12-29)
+
+- Gap 0: cut-off mechanism rewritten from the corrected a4 (58% / 76% of cuts while thinking; the
+  recovery turn moves the next call's budget from thinking to writing: output 59% vs 41%, finish
+  36% vs 21%, tool call 44% vs 28%). cutoff_next is now two panels (thinking, output);
+  why_a4_next_call gains next_call_output.
+- Gaps 1-14 in the post: looks at own renders stated (3.5 a run, 22% followed by an edit); closing
+  no longer says "nothing mattered"; thinking level scoped (sign-in setup, default cap, 2 repeats,
+  no mechanism, per run); pages one sentence in the method note; first call "about a third";
+  counters nested; guardrails linked to docs/guardrails_summary.md; retry handling the same in both
+  arms; closing heading a claim; repo line to #reproduce; blind half a sentence; +11% cost reason
+  labelled a hypothesis; pixel trace trimmed.
+- Repo docs: results.md note on why_parts (paired cost) and the two counters; plan.md E1 serves
+  repointed, E4 repo-only, A3 moved to notes.md Parked threads; brief Flow and Structure updated.
+- More repeat-3 cells landed (E2 F2, natural cut-offs 1,363 calls); FINAL markers stay.
