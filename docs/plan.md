@@ -129,3 +129,7 @@ What the route split costs the post:
 | A4 | What the model does on a truncated turn under the 8K cap | E3 proxy logs: thinking vs text tokens on cut calls, what the next attempt does after a recovery turn vs plain resend | loop section | per-event table by repeat 3 |
 
 Cost: CPU only, no new agy runs. Unmeasurable parts are labelled hypotheses in the text.
+
+Reframe (owner, 2026-12-29): A1-A4 each become the "why" of one harness part in the post
+(A2 prompt and tools, A4 loop policy, A1 feedback channel; A3 a one-line page limitation). E1d page
+rerun not approved: E1-12 closes as a stated limitation.

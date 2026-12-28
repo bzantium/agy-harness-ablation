@@ -25,4 +25,4 @@
 | E1-9 | experiments | scope | high | body | E2 chart arms | unverified | rep_limit: E2 charts at 1 repeat (API projection about 181) | done |
 | E1-10 | experiments | scope | medium | body | E7 third repeat, xhigh | unverified | E7 at 2 repeats; xhigh parked | done |
 | E1-11 | experiments | scope | low | repo | inject_cut repo check | unverified | not run | done |
-| E1-12 | experiments | experiment | high | body | Page null is our own artifact: COMMON hook refused the first `which chromium ...` in every page run ("Starting a browser ... is disabled"), then no browser subagent call | verified (why_a3_pages.tsv, 16/16) | E1d rerun with a neutral refusal text asked of main (plan quota only); else a stated limit | needs approval |
+| E1-12 | experiments | experiment | high | body | Page null is our own artifact: COMMON hook refused the first `which chromium ...` in every page run ("Starting a browser ... is disabled"), then no browser subagent call | verified (why_a3_pages.tsv, 16/16) | E1d rerun with a neutral refusal text asked of main (plan quota only); else a stated limit | closed: limitation (owner, 2026-12-29, rerun not approved) |

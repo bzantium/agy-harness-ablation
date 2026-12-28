@@ -14,7 +14,20 @@
 - **Reader:** ML and LLM researchers and engineers who build or evaluate agents. They know what a
   coding agent and a system prompt are, and may have read the previous post; they want to know what
   a vendor harness is made of and which parts matter for the model, not how to configure a tool.
-- **Promise (approved 2026-12-29):** Gemini under agy checks its work by measuring the target's
+- **Reframe (owner, 2026-12-29, second decision): the topic is the harness, not multimodal.**
+  Promise: which parts of agy's harness hold Gemini up. Structure: one part per section, each with
+  what removing it did and why (A1-A4): prompt, schemas and multi-agent tools (E2, no effect we
+  could detect at this scale, a third of the input; never called in 35 runs); loop policy for
+  cut-off responses (E3, matters under a tight output budget; final r3 effect with CI; recovery turn
+  shortens the next thought); effort (E7, short); feedback channel (E1, unchanged output, about +11%
+  cost; probes as spec extraction; blind one sentence; pages a one-line limitation, no rerun);
+  rules in the prompt vs the loop (guardrails). C1 route check only in the method note. Core
+  conclusion: what holds Gemini up is the loop, above all how it recovers a call that ran out while
+  thinking, not the prompt and tool list sent on every call; a harness should supply what the model
+  can't do for itself. Follow-up to the harness comparison post, linked once. E1d page rerun not
+  approved. Cover idea follows the harness-parts framing (a machine taken apart on a workbench,
+  the manual and spare parts set aside, one small governor part as the accent).
+- **Promise (approved 2026-12-29, superseded the same day by the reframe above):** Gemini under agy checks its work by measuring the target's
   pixels in code, in every arm; refuse it every look at its own render and the output stays the
   same at this scale while it measures more and costs about 40% more. Most of what agy sends on every
   call (IDE-oriented prompt, verbose schemas, multi-agent tools) can go with no effect we could
