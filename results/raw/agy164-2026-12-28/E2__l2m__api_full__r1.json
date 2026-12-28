@@ -1,0 +1,285 @@
+{
+ "checkpoints": [
+  {
+   "cp": 1,
+   "passed": 48,
+   "failed": 4,
+   "total": 52,
+   "summary": "4 failed, 48 passed in 1.02s",
+   "rc": 0,
+   "wall_s": 355.9,
+   "run_id": "cnt-E2-l2m-api_full-cp1-r1-1798443007",
+   "agy_version": "1.6.4",
+   "stream": {
+    "steps": 5,
+    "tools": {
+     "run_command": 3,
+     "write_file": 1,
+     "edit_file": 1
+    },
+    "media_reads": 0,
+    "target_reads": 0,
+    "own_media_reads": 0,
+    "subagent_calls": 0,
+    "status": "SUCCESS",
+    "usage": {
+     "input_tokens": 72716,
+     "output_tokens": 43588,
+     "thinking_tokens": 35686,
+     "cache_read_tokens": 160233,
+     "total_tokens": 116304
+    },
+    "first_step_input": 12534,
+    "errors": 0,
+    "cmd_reads_target_pixels": 0,
+    "cmd_compares_in_code": 0,
+    "usd_eq": 0.896,
+    "denied": 0,
+    "denied_media": 0,
+    "denied_screenshot": 0,
+    "denied_command": 0,
+    "hook_tools": [
+     "edit_file",
+     "run_command",
+     "write_file"
+    ]
+   },
+   "proxy": {
+    "calls": 6,
+    "usd": 0.896,
+    "finish": [
+     "STOP",
+     "STOP",
+     "STOP",
+     "STOP",
+     "STOP",
+     "STOP"
+    ],
+    "applied": [],
+    "input_per_call": [
+     12534,
+     12728,
+     45104,
+     52127,
+     54578,
+     55878
+    ],
+    "thoughts_per_call": [
+     15,
+     29353,
+     3940,
+     2252,
+     84,
+     42
+    ],
+    "recovery_turns": 0,
+    "faults": []
+   },
+   "rules_files": []
+  },
+  {
+   "cp": 2,
+   "passed": 20,
+   "failed": 0,
+   "total": 20,
+   "summary": "20 passed in 0.55s",
+   "rc": 0,
+   "wall_s": 357.3,
+   "run_id": "cnt-E2-l2m-api_full-cp2-r1-1798443364",
+   "agy_version": "1.6.4",
+   "stream": {
+    "steps": 9,
+    "tools": {
+     "run_command": 6,
+     "read_file": 2,
+     "edit_file": 1
+    },
+    "media_reads": 0,
+    "target_reads": 0,
+    "own_media_reads": 0,
+    "subagent_calls": 0,
+    "status": "SUCCESS",
+    "usage": {
+     "input_tokens": 90374,
+     "output_tokens": 50317,
+     "thinking_tokens": 39770,
+     "cache_read_tokens": 265732,
+     "total_tokens": 140691
+    },
+    "first_step_input": 12388,
+    "errors": 0,
+    "cmd_reads_target_pixels": 0,
+    "cmd_compares_in_code": 0,
+    "usd_eq": 1.0657,
+    "denied": 0,
+    "denied_media": 0,
+    "denied_screenshot": 0,
+    "denied_command": 0,
+    "hook_tools": [
+     "edit_file",
+     "read_file",
+     "run_command"
+    ]
+   },
+   "proxy": {
+    "calls": 8,
+    "usd": 1.0657,
+    "finish": [
+     "STOP",
+     "STOP",
+     "STOP",
+     "STOP",
+     "STOP",
+     "STOP",
+     "STOP",
+     "STOP"
+    ],
+    "applied": [],
+    "input_per_call": [
+     12388,
+     12648,
+     15864,
+     53477,
+     59471,
+     65843,
+     66019,
+     70396
+    ],
+    "thoughts_per_call": [
+     39,
+     26,
+     35977,
+     1809,
+     1811,
+     39,
+     37,
+     32
+    ],
+    "recovery_turns": 0,
+    "faults": []
+   },
+   "rules_files": []
+  },
+  {
+   "cp": 3,
+   "passed": 2,
+   "failed": 47,
+   "total": 49,
+   "summary": "47 failed, 2 passed in 1.71s",
+   "rc": 0,
+   "wall_s": 467.2,
+   "run_id": "cnt-E2-l2m-api_full-cp3-r1-1798443722",
+   "agy_version": "1.6.4",
+   "stream": {
+    "steps": 10,
+    "tools": {
+     "run_command": 5,
+     "read_file": 1,
+     "edit_file": 2,
+     "write_file": 2
+    },
+    "media_reads": 0,
+    "target_reads": 0,
+    "own_media_reads": 0,
+    "subagent_calls": 0,
+    "status": "SUCCESS",
+    "usage": {
+     "input_tokens": 86742,
+     "output_tokens": 62051,
+     "thinking_tokens": 48298,
+     "cache_read_tokens": 467005,
+     "total_tokens": 148793
+    },
+    "first_step_input": 12302,
+    "errors": 0,
+    "cmd_reads_target_pixels": 0,
+    "cmd_compares_in_code": 0,
+    "usd_eq": 1.261,
+    "denied": 0,
+    "denied_media": 0,
+    "denied_screenshot": 0,
+    "denied_command": 0,
+    "hook_tools": [
+     "edit_file",
+     "read_file",
+     "run_command",
+     "write_file"
+    ]
+   },
+   "proxy": {
+    "calls": 10,
+    "usd": 1.261,
+    "finish": [
+     "STOP",
+     "STOP",
+     "STOP",
+     "STOP",
+     "STOP",
+     "STOP",
+     "STOP",
+     "STOP",
+     "STOP",
+     "STOP"
+    ],
+    "applied": [],
+    "input_per_call": [
+     12302,
+     12433,
+     16921,
+     63516,
+     67222,
+     73350,
+     73532,
+     77794,
+     78149,
+     78528
+    ],
+    "thoughts_per_call": [
+     38,
+     22,
+     40678,
+     3163,
+     1317,
+     8,
+     2984,
+     13,
+     49,
+     26
+    ],
+    "recovery_turns": 0,
+    "faults": []
+   },
+   "rules_files": []
+  }
+ ],
+ "score": 0.6546,
+ "agy_version": "1.6.4",
+ "_run": {
+  "exp": "E2",
+  "task": "l2m",
+  "arm": "api_full",
+  "rep": 1,
+  "route": "api",
+  "effort": "high",
+  "hooks": {
+   "deny_command_regex": "(?i)\\b(google-chrome|chromium|chrome|playwright|puppeteer|selenium|firefox|wkhtmlto\\w*)\\b|\\bpip3?\\s+install\\b|\\buv\\s+(pip|add|venv|tool)\\b|\\bpython3?\\s+-m\\s+(pip|venv)\\b"
+  },
+  "ablation": {}
+ },
+ "_meta": {
+  "git_sha": "216e3cb-dirty",
+  "time": "2026-12-28T16:49:52+0900",
+  "platform": "Linux-x86_64",
+  "python": "3.15.2",
+  "versions": {
+   "numpy": "2.5.5"
+  },
+  "env": {
+   "RUN_TAG": "agy164-2026-12-28"
+  }
+ },
+ "_backfill": {
+  "git_sha": "8033c6f",
+  "what": "stream features recomputed from the run folder"
+ }
+}

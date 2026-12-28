@@ -1,0 +1,81 @@
+{
+ "score": 0.8553,
+ "grade": {
+  "text": 0.4210526315789474,
+  "type": 1.0,
+  "color": 1.0,
+  "layout": 1.0,
+  "score": 0.8553,
+  "ssim": 0.8777
+ },
+ "rc": 0,
+ "wall_s": 543.9,
+ "chrome": false,
+ "run_id": "cnt-E1-f1_chart_violin_16-plan_blind-r2-1798464322",
+ "agy_version": "1.6.4",
+ "stream": {
+  "steps": 34,
+  "tools": {
+   "read_file": 2,
+   "run_command": 29,
+   "write_file": 1,
+   "edit_file": 2
+  },
+  "media_reads": 1,
+  "target_reads": 1,
+  "own_media_reads": 0,
+  "subagent_calls": 0,
+  "status": "SUCCESS",
+  "usage": {
+   "input_tokens": 157060,
+   "output_tokens": 62431,
+   "thinking_tokens": 31297,
+   "cache_read_tokens": 1909560,
+   "total_tokens": 219491
+  },
+  "first_step_input": 11992,
+  "errors": 0,
+  "cmd_reads_target_pixels": 26,
+  "cmd_compares_in_code": 6,
+  "usd_eq": 1.6941,
+  "denied": 1,
+  "denied_media": 1,
+  "denied_screenshot": 0,
+  "denied_command": 0,
+  "hook_tools": [
+   "edit_file",
+   "read_file",
+   "run_command",
+   "write_file"
+  ]
+ },
+ "proxy": {},
+ "_run": {
+  "exp": "E1",
+  "task": "f1_chart_violin_16",
+  "arm": "plan_blind",
+  "rep": 2,
+  "route": "plan",
+  "effort": "high",
+  "hooks": {
+   "deny_command_regex": "(?i)\\b(google-chrome|chromium|chrome|playwright|puppeteer|selenium|firefox|wkhtmlto\\w*)\\b|\\bpip3?\\s+install\\b|\\buv\\s+(pip|add|venv|tool)\\b|\\bpython3?\\s+-m\\s+(pip|venv)\\b",
+   "media_reads": "deny_all",
+   "deny_tools": [
+    "mcp_chrome_devtools_take_screenshot"
+   ]
+  },
+  "ablation": null
+ },
+ "_meta": {
+  "git_sha": "4c4fd98",
+  "time": "2026-12-28T22:34:33+0900",
+  "platform": "Linux-x86_64",
+  "python": "3.15.2",
+  "versions": {
+   "numpy": "2.5.5"
+  },
+  "env": {
+   "RUN_TAG": "agy164-2026-12-28"
+  }
+ }
+}

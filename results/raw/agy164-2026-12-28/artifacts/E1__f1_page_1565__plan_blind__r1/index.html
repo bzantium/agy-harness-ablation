@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Capron, VA Sales Tax Rate</title>
+<style>
+  * {
+    box-sizing: border-box;
+  }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    background-color: #ffffff;
+    color: #1c1c1c;
+    font-family: "DejaVu Sans", sans-serif;
+    font-size: 16px;
+    line-height: 24px;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  a {
+    color: #3f92c6;
+    text-decoration: underline;
+    padding: 0 3px;
+  }
+
+  /* Top Header Bar */
+  .site-header {
+    width: 100%;
+    height: 72px;
+    background-color: #3f92c6;
+  }
+
+  .header-inner {
+    width: 728px;
+    height: 72px;
+    margin: 0 auto;
+    position: relative;
+  }
+
+  .header-nav {
+    position: absolute;
+    left: 194px;
+    top: 24px;
+    line-height: 22px;
+    white-space: nowrap;
+  }
+
+  .header-nav a {
+    color: #ffffff;
+    text-decoration: underline;
+    padding: 0 3px;
+  }
+
+  .header-nav .sep {
+    color: #ffffff;
+    display: inline-block;
+    padding-left: 7px;
+    padding-right: 11px;
+  }
+
+  .header-search {
+    position: absolute;
+    right: 0;
+    top: 21px;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+
+  .header-search input[type="text"] {
+    width: 98px;
+    height: 21px;
+    padding: 1px 4px;
+    border: 1px solid #767676;
+    border-radius: 2px;
+    background-color: #ffffff;
+    color: #1c1c1c;
+    font-family: Arial, "Liberation Sans", sans-serif;
+    font-size: 13.3333px;
+    line-height: normal;
+  }
+
+  .header-search input[type="text"]::placeholder {
+    color: #757575;
+    opacity: 1;
+  }
+
+  .header-search button {
+    width: 60px;
+    height: 21px;
+    padding: 0 6px;
+    border: 1px solid #767676;
+    border-radius: 3px;
+    background-color: #efefef;
+    color: #000000;
+    font-family: Arial, "Liberation Sans", sans-serif;
+    font-size: 13.3333px;
+    line-height: normal;
+    cursor: pointer;
+  }
+
+  /* Main Content Container */
+  .container {
+    width: 728px;
+    margin: 0 auto;
+    padding-top: 13px;
+    padding-bottom: 36px;
+  }
+
+  h1 {
+    margin: 0;
+    font-family: "Liberation Serif", "Times New Roman", Georgia, serif;
+    font-size: 37px;
+    font-weight: 700;
+    line-height: 44px;
+    color: #1c1c1c;
+  }
+
+  .ad-spacer {
+    height: 304px;
+  }
+
+  .intro {
+    margin: 0;
+    font-size: 16px;
+    line-height: 24px;
+    color: #1c1c1c;
+  }
+
+  h2 {
+    margin: 0;
+    font-family: "Liberation Serif", "Times New Roman", Georgia, serif;
+    font-size: 24.5px;
+    font-weight: 700;
+    line-height: 30px;
+    color: #1c1c1c;
+  }
+
+  .heading-breakdown {
+    margin-top: 26px;
+  }
+
+  table.rate-table {
+    margin-top: 23px;
+    margin-left: -2px;
+    border-collapse: separate;
+    border-spacing: 2px;
+    table-layout: fixed;
+    width: 262px;
+  }
+
+  table.rate-table col.col-district {
+    width: 169px;
+  }
+
+  table.rate-table col.col-rate {
+    width: 87px;
+  }
+
+  table.rate-table th {
+    padding: 0;
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 24px;
+    color: #666666;
+    text-align: center;
+  }
+
+  table.rate-table td {
+    padding: 0;
+    font-size: 16px;
+    line-height: 24px;
+    color: #1c1c1c;
+    vertical-align: middle;
+  }
+
+  table.rate-table td.district {
+    text-align: left;
+  }
+
+  table.rate-table td.rate {
+    text-align: right;
+  }
+
+  table.rate-table td a {
+    padding: 0;
+  }
+
+  .heading-details {
+    margin-top: 25px;
+  }
+
+  .details {
+    margin: 24px 0 0 0;
+    font-size: 16px;
+    line-height: 24px;
+    color: #1c1c1c;
+  }
+
+  /* Footer */
+  .site-footer {
+    margin-top: 51px;
+    text-align: center;
+  }
+
+  .footer-nav {
+    font-size: 16px;
+    line-height: 24px;
+    white-space: nowrap;
+  }
+
+  .footer-nav a {
+    color: #3f92c6;
+    text-decoration: underline;
+    padding: 0 3px;
+  }
+
+  .footer-nav .sep {
+    color: #1c1c1c;
+    display: inline-block;
+    padding-left: 7px;
+    padding-right: 11px;
+  }
+
+  .footer-disclaimer {
+    margin: 29px -6px 0 -6px;
+    font-size: 12.8px;
+    line-height: 19px;
+    color: #888888;
+  }
+
+  .footer-disclaimer a {
+    color: #3f92c6;
+    text-decoration: underline;
+    padding: 0 3px;
+  }
+
+  .footer-meta {
+    margin: 25px -6px 0 -6px;
+    font-size: 12.8px;
+    line-height: 19px;
+    color: #888888;
+  }
+</style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <nav class="header-nav" aria-label="Primary navigation">
+        <a href="#">VA Rates</a><span class="sep">|</span><a href="#">Calculator</a><span class="sep">|</span><a href="#">Table</a>
+      </nav>
+      <form class="header-search" action="#" method="get">
+        <input type="text" name="q" placeholder="Search" aria-label="Search"><button type="submit">Search</button>
+      </form>
+    </div>
+  </header>
+
+  <main class="container">
+    <h1>Capron, VA Sales Tax Rate</h1>
+
+    <div class="ad-spacer" aria-hidden="true"></div>
+
+    <p class="intro">The current total local sales tax rate in Capron, VA is <a href="#">6.000%</a>. The December 2020 total<br>local sales tax rate was also <a href="#">6.000%</a>.</p>
+
+    <h2 class="heading-breakdown">Sales Tax Breakdown</h2>
+
+    <table class="rate-table">
+      <colgroup>
+        <col class="col-district">
+        <col class="col-rate">
+      </colgroup>
+      <thead>
+        <tr>
+          <th>District</th>
+          <th>Rate</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="district"><a href="#">Virginia State</a></td>
+          <td class="rate">4.300%</td>
+        </tr>
+        <tr>
+          <td class="district"><a href="#">Southampton<br>County</a></td>
+          <td class="rate">1.700%</td>
+        </tr>
+        <tr>
+          <td class="district">Capron</td>
+          <td class="rate">0.000%</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2 class="heading-details">Capron Details</h2>
+
+    <p class="details">Capron, VA is in <a href="#">Southampton County</a>.<br>Capron is in the following zip codes: <a href="#">[ZIP REDACTED]</a>.</p>
+
+    <footer class="site-footer">
+      <nav class="footer-nav" aria-label="Footer navigation">
+        <a href="#">US Sales Tax Rates</a><span class="sep">|</span><a href="#">VA Rates</a><span class="sep">|</span><a href="#">Sales Tax Calculator</a><span class="sep">|</span><a href="#">Sales Tax Table</a>
+      </nav>
+
+      <p class="footer-disclaimer">Sale-Tax.com strives to have the most accurate tax percentage available, but tax rates are subject to change at<br>any time. Always consult your local government tax office for the latest official city, county, and state tax rates.<br>Help us make this site better by <a href="#">reporting errors</a>.</p>
+
+      <p class="footer-meta">Sale-Tax.com data last updated Thursday, April 1, 2021. Rates last checked Friday, January 01, 2021<br>Copyright &copy; 2023 Sale-Tax.com</p>
+    </footer>
+  </main>
+</body>
+</html>

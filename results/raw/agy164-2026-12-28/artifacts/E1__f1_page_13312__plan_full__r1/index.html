@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gallery - "Junction" Screenshot</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: #ffffff;
+      color: #000000;
+      font-family: "DejaVu Sans", Verdana, sans-serif;
+      font-size: 16px;
+      line-height: 19px;
+    }
+
+    body {
+      padding: 19px 0;
+    }
+
+    a {
+      color: #019982;
+      font-weight: bold;
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    .wrapper {
+      width: 760px;
+      margin: 0 auto;
+    }
+
+    .site-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      height: 51px;
+    }
+
+    .logo-link {
+      display: block;
+      line-height: 0;
+    }
+
+    .logo-img {
+      display: block;
+      width: 250px;
+      height: 51px;
+      object-fit: cover;
+    }
+
+    .top-nav {
+      font-size: 16px;
+      line-height: 19px;
+      color: #000000;
+      white-space: nowrap;
+    }
+
+    .content-box {
+      width: 760px;
+      background-color: #dddddd;
+      border-radius: 15px;
+      padding: 15px;
+    }
+
+    .page-title {
+      margin: 0;
+      padding: 0;
+      font-size: 24px;
+      font-weight: bold;
+      line-height: 28px;
+      text-align: center;
+      color: #000000;
+      border-bottom: 3px double #019982;
+    }
+
+    .gallery-img {
+      display: block;
+      box-sizing: content-box;
+      width: 700px;
+      height: 436px;
+      object-fit: cover;
+      border: 3px double #000000;
+      margin: 19px auto;
+    }
+
+    .item-title {
+      margin: 0 0 19px 0;
+      font-size: 16px;
+      font-weight: bold;
+      line-height: 19px;
+      text-align: center;
+      color: #019982;
+    }
+
+    .description {
+      margin: 0 0 19px 0;
+      font-size: 16px;
+      line-height: 19px;
+      text-align: justify;
+      color: #000000;
+    }
+
+    .back-wrap {
+      margin: 0;
+      text-align: center;
+      line-height: 19px;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrapper">
+    <header class="site-header">
+      <a href="#" class="logo-link"><img src="rick.jpg" alt="Site Logo" width="250" height="51" class="logo-img"></a>
+      <nav class="top-nav">
+        <a href="#">Gallery</a> &bull; <a href="#">Commissions</a> &bull; <a href="#">R&eacute;sum&eacute;</a> &bull; <a href="#">Contact</a>
+      </nav>
+    </header>
+
+    <main class="content-box">
+      <h1 class="page-title">Gallery</h1>
+      <img src="rick.jpg" alt="&quot;Junction&quot; Screenshot" width="700" height="436" class="gallery-img">
+      <h2 class="item-title">&quot;Junction&quot; Screenshot</h2>
+      <p class="description">A screenshot of the dialog interface in <em>Junction</em> . As an adventure game, the majority of the gameplay revolves around investigating the environment, finding items, and questing other characters in order to progress.</p>
+      <p class="description">Programmed in C#. Artwork and interface created in Photoshop.</p>
+      <div class="back-wrap"><a href="#">Back</a></div>
+    </main>
+  </div>
+</body>
+</html>

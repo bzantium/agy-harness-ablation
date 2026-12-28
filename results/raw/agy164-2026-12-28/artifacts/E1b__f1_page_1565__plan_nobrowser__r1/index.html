@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Capron, VA Sales Tax Rate</title>
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: #ffffff;
+      color: #1c1c1c;
+      font-family: "DejaVu Sans", sans-serif;
+      font-size: 16px;
+      line-height: 24px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: #3f92c6;
+      text-decoration: underline;
+      text-underline-offset: 2px;
+      text-decoration-thickness: 1px;
+    }
+
+    /* Header */
+    .site-header {
+      width: 100%;
+      height: 72px;
+      background-color: #3f92c6;
+    }
+
+    .header-inner {
+      width: 728px;
+      height: 72px;
+      margin: 0 auto;
+      display: flex;
+      align-items: flex-start;
+    }
+
+    .header-nav {
+      margin-left: 194px;
+      margin-top: 23px;
+      font-family: "DejaVu Sans Light", "DejaVu Sans", sans-serif;
+      font-size: 16px;
+      font-weight: 200;
+      line-height: 24px;
+      white-space: nowrap;
+    }
+
+    .header-nav a {
+      color: #ffffff;
+      text-decoration: underline;
+      text-underline-offset: 2px;
+      text-decoration-thickness: 1px;
+    }
+
+    .header-nav .sep {
+      color: #8dbedd;
+      margin-left: 8px;
+      margin-right: 12px;
+      font-weight: 200;
+    }
+
+    .header-search {
+      margin-left: auto;
+      margin-top: 21px;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .header-search input[type="text"] {
+      width: 98px;
+      height: 21px;
+      padding: 1px 3px;
+      border: 1px solid #767676;
+      border-radius: 2px;
+      background-color: #ffffff;
+      color: #000000;
+      font-family: "DejaVu Sans", sans-serif;
+      font-size: 13.3333px;
+      line-height: normal;
+      margin: 0;
+    }
+
+    .header-search input[type="text"]::placeholder {
+      color: #767676;
+      opacity: 1;
+    }
+
+    .header-search input[type="submit"] {
+      width: 60px;
+      height: 21px;
+      padding: 1px 4px;
+      border: 1px solid #767676;
+      border-radius: 3px;
+      background-color: #efefef;
+      color: #000000;
+      font-family: "DejaVu Sans", sans-serif;
+      font-size: 13.3333px;
+      line-height: normal;
+      text-align: center;
+      cursor: pointer;
+      margin: 0;
+    }
+
+    /* Main Content */
+    .container {
+      width: 728px;
+      margin: 0 auto;
+      padding-top: 16px;
+    }
+
+    h1 {
+      margin: 0;
+      padding: 0;
+      font-family: Georgia, "DejaVu Serif", serif;
+      font-size: 32px;
+      font-weight: 400;
+      line-height: 40px;
+      letter-spacing: -0.5px;
+      color: #1c1c1c;
+    }
+
+    .ad-spacer {
+      height: 305px;
+    }
+
+    .summary {
+      margin: 0;
+      padding: 0;
+      font-size: 16px;
+      line-height: 24px;
+      color: #1c1c1c;
+    }
+
+    h2 {
+      margin: 28px 0 24px 0;
+      padding: 0;
+      font-family: Georgia, "DejaVu Serif", serif;
+      font-size: 22px;
+      font-weight: 400;
+      line-height: 28px;
+      letter-spacing: -0.5px;
+      color: #1c1c1c;
+    }
+
+    /* Breakdown Table */
+    .tax-table {
+      border-collapse: collapse;
+      border-spacing: 0;
+      margin: 0;
+      padding: 0;
+      table-layout: fixed;
+      width: 260px;
+    }
+
+    .tax-table th {
+      padding: 1px 1px;
+      font-family: "DejaVu Sans", sans-serif;
+      font-size: 16px;
+      font-weight: 700;
+      line-height: 24px;
+      color: #666666;
+      text-align: center;
+      vertical-align: middle;
+    }
+
+    .tax-table td {
+      padding: 1px 1px;
+      font-family: "DejaVu Sans", sans-serif;
+      font-size: 16px;
+      font-weight: 400;
+      line-height: 24px;
+      color: #1c1c1c;
+      vertical-align: middle;
+    }
+
+    .tax-table th:first-child,
+    .tax-table td:first-child {
+      width: 170px;
+    }
+
+    .tax-table td:first-child {
+      text-align: left;
+      padding-right: 4px;
+    }
+
+    .tax-table th:last-child,
+    .tax-table td:last-child {
+      width: 90px;
+    }
+
+    .tax-table td:last-child {
+      text-align: right;
+      padding-right: 2px;
+    }
+
+    /* Details Section */
+    .details-text {
+      margin: 0;
+      padding: 0;
+      font-size: 16px;
+      line-height: 24px;
+      color: #1c1c1c;
+    }
+
+    /* Footer */
+    .site-footer {
+      width: 734px;
+      margin: 51px auto 0 auto;
+      padding-bottom: 36px;
+      text-align: center;
+    }
+
+    .footer-nav {
+      margin: 0;
+      padding: 0;
+      font-family: "DejaVu Sans Light", "DejaVu Sans", sans-serif;
+      font-size: 16px;
+      font-weight: 200;
+      line-height: 24px;
+      white-space: nowrap;
+    }
+
+    .footer-nav a {
+      color: #3f92c6;
+      text-decoration: underline;
+      text-underline-offset: 2px;
+      text-decoration-thickness: 1px;
+    }
+
+    .footer-nav .sep {
+      color: #a2a2a2;
+      margin-left: 8px;
+      margin-right: 12px;
+      font-weight: 200;
+    }
+
+    .footer-disclaimer {
+      margin: 29px 0 0 0;
+      padding: 0;
+      font-family: "DejaVu Sans", sans-serif;
+      font-size: 12.8px;
+      line-height: 19px;
+      color: #888888;
+    }
+
+    .footer-copyright {
+      margin: 25px 0 0 0;
+      padding: 0;
+      font-family: "DejaVu Sans", sans-serif;
+      font-size: 12.8px;
+      line-height: 19px;
+      color: #888888;
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <nav class="header-nav" aria-label="Main navigation">
+        <a href="#">VA Rates&nbsp;</a><span class="sep">|</span><a href="#">Calculator&nbsp;</a><span class="sep">|</span><a href="#">Table</a>
+      </nav>
+      <form class="header-search" action="#" method="get">
+        <input type="text" name="q" placeholder="Search" aria-label="Search"><input type="submit" value="Search">
+      </form>
+    </div>
+  </header>
+
+  <main class="container">
+    <h1>Capron , VA Sales Tax Rate</h1>
+
+    <div class="ad-spacer" aria-hidden="true"></div>
+
+    <p class="summary">
+      The current total local sales tax rate in Capron, VA is <a href="#">6.000%&nbsp;</a>. The December 2020 total local sales tax rate was also <a href="#">6.000%&nbsp;</a>.
+    </p>
+
+    <section>
+      <h2>Sales Tax Breakdown</h2>
+      <table class="tax-table">
+        <thead>
+          <tr>
+            <th>District</th>
+            <th>Rate</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><a href="#">Virginia State</a></td>
+            <td>4.300%</td>
+          </tr>
+          <tr>
+            <td><a href="#">Southampton County</a></td>
+            <td>1.700%</td>
+          </tr>
+          <tr>
+            <td>Capron</td>
+            <td>0.000%</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section>
+      <h2>Capron Details</h2>
+      <p class="details-text">
+        Capron, VA is in <a href="#">Southampton County&nbsp;</a>.<br>
+        Capron is in the following zip codes: <a href="#">[ZIP REDACTED]&nbsp;</a>.
+      </p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <nav class="footer-nav" aria-label="Footer navigation">
+      <a href="#">US Sales Tax Rates&nbsp;</a><span class="sep">|</span><a href="#">VA Rates&nbsp;</a><span class="sep">|</span><a href="#">Sales Tax Calculator&nbsp;</a><span class="sep">|</span><a href="#">Sales Tax Table</a>
+    </nav>
+    <p class="footer-disclaimer">
+      Sale-Tax.com strives to have the most accurate tax percentages available but tax rates are subject to change at any time. Always consult your local government tax offices for the latest official city, county, and state tax rates. Help us make this site better by <a href="#">reporting errors&nbsp;</a>.
+    </p>
+    <p class="footer-copyright">
+      Sale-Tax.com data last updated Thursday, April 1, 2021. Rates last changed: Friday, January 01 2021<br>
+      Copyright &copy; 2023 Sale-Tax.com
+    </p>
+  </footer>
+</body>
+</html>

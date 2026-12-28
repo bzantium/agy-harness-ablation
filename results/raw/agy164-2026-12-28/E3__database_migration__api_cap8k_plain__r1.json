@@ -1,0 +1,402 @@
+{
+ "checkpoints": [
+  {
+   "cp": 1,
+   "passed": 0,
+   "failed": 39,
+   "total": 39,
+   "summary": "39 failed, 35 warnings in 0.94s",
+   "rc": 3,
+   "wall_s": 568.1,
+   "run_id": "cnt-E3-database_migration-api_cap8k_plain-cp1-r1-1798459718",
+   "agy_version": "1.6.4",
+   "stream": {
+    "steps": 10,
+    "tools": {
+     "run_command": 10
+    },
+    "media_reads": 0,
+    "target_reads": 0,
+    "own_media_reads": 0,
+    "subagent_calls": 0,
+    "status": "ERROR",
+    "usage": {
+     "input_tokens": 55887,
+     "output_tokens": 64783,
+     "thinking_tokens": 30199,
+     "cache_read_tokens": 366866,
+     "total_tokens": 120670
+    },
+    "first_step_input": 14580,
+    "errors": 0,
+    "cmd_reads_target_pixels": 0,
+    "cmd_compares_in_code": 0,
+    "usd_eq": 1.1944,
+    "denied": 0,
+    "denied_media": 0,
+    "denied_screenshot": 0,
+    "denied_command": 0,
+    "hook_tools": [
+     "run_command"
+    ]
+   },
+   "proxy": {
+    "calls": 16,
+    "usd": 1.1944,
+    "finish": [
+     "STOP",
+     "STOP",
+     "STOP",
+     "STOP",
+     "STOP",
+     "STOP",
+     "STOP",
+     "STOP",
+     "STOP",
+     "MAX_TOKENS",
+     "STOP",
+     "MAX_TOKENS",
+     "MAX_TOKENS",
+     "MAX_TOKENS",
+     "MAX_TOKENS",
+     "MAX_TOKENS"
+    ],
+    "applied": [
+     "max_output_tokens",
+     "plain_resend:1",
+     "plain_resend:2",
+     "plain_resend:3",
+     "plain_resend:4",
+     "plain_resend:5"
+    ],
+    "input_per_call": [
+     14580,
+     14825,
+     17981,
+     22026,
+     23516,
+     23813,
+     25169,
+     28987,
+     29496,
+     29905,
+     29905,
+     32510,
+     32510,
+     32510,
+     32510,
+     32510
+    ],
+    "thoughts_per_call": [
+     38,
+     2842,
+     3548,
+     1231,
+     13,
+     1146,
+     3425,
+     262,
+     182,
+     3611,
+     2182,
+     1810,
+     2619,
+     2873,
+     2949,
+     1468
+    ],
+    "recovery_turns": 6,
+    "faults": []
+   },
+   "rules_files": []
+  },
+  {
+   "cp": 2,
+   "passed": 0,
+   "failed": 23,
+   "total": 23,
+   "summary": "23 failed, 20 warnings in 0.57s",
+   "rc": 3,
+   "wall_s": 516.1,
+   "run_id": "cnt-E3-database_migration-api_cap8k_plain-cp2-r1-1798460287",
+   "agy_version": "1.6.4",
+   "stream": {
+    "steps": 11,
+    "tools": {
+     "run_command": 8,
+     "update_steps": 1,
+     "write_file": 2
+    },
+    "media_reads": 0,
+    "target_reads": 0,
+    "own_media_reads": 0,
+    "subagent_calls": 0,
+    "status": "ERROR",
+    "usage": {
+     "input_tokens": 72255,
+     "output_tokens": 69812,
+     "thinking_tokens": 29753,
+     "cache_read_tokens": 290871,
+     "total_tokens": 142067
+    },
+    "first_step_input": 13010,
+    "errors": 0,
+    "cmd_reads_target_pixels": 0,
+    "cmd_compares_in_code": 0,
+    "usd_eq": 1.3076,
+    "denied": 0,
+    "denied_media": 0,
+    "denied_screenshot": 0,
+    "denied_command": 0,
+    "hook_tools": [
+     "run_command",
+     "update_steps",
+     "write_file"
+    ]
+   },
+   "proxy": {
+    "calls": 15,
+    "usd": 1.3076,
+    "finish": [
+     "STOP",
+     "STOP",
+     "STOP",
+     "STOP",
+     "STOP",
+     "STOP",
+     "STOP",
+     "STOP",
+     "MAX_TOKENS",
+     "STOP",
+     "MAX_TOKENS",
+     "MAX_TOKENS",
+     "MAX_TOKENS",
+     "MAX_TOKENS",
+     "MAX_TOKENS"
+    ],
+    "applied": [
+     "max_output_tokens",
+     "plain_resend:1",
+     "plain_resend:2",
+     "plain_resend:3",
+     "plain_resend:4",
+     "plain_resend:5"
+    ],
+    "input_per_call": [
+     13010,
+     13127,
+     13365,
+     13533,
+     13797,
+     14326,
+     22281,
+     24245,
+     28861,
+     28861,
+     35544,
+     35544,
+     35544,
+     35544,
+     35544
+    ],
+    "thoughts_per_call": [
+     31,
+     24,
+     47,
+     79,
+     430,
+     7858,
+     1576,
+     4336,
+     2228,
+     1862,
+     2215,
+     2372,
+     2952,
+     2146,
+     1597
+    ],
+    "recovery_turns": 6,
+    "faults": []
+   },
+   "rules_files": []
+  },
+  {
+   "cp": 3,
+   "passed": 0,
+   "failed": 25,
+   "total": 25,
+   "summary": "25 failed, 22 warnings in 0.71s",
+   "rc": 3,
+   "wall_s": 933.7,
+   "run_id": "cnt-E3-database_migration-api_cap8k_plain-cp3-r1-1798460804",
+   "agy_version": "1.6.4",
+   "stream": {
+    "steps": 16,
+    "tools": {
+     "run_command": 14,
+     "read_file": 2
+    },
+    "media_reads": 0,
+    "target_reads": 0,
+    "own_media_reads": 0,
+    "subagent_calls": 0,
+    "status": "ERROR",
+    "usage": {
+     "input_tokens": 82719,
+     "output_tokens": 108603,
+     "thinking_tokens": 100129,
+     "cache_read_tokens": 663209,
+     "total_tokens": 191322
+    },
+    "first_step_input": 15155,
+    "errors": 0,
+    "cmd_reads_target_pixels": 0,
+    "cmd_compares_in_code": 0,
+    "usd_eq": 1.9767,
+    "denied": 0,
+    "denied_media": 0,
+    "denied_screenshot": 0,
+    "denied_command": 0,
+    "hook_tools": [
+     "read_file",
+     "run_command"
+    ]
+   },
+   "proxy": {
+    "calls": 25,
+    "usd": 1.9767,
+    "finish": [
+     "STOP",
+     "STOP",
+     "STOP",
+     "STOP",
+     "STOP",
+     "MAX_TOKENS",
+     "STOP",
+     "MAX_TOKENS",
+     "STOP",
+     "STOP",
+     "STOP",
+     "STOP",
+     "STOP",
+     "STOP",
+     "MAX_TOKENS",
+     "MAX_TOKENS",
+     "STOP",
+     "MAX_TOKENS",
+     "MAX_TOKENS",
+     "STOP",
+     "MAX_TOKENS",
+     "MAX_TOKENS",
+     "MAX_TOKENS",
+     "MAX_TOKENS",
+     "MAX_TOKENS"
+    ],
+    "applied": [
+     "max_output_tokens",
+     "plain_resend:1",
+     "plain_resend:10",
+     "plain_resend:2",
+     "plain_resend:3",
+     "plain_resend:4",
+     "plain_resend:5",
+     "plain_resend:6",
+     "plain_resend:7",
+     "plain_resend:8",
+     "plain_resend:9"
+    ],
+    "input_per_call": [
+     15155,
+     15423,
+     15635,
+     20604,
+     20990,
+     21270,
+     21270,
+     21832,
+     21832,
+     28874,
+     29707,
+     30211,
+     31879,
+     33186,
+     33845,
+     33845,
+     33845,
+     35970,
+     35970,
+     35970,
+     41723,
+     41723,
+     41723,
+     41723,
+     41723
+    ],
+    "thoughts_per_call": [
+     37,
+     27,
+     100,
+     80,
+     134,
+     8000,
+     399,
+     8000,
+     6627,
+     515,
+     75,
+     1268,
+     962,
+     156,
+     8000,
+     8000,
+     1879,
+     8000,
+     8000,
+     5450,
+     6682,
+     7897,
+     7235,
+     5479,
+     7127
+    ],
+    "recovery_turns": 19,
+    "faults": []
+   },
+   "rules_files": []
+  }
+ ],
+ "score": 0.0,
+ "agy_version": "1.6.4",
+ "_run": {
+  "exp": "E3",
+  "task": "database_migration",
+  "arm": "api_cap8k_plain",
+  "rep": 1,
+  "route": "api",
+  "effort": "high",
+  "hooks": {
+   "deny_command_regex": "(?i)\\b(google-chrome|chromium|chrome|playwright|puppeteer|selenium|firefox|wkhtmlto\\w*)\\b|\\bpip3?\\s+install\\b|\\buv\\s+(pip|add|venv|tool)\\b|\\bpython3?\\s+-m\\s+(pip|venv)\\b"
+  },
+  "ablation": {
+   "max_output_tokens": 8000,
+   "plain_resend": true
+  }
+ },
+ "_meta": {
+  "git_sha": "216e3cb-dirty",
+  "time": "2026-12-28T21:42:19+0900",
+  "platform": "Linux-x86_64",
+  "python": "3.15.2",
+  "versions": {
+   "numpy": "2.5.5"
+  },
+  "env": {
+   "RUN_TAG": "agy164-2026-12-28"
+  }
+ },
+ "_backfill": {
+  "git_sha": "8033c6f",
+  "what": "stream features recomputed from the run folder"
+ }
+}

@@ -1,0 +1,156 @@
+{
+ "score": 0.75,
+ "grade": {
+  "text": 0.0,
+  "type": 1.0,
+  "color": 1.0,
+  "layout": 1.0,
+  "score": 0.75,
+  "ssim": 0.9829
+ },
+ "rc": 0,
+ "wall_s": 310.9,
+ "chrome": false,
+ "run_id": "cnt-E2-f1_chart_area_16-api_full-r1-1798441308",
+ "agy_version": "1.6.4",
+ "stream": {
+  "steps": 21,
+  "tools": {
+   "read_file": 2,
+   "run_command": 17,
+   "write_file": 1,
+   "edit_file": 1
+  },
+  "media_reads": 2,
+  "target_reads": 1,
+  "own_media_reads": 1,
+  "subagent_calls": 0,
+  "status": "SUCCESS",
+  "usage": {
+   "input_tokens": 77339,
+   "output_tokens": 32244,
+   "thinking_tokens": 13873,
+   "cache_read_tokens": 695015,
+   "total_tokens": 109583
+  },
+  "first_step_input": 11920,
+  "errors": 0,
+  "cmd_reads_target_pixels": 12,
+  "cmd_compares_in_code": 5,
+  "own_media_names": [
+   "render.png"
+  ],
+  "usd_eq": 0.8199,
+  "denied": 0,
+  "denied_media": 0,
+  "denied_screenshot": 0,
+  "denied_command": 0,
+  "hook_tools": [
+   "edit_file",
+   "read_file",
+   "run_command",
+   "write_file"
+  ]
+ },
+ "proxy": {
+  "calls": 20,
+  "usd": 0.8199,
+  "finish": [
+   "STOP",
+   "STOP",
+   "STOP",
+   "STOP",
+   "STOP",
+   "STOP",
+   "STOP",
+   "STOP",
+   "STOP",
+   "STOP",
+   "STOP",
+   "STOP",
+   "STOP",
+   "STOP",
+   "STOP",
+   "STOP",
+   "STOP",
+   "STOP",
+   "STOP",
+   "STOP"
+  ],
+  "applied": [],
+  "input_per_call": [
+   11920,
+   13447,
+   14868,
+   18978,
+   23021,
+   26080,
+   30182,
+   32142,
+   37105,
+   41000,
+   43363,
+   45911,
+   47547,
+   49339,
+   50517,
+   53942,
+   56223,
+   57649,
+   59322,
+   59798
+  ],
+  "thoughts_per_call": [
+   95,
+   183,
+   1110,
+   534,
+   1103,
+   1378,
+   954,
+   480,
+   1083,
+   1538,
+   1218,
+   906,
+   1087,
+   36,
+   712,
+   426,
+   764,
+   23,
+   214,
+   29
+  ],
+  "recovery_turns": 0,
+  "faults": []
+ },
+ "_run": {
+  "exp": "E2",
+  "task": "f1_chart_area_16",
+  "arm": "api_full",
+  "rep": 1,
+  "route": "api",
+  "effort": "high",
+  "hooks": {
+   "deny_command_regex": "(?i)\\b(google-chrome|chromium|chrome|playwright|puppeteer|selenium|firefox|wkhtmlto\\w*)\\b|\\bpip3?\\s+install\\b|\\buv\\s+(pip|add|venv|tool)\\b|\\bpython3?\\s+-m\\s+(pip|venv)\\b"
+  },
+  "ablation": {}
+ },
+ "_meta": {
+  "git_sha": "216e3cb-dirty",
+  "time": "2026-12-28T16:07:04+0900",
+  "platform": "Linux-x86_64",
+  "python": "3.15.2",
+  "versions": {
+   "numpy": "2.5.5"
+  },
+  "env": {
+   "RUN_TAG": "agy164-2026-12-28"
+  }
+ },
+ "_backfill": {
+  "git_sha": "8033c6f",
+  "what": "stream features recomputed from the run folder"
+ }
+}

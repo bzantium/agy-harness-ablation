@@ -1,0 +1,214 @@
+{
+ "score": 0.848,
+ "grade": {
+  "text": 0.39215686274509803,
+  "type": 1.0,
+  "color": 1.0,
+  "layout": 1.0,
+  "score": 0.848,
+  "ssim": 0.9115
+ },
+ "rc": 0,
+ "wall_s": 418.7,
+ "chrome": false,
+ "run_id": "cnt-E2-f1_chart_line_49-api_all_lean-r1-1798434586",
+ "agy_version": "1.6.4",
+ "stream": {
+  "steps": 32,
+  "tools": {
+   "read_file": 5,
+   "run_command": 25,
+   "write_file": 1,
+   "edit_file": 1
+  },
+  "media_reads": 5,
+  "target_reads": 1,
+  "own_media_reads": 4,
+  "subagent_calls": 0,
+  "status": "SUCCESS",
+  "usage": {
+   "input_tokens": 93844,
+   "output_tokens": 36953,
+   "thinking_tokens": 15911,
+   "cache_read_tokens": 845145,
+   "total_tokens": 130797
+  },
+  "first_step_input": 3701,
+  "errors": 0,
+  "cmd_reads_target_pixels": 18,
+  "cmd_compares_in_code": 6,
+  "own_media_names": [
+   "render.png",
+   "diff_overlay.png",
+   "render.png",
+   "diff_overlay.png"
+  ],
+  "usd_eq": 0.9626,
+  "denied": 0,
+  "denied_media": 0,
+  "denied_screenshot": 0,
+  "denied_command": 0,
+  "hook_tools": [
+   "edit_file",
+   "read_file",
+   "run_command",
+   "write_file"
+  ]
+ },
+ "proxy": {
+  "calls": 30,
+  "usd": 0.9626,
+  "finish": [
+   "STOP",
+   "STOP",
+   "STOP",
+   "STOP",
+   "STOP",
+   "STOP",
+   "STOP",
+   "STOP",
+   "STOP",
+   "STOP",
+   "STOP",
+   "STOP",
+   "STOP",
+   "STOP",
+   "STOP",
+   "STOP",
+   "STOP",
+   "STOP",
+   "STOP",
+   "STOP",
+   "STOP",
+   "STOP",
+   "STOP",
+   "STOP",
+   "STOP",
+   "STOP",
+   "STOP",
+   "STOP",
+   "STOP",
+   "STOP"
+  ],
+  "applied": [
+   "drop_tools",
+   "system",
+   "tool_desc_short"
+  ],
+  "input_per_call": [
+   3701,
+   5269,
+   6025,
+   7389,
+   8702,
+   11425,
+   12770,
+   15170,
+   17939,
+   20737,
+   22056,
+   23376,
+   24266,
+   25645,
+   28324,
+   32867,
+   35070,
+   36418,
+   38318,
+   39952,
+   42813,
+   46007,
+   47709,
+   50217,
+   52044,
+   54744,
+   55715,
+   56318,
+   58753,
+   59250
+  ],
+  "thoughts_per_call": [
+   102,
+   171,
+   239,
+   205,
+   1132,
+   286,
+   29,
+   876,
+   1677,
+   389,
+   566,
+   422,
+   592,
+   1072,
+   887,
+   903,
+   522,
+   996,
+   29,
+   453,
+   1337,
+   949,
+   1086,
+   417,
+   160,
+   128,
+   29,
+   27,
+   208,
+   22
+  ],
+  "recovery_turns": 0,
+  "faults": []
+ },
+ "_run": {
+  "exp": "E2",
+  "task": "f1_chart_line_49",
+  "arm": "api_all_lean",
+  "rep": 1,
+  "route": "api",
+  "effort": "high",
+  "hooks": {
+   "deny_command_regex": "(?i)\\b(google-chrome|chromium|chrome|playwright|puppeteer|selenium|firefox|wkhtmlto\\w*)\\b|\\bpip3?\\s+install\\b|\\buv\\s+(pip|add|venv|tool)\\b|\\bpython3?\\s+-m\\s+(pip|venv)\\b"
+  },
+  "ablation": {
+   "system": {
+    "drop_sections": [
+     "artifacts",
+     "conversation_transcript",
+     "slash_commands",
+     "messaging",
+     "subagents",
+     "skills",
+     "cli_overrides"
+    ]
+   },
+   "tool_desc": "short",
+   "drop_tools": [
+    "swarm",
+    "invoke_subagent",
+    "define_subagent",
+    "manage_subagents",
+    "send_message",
+    "run_workflow"
+   ]
+  }
+ },
+ "_meta": {
+  "git_sha": "216e3cb-dirty",
+  "time": "2026-12-28T14:16:51+0900",
+  "platform": "Linux-x86_64",
+  "python": "3.15.2",
+  "versions": {
+   "numpy": "2.5.5"
+  },
+  "env": {
+   "RUN_TAG": "agy164-2026-12-28"
+  }
+ },
+ "_backfill": {
+  "git_sha": "8033c6f",
+  "what": "stream features recomputed from the run folder"
+ }
+}

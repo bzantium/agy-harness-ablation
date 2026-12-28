@@ -1,0 +1,191 @@
+{
+ "score": 0.0294,
+ "grade": {
+  "text": 0.11764705882352941,
+  "type": 0.0,
+  "color": 0.0,
+  "layout": 0.0,
+  "score": 0.0294,
+  "ssim": 0.916
+ },
+ "rc": 0,
+ "wall_s": 373.7,
+ "chrome": false,
+ "run_id": "cnt-E2-f1_chart_heatmap_3-api_all_lean-r1-1798438492",
+ "agy_version": "1.6.4",
+ "stream": {
+  "steps": 26,
+  "tools": {
+   "read_file": 3,
+   "run_command": 19,
+   "write_file": 1,
+   "edit_file": 3
+  },
+  "media_reads": 3,
+  "target_reads": 1,
+  "own_media_reads": 2,
+  "subagent_calls": 0,
+  "status": "SUCCESS",
+  "usage": {
+   "input_tokens": 75401,
+   "output_tokens": 37258,
+   "thinking_tokens": 16037,
+   "cache_read_tokens": 632974,
+   "total_tokens": 112659
+  },
+  "first_step_input": 3693,
+  "errors": 0,
+  "cmd_reads_target_pixels": 16,
+  "cmd_compares_in_code": 4,
+  "own_media_names": [
+   "render.png",
+   "render.png"
+  ],
+  "usd_eq": 0.88,
+  "denied": 0,
+  "denied_media": 0,
+  "denied_screenshot": 0,
+  "denied_command": 0,
+  "hook_tools": [
+   "edit_file",
+   "read_file",
+   "run_command",
+   "write_file"
+  ]
+ },
+ "proxy": {
+  "calls": 23,
+  "usd": 0.88,
+  "finish": [
+   "STOP",
+   "STOP",
+   "STOP",
+   "STOP",
+   "STOP",
+   "STOP",
+   "STOP",
+   "STOP",
+   "STOP",
+   "STOP",
+   "STOP",
+   "STOP",
+   "STOP",
+   "STOP",
+   "STOP",
+   "STOP",
+   "STOP",
+   "STOP",
+   "STOP",
+   "STOP",
+   "STOP",
+   "STOP",
+   "STOP"
+  ],
+  "applied": [
+   "drop_tools",
+   "system",
+   "tool_desc_short"
+  ],
+  "input_per_call": [
+   3693,
+   5227,
+   7627,
+   11136,
+   12996,
+   14436,
+   16510,
+   17962,
+   20266,
+   23677,
+   26020,
+   28712,
+   33828,
+   36117,
+   39266,
+   42103,
+   44907,
+   46481,
+   50335,
+   54406,
+   55933,
+   57483,
+   59254
+  ],
+  "thoughts_per_call": [
+   52,
+   734,
+   600,
+   700,
+   456,
+   1420,
+   93,
+   550,
+   1285,
+   817,
+   1074,
+   1782,
+   722,
+   1745,
+   369,
+   1156,
+   33,
+   431,
+   1044,
+   21,
+   778,
+   31,
+   144
+  ],
+  "recovery_turns": 0,
+  "faults": []
+ },
+ "_run": {
+  "exp": "E2",
+  "task": "f1_chart_heatmap_3",
+  "arm": "api_all_lean",
+  "rep": 1,
+  "route": "api",
+  "effort": "high",
+  "hooks": {
+   "deny_command_regex": "(?i)\\b(google-chrome|chromium|chrome|playwright|puppeteer|selenium|firefox|wkhtmlto\\w*)\\b|\\bpip3?\\s+install\\b|\\buv\\s+(pip|add|venv|tool)\\b|\\bpython3?\\s+-m\\s+(pip|venv)\\b"
+  },
+  "ablation": {
+   "system": {
+    "drop_sections": [
+     "artifacts",
+     "conversation_transcript",
+     "slash_commands",
+     "messaging",
+     "subagents",
+     "skills",
+     "cli_overrides"
+    ]
+   },
+   "tool_desc": "short",
+   "drop_tools": [
+    "swarm",
+    "invoke_subagent",
+    "define_subagent",
+    "manage_subagents",
+    "send_message",
+    "run_workflow"
+   ]
+  }
+ },
+ "_meta": {
+  "git_sha": "216e3cb-dirty",
+  "time": "2026-12-28T15:21:18+0900",
+  "platform": "Linux-x86_64",
+  "python": "3.15.2",
+  "versions": {
+   "numpy": "2.5.5"
+  },
+  "env": {
+   "RUN_TAG": "agy164-2026-12-28"
+  }
+ },
+ "_backfill": {
+  "git_sha": "8033c6f",
+  "what": "stream features recomputed from the run folder"
+ }
+}

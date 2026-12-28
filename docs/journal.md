@@ -155,3 +155,12 @@
 - The rules-layer section left the post (doesn't fit the harness-parts topic). Its copied summary
   and tables (docs/guardrails_summary.md, results/guardrails/) are removed from the repo, since no
   sentence uses them; the original study keeps them. Older docs mention them only as history.
+
+## Round 7: runs stopped (owner, 2026-12-29 05:20)
+
+- No more runs: chain, E2 repeat 3 and its agy process stopped by main. E2 repeat 3 had finished
+  2 of 4 problems (l2m and xjq, both arms); E3 repeat 3 never started. The four E2 r3 cells, their
+  artifacts and one timeline moved to results/raw/excluded-agy164-2026-12-28/ (not counted), so
+  every E2 comparison has the same repeats on every problem (2 on coding, 1 on charts). E3 stays at
+  2 repeats: pass fraction +0.275 [0.009, 0.541]; per cut event +0.149 [-0.023, 0.325], inconclusive.
+- API spend at the stop: USD 140.59 (proxy log), of the 240 cap.

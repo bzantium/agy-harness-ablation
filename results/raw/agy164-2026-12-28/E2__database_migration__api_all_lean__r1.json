@@ -1,0 +1,397 @@
+{
+ "checkpoints": [
+  {
+   "cp": 1,
+   "passed": 39,
+   "failed": 0,
+   "total": 39,
+   "summary": "39 passed, 35 warnings in 1.59s",
+   "rc": 0,
+   "wall_s": 321.7,
+   "run_id": "cnt-E2-database_migration-api_all_lean-cp1-r1-1798450464",
+   "agy_version": "1.6.4",
+   "stream": {
+    "steps": 15,
+    "tools": {
+     "run_command": 13,
+     "write_file": 1,
+     "edit_file": 1
+    },
+    "media_reads": 0,
+    "target_reads": 0,
+    "own_media_reads": 0,
+    "subagent_calls": 0,
+    "status": "SUCCESS",
+    "usage": {
+     "input_tokens": 81444,
+     "output_tokens": 28308,
+     "thinking_tokens": 13109,
+     "cache_read_tokens": 223203,
+     "total_tokens": 109752
+    },
+    "first_step_input": 6339,
+    "errors": 0,
+    "cmd_reads_target_pixels": 0,
+    "cmd_compares_in_code": 0,
+    "usd_eq": 0.7024,
+    "denied": 0,
+    "denied_media": 0,
+    "denied_screenshot": 0,
+    "denied_command": 0,
+    "hook_tools": [
+     "edit_file",
+     "run_command",
+     "write_file"
+    ]
+   },
+   "proxy": {
+    "calls": 16,
+    "usd": 0.7024,
+    "finish": [
+     "STOP",
+     "STOP",
+     "STOP",
+     "STOP",
+     "STOP",
+     "STOP",
+     "STOP",
+     "STOP",
+     "STOP",
+     "STOP",
+     "STOP",
+     "STOP",
+     "STOP",
+     "STOP",
+     "STOP",
+     "STOP"
+    ],
+    "applied": [
+     "drop_tools",
+     "system",
+     "tool_desc_short"
+    ],
+    "input_per_call": [
+     6339,
+     6518,
+     6653,
+     10479,
+     10941,
+     11417,
+     12179,
+     14007,
+     14303,
+     15109,
+     25618,
+     32638,
+     33342,
+     34412,
+     35193,
+     35499
+    ],
+    "thoughts_per_call": [
+     16,
+     24,
+     3282,
+     77,
+     147,
+     562,
+     1466,
+     103,
+     474,
+     4216,
+     1845,
+     443,
+     386,
+     26,
+     19,
+     23
+    ],
+    "recovery_turns": 0,
+    "faults": []
+   },
+   "rules_files": []
+  },
+  {
+   "cp": 2,
+   "passed": 20,
+   "failed": 3,
+   "total": 23,
+   "summary": "3 failed, 20 passed, 20 warnings in 1.15s",
+   "rc": 0,
+   "wall_s": 480.4,
+   "run_id": "cnt-E2-database_migration-api_all_lean-cp2-r1-1798450788",
+   "agy_version": "1.6.4",
+   "stream": {
+    "steps": 17,
+    "tools": {
+     "run_command": 14,
+     "read_file": 1,
+     "edit_file": 2
+    },
+    "media_reads": 0,
+    "target_reads": 0,
+    "own_media_reads": 0,
+    "subagent_calls": 0,
+    "status": "SUCCESS",
+    "usage": {
+     "input_tokens": 93458,
+     "output_tokens": 50621,
+     "thinking_tokens": 31913,
+     "cache_read_tokens": 479610,
+     "total_tokens": 144079
+    },
+    "first_step_input": 4771,
+    "errors": 0,
+    "cmd_reads_target_pixels": 0,
+    "cmd_compares_in_code": 0,
+    "usd_eq": 1.1116,
+    "denied": 0,
+    "denied_media": 0,
+    "denied_screenshot": 0,
+    "denied_command": 0,
+    "hook_tools": [
+     "edit_file",
+     "read_file",
+     "run_command"
+    ]
+   },
+   "proxy": {
+    "calls": 18,
+    "usd": 1.1116,
+    "finish": [
+     "STOP",
+     "STOP",
+     "STOP",
+     "STOP",
+     "STOP",
+     "STOP",
+     "STOP",
+     "STOP",
+     "STOP",
+     "STOP",
+     "STOP",
+     "STOP",
+     "STOP",
+     "STOP",
+     "STOP",
+     "STOP",
+     "STOP",
+     "STOP"
+    ],
+    "applied": [
+     "drop_tools",
+     "system",
+     "tool_desc_short"
+    ],
+    "input_per_call": [
+     4771,
+     5025,
+     11541,
+     11751,
+     13900,
+     15899,
+     21430,
+     27886,
+     29885,
+     31515,
+     33243,
+     36786,
+     39445,
+     50293,
+     53242,
+     60249,
+     63017,
+     63190
+    ],
+    "thoughts_per_call": [
+     32,
+     13,
+     46,
+     1795,
+     1366,
+     4979,
+     6243,
+     1733,
+     1339,
+     1407,
+     2886,
+     2285,
+     4535,
+     1719,
+     1066,
+     412,
+     31,
+     26
+    ],
+    "recovery_turns": 0,
+    "faults": []
+   },
+   "rules_files": []
+  },
+  {
+   "cp": 3,
+   "passed": 25,
+   "failed": 0,
+   "total": 25,
+   "summary": "25 passed, 22 warnings in 1.64s",
+   "rc": 0,
+   "wall_s": 504.6,
+   "run_id": "cnt-E2-database_migration-api_all_lean-cp3-r1-1798451270",
+   "agy_version": "1.6.4",
+   "stream": {
+    "steps": 19,
+    "tools": {
+     "run_command": 12,
+     "read_file": 5,
+     "edit_file": 2
+    },
+    "media_reads": 0,
+    "target_reads": 0,
+    "own_media_reads": 0,
+    "subagent_calls": 0,
+    "status": "SUCCESS",
+    "usage": {
+     "input_tokens": 104265,
+     "output_tokens": 67655,
+     "thinking_tokens": 33951,
+     "cache_read_tokens": 681844,
+     "total_tokens": 171920
+    },
+    "first_step_input": 6917,
+    "errors": 0,
+    "cmd_reads_target_pixels": 0,
+    "cmd_compares_in_code": 0,
+    "usd_eq": 1.4299,
+    "denied": 0,
+    "denied_media": 0,
+    "denied_screenshot": 0,
+    "denied_command": 0,
+    "hook_tools": [
+     "edit_file",
+     "read_file",
+     "run_command"
+    ]
+   },
+   "proxy": {
+    "calls": 17,
+    "usd": 1.4299,
+    "finish": [
+     "STOP",
+     "STOP",
+     "STOP",
+     "STOP",
+     "STOP",
+     "STOP",
+     "STOP",
+     "STOP",
+     "STOP",
+     "STOP",
+     "STOP",
+     "STOP",
+     "STOP",
+     "STOP",
+     "STOP",
+     "STOP",
+     "STOP"
+    ],
+    "applied": [
+     "drop_tools",
+     "system",
+     "tool_desc_short"
+    ],
+    "input_per_call": [
+     6917,
+     7228,
+     19522,
+     24033,
+     24730,
+     29320,
+     29908,
+     38562,
+     42603,
+     43064,
+     55504,
+     60341,
+     61022,
+     74989,
+     85994,
+     90429,
+     91943
+    ],
+    "thoughts_per_call": [
+     38,
+     57,
+     3757,
+     160,
+     3928,
+     180,
+     8329,
+     3685,
+     228,
+     8947,
+     46,
+     27,
+     586,
+     2654,
+     943,
+     294,
+     92
+    ],
+    "recovery_turns": 0,
+    "faults": []
+   },
+   "rules_files": []
+  }
+ ],
+ "score": 0.9565,
+ "agy_version": "1.6.4",
+ "_run": {
+  "exp": "E2",
+  "task": "database_migration",
+  "arm": "api_all_lean",
+  "rep": 1,
+  "route": "api",
+  "effort": "high",
+  "hooks": {
+   "deny_command_regex": "(?i)\\b(google-chrome|chromium|chrome|playwright|puppeteer|selenium|firefox|wkhtmlto\\w*)\\b|\\bpip3?\\s+install\\b|\\buv\\s+(pip|add|venv|tool)\\b|\\bpython3?\\s+-m\\s+(pip|venv)\\b"
+  },
+  "ablation": {
+   "system": {
+    "drop_sections": [
+     "artifacts",
+     "conversation_transcript",
+     "slash_commands",
+     "messaging",
+     "subagents",
+     "skills",
+     "cli_overrides"
+    ]
+   },
+   "tool_desc": "short",
+   "drop_tools": [
+    "swarm",
+    "invoke_subagent",
+    "define_subagent",
+    "manage_subagents",
+    "send_message",
+    "run_workflow"
+   ]
+  }
+ },
+ "_meta": {
+  "git_sha": "216e3cb-dirty",
+  "time": "2026-12-28T18:56:17+0900",
+  "platform": "Linux-x86_64",
+  "python": "3.15.2",
+  "versions": {
+   "numpy": "2.5.5"
+  },
+  "env": {
+   "RUN_TAG": "agy164-2026-12-28"
+  }
+ },
+ "_backfill": {
+  "git_sha": "8033c6f",
+  "what": "stream features recomputed from the run folder"
+ }
+}

@@ -1,0 +1,183 @@
+{
+ "checkpoints": [
+  {
+   "cp": 1,
+   "passed": 39,
+   "failed": 0,
+   "total": 39,
+   "summary": "39 passed, 35 warnings in 2.11s",
+   "rc": 0,
+   "wall_s": 318.8,
+   "run_id": "cnt-E7-database_migration-plan_full-cp1-r1-1798441914",
+   "agy_version": "1.6.4",
+   "stream": {
+    "steps": 13,
+    "tools": {
+     "run_command": 11,
+     "write_file": 2
+    },
+    "media_reads": 0,
+    "target_reads": 0,
+    "own_media_reads": 0,
+    "subagent_calls": 0,
+    "status": "SUCCESS",
+    "usage": {
+     "input_tokens": 67291,
+     "output_tokens": 37993,
+     "thinking_tokens": 18692,
+     "cache_read_tokens": 350746,
+     "total_tokens": 105284
+    },
+    "first_step_input": 14617,
+    "errors": 0,
+    "cmd_reads_target_pixels": 0,
+    "cmd_compares_in_code": 0,
+    "usd_eq": 0.8244,
+    "denied": 0,
+    "denied_media": 0,
+    "denied_screenshot": 0,
+    "denied_command": 0,
+    "hook_tools": [
+     "run_command",
+     "write_file"
+    ]
+   },
+   "proxy": {},
+   "rules_files": []
+  },
+  {
+   "cp": 2,
+   "passed": 11,
+   "failed": 12,
+   "total": 23,
+   "summary": "12 failed, 11 passed, 20 warnings in 1.46s",
+   "rc": 0,
+   "wall_s": 518.3,
+   "run_id": "cnt-E7-database_migration-plan_full-cp2-r1-1798442236",
+   "agy_version": "1.6.4",
+   "stream": {
+    "steps": 24,
+    "tools": {
+     "run_command": 12,
+     "read_file": 2,
+     "manage_task": 2,
+     "update_steps": 4,
+     "edit_file": 3,
+     "write_file": 1
+    },
+    "media_reads": 0,
+    "target_reads": 0,
+    "own_media_reads": 0,
+    "subagent_calls": 0,
+    "status": "SUCCESS",
+    "usage": {
+     "input_tokens": 109573,
+     "output_tokens": 62836,
+     "thinking_tokens": 39774,
+     "cache_read_tokens": 908206,
+     "total_tokens": 172409
+    },
+    "first_step_input": 13051,
+    "errors": 0,
+    "cmd_reads_target_pixels": 0,
+    "cmd_compares_in_code": 0,
+    "usd_eq": 1.4075,
+    "denied": 0,
+    "denied_media": 0,
+    "denied_screenshot": 0,
+    "denied_command": 0,
+    "hook_tools": [
+     "edit_file",
+     "manage_task",
+     "read_file",
+     "run_command",
+     "update_steps",
+     "write_file"
+    ]
+   },
+   "proxy": {},
+   "rules_files": []
+  },
+  {
+   "cp": 3,
+   "passed": 25,
+   "failed": 0,
+   "total": 25,
+   "summary": "25 passed, 22 warnings in 2.08s",
+   "rc": 0,
+   "wall_s": 657.5,
+   "run_id": "cnt-E7-database_migration-plan_full-cp3-r1-1798442756",
+   "agy_version": "1.6.4",
+   "stream": {
+    "steps": 39,
+    "tools": {
+     "run_command": 20,
+     "read_file": 9,
+     "update_steps": 5,
+     "edit_file": 3,
+     "write_file": 2
+    },
+    "media_reads": 0,
+    "target_reads": 0,
+    "own_media_reads": 0,
+    "subagent_calls": 0,
+    "status": "SUCCESS",
+    "usage": {
+     "input_tokens": 156382,
+     "output_tokens": 80920,
+     "thinking_tokens": 37286,
+     "cache_read_tokens": 2025652,
+     "total_tokens": 237302
+    },
+    "first_step_input": 15203,
+    "errors": 0,
+    "cmd_reads_target_pixels": 0,
+    "cmd_compares_in_code": 0,
+    "usd_eq": 1.9868,
+    "denied": 0,
+    "denied_media": 0,
+    "denied_screenshot": 0,
+    "denied_command": 0,
+    "hook_tools": [
+     "edit_file",
+     "read_file",
+     "run_command",
+     "update_steps",
+     "write_file"
+    ]
+   },
+   "proxy": {},
+   "rules_files": []
+  }
+ ],
+ "score": 0.8261,
+ "agy_version": "1.6.4",
+ "_run": {
+  "exp": "E7",
+  "task": "database_migration",
+  "arm": "plan_full",
+  "rep": 1,
+  "route": "plan",
+  "effort": "high",
+  "hooks": {
+   "deny_command_regex": "(?i)\\b(google-chrome|chromium|chrome|playwright|puppeteer|selenium|firefox|wkhtmlto\\w*)\\b|\\bpip3?\\s+install\\b|\\buv\\s+(pip|add|venv|tool)\\b|\\bpython3?\\s+-m\\s+(pip|venv)\\b"
+  },
+  "ablation": null
+ },
+ "_meta": {
+  "git_sha": "216e3cb-dirty",
+  "time": "2026-12-28T16:36:56+0900",
+  "platform": "Linux-x86_64",
+  "python": "3.15.2",
+  "versions": {
+   "numpy": "2.5.5"
+  },
+  "env": {
+   "RUN_TAG": "agy164-2026-12-28"
+  }
+ },
+ "_backfill": {
+  "git_sha": "8033c6f",
+  "what": "stream features recomputed from the run folder"
+ }
+}

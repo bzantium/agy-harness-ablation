@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>503 Service Temporarily Unavailable</title>
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      min-height: 100vh;
+      font-family: "DejaVu Sans", sans-serif;
+      background-color: #ffffff;
+      color: #444444;
+    }
+
+    .page {
+      display: flex;
+      width: 100%;
+      min-height: 100vh;
+    }
+
+    .sidebar {
+      width: 440px;
+      flex: 0 0 440px;
+      background-color: #38444f;
+    }
+
+    .content {
+      flex: 1;
+      background-color: #ffffff;
+      padding: 98px 50px 50px 50px;
+    }
+
+    .error-title {
+      font-size: 24px;
+      line-height: 28px;
+      font-weight: 400;
+      color: #444444;
+      margin: 0 0 1px 0;
+    }
+
+    .error-code {
+      font-size: 80px;
+      line-height: 81px;
+      font-weight: 400;
+      color: #f47755;
+      margin: 0;
+    }
+
+    .error-heading {
+      font-size: 36px;
+      line-height: 37px;
+      font-weight: 400;
+      color: #444444;
+      margin: 0 0 12px 0;
+    }
+
+    .error-description {
+      font-size: 16px;
+      line-height: 22px;
+      font-weight: 400;
+      color: #4f5a64;
+      margin: 0;
+    }
+
+    .divider {
+      border: 0;
+      border-top: 1px solid #dddddd;
+      height: 0;
+      margin: 25px 0;
+    }
+
+    .actions-title {
+      font-size: 13px;
+      line-height: 15px;
+      font-weight: 400;
+      color: #000000;
+      margin: 0 0 14px 0;
+    }
+
+    .actions {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+
+    .action-btn {
+      display: inline-block;
+      height: 32px;
+      line-height: 28px;
+      padding: 0 10px;
+      border: 2px solid #23a7de;
+      background-color: #ffffff;
+      color: #2498e3;
+      font-size: 13px;
+      font-weight: 400;
+      text-decoration: none;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <aside class="sidebar" aria-hidden="true"></aside>
+    <main class="content">
+      <div class="error-title">Server Error</div>
+      <div class="error-code">503</div>
+      <h1 class="error-heading">Service Temporarily Unavailable</h1>
+      <p class="error-description">The server is temporarily unable to service your request due to maintenance downtime or capacity problems. Please try again later.</p>
+      <hr class="divider">
+      <p class="actions-title">That's what you can do</p>
+      <div class="actions">
+        <a class="action-btn" href="" onclick="window.location.reload(); return false;">Reload Page</a>
+        <a class="action-btn" href="" onclick="window.history.back(); return false;">Back to Previous Page</a>
+        <a class="action-btn" href="/">Home Page</a>
+      </div>
+    </main>
+  </div>
+</body>
+</html>

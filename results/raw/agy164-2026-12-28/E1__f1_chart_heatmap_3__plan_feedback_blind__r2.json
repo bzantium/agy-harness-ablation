@@ -1,0 +1,86 @@
+{
+ "score": 0.0294,
+ "grade": {
+  "text": 0.11764705882352941,
+  "type": 0.0,
+  "color": 0.0,
+  "layout": 0.0,
+  "score": 0.0294,
+  "ssim": 0.8967
+ },
+ "rc": 0,
+ "wall_s": 412.3,
+ "chrome": false,
+ "run_id": "cnt-E1-f1_chart_heatmap_3-plan_feedback_blind-r2-1798460351",
+ "agy_version": "1.6.4",
+ "stream": {
+  "steps": 26,
+  "tools": {
+   "read_file": 2,
+   "run_command": 22,
+   "write_file": 2
+  },
+  "media_reads": 2,
+  "target_reads": 1,
+  "own_media_reads": 1,
+  "subagent_calls": 0,
+  "status": "SUCCESS",
+  "usage": {
+   "input_tokens": 87172,
+   "output_tokens": 42749,
+   "thinking_tokens": 17502,
+   "cache_read_tokens": 976379,
+   "total_tokens": 129921
+  },
+  "first_step_input": 11996,
+  "errors": 0,
+  "cmd_reads_target_pixels": 19,
+  "cmd_compares_in_code": 6,
+  "own_media_names": [
+   "render.png"
+  ],
+  "usd_eq": 1.0492,
+  "denied": 1,
+  "denied_media": 1,
+  "denied_screenshot": 0,
+  "denied_command": 0,
+  "hook_tools": [
+   "read_file",
+   "run_command",
+   "write_file"
+  ]
+ },
+ "proxy": {},
+ "_run": {
+  "exp": "E1",
+  "task": "f1_chart_heatmap_3",
+  "arm": "plan_feedback_blind",
+  "rep": 2,
+  "route": "plan",
+  "effort": "high",
+  "hooks": {
+   "deny_command_regex": "(?i)\\b(google-chrome|chromium|chrome|playwright|puppeteer|selenium|firefox|wkhtmlto\\w*)\\b|\\bpip3?\\s+install\\b|\\buv\\s+(pip|add|venv|tool)\\b|\\bpython3?\\s+-m\\s+(pip|venv)\\b",
+   "media_reads": "deny_non_target",
+   "deny_tools": [
+    "mcp_chrome_devtools_take_screenshot"
+   ]
+  },
+  "ablation": null
+ },
+ "_meta": {
+  "git_sha": "216e3cb-dirty",
+  "time": "2026-12-28T21:26:15+0900",
+  "platform": "Linux-x86_64",
+  "python": "3.15.2",
+  "versions": {
+   "numpy": "2.5.5"
+  },
+  "env": {
+   "RUN_TAG": "agy164-2026-12-28"
+  }
+ },
+ "_backfill": {
+  "git_sha": "8033c6f",
+  "what": "stream features recomputed from the run folder"
+ }
+}

@@ -1,5 +1,5 @@
 part_removed	exp	tasks	metric	base_arm	arm	n_tasks	reps	score_diff	ci95	cost_change_pct	cost_ci95
-prompt sections, tool text, multi-agent tools	E2	scb	score	api_full	api_all_lean	4	3	0.0	[-0.006, 0.005]	-9	[-13, -4]
+prompt sections, tool text, multi-agent tools	E2	scb	score	api_full	api_all_lean	4	2	0.0	[-0.006, 0.005]	-8	[-13, -4]
 prompt sections, tool text, multi-agent tools	E2	chart	ssim	api_full	api_all_lean	10	1	-0.004	[-0.034, 0.02]	-11	[-23, 1]
 recovery turn after a cut-off (8K cap)	E3	scb	score	api_cap8k	api_cap8k_plain	4	2	-0.275	[-0.541, -0.009]	18	[10, 27]
 thinking level high to low	E7	scb	score	plan_full	plan_low	4	2	0.053	[-0.021, 0.126]	-77	[-87, -68]
