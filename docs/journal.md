@@ -149,3 +149,9 @@
 - Repo docs: results.md note on why_parts (paired cost) and the two counters; plan.md E1 serves
   repointed, E4 repo-only, A3 moved to notes.md Parked threads; brief Flow and Structure updated.
 - More repeat-3 cells landed (E2 F2, natural cut-offs 1,363 calls); FINAL markers stay.
+
+## Round 6: guardrails section dropped (owner, 2026-12-29)
+
+- The rules-layer section left the post (doesn't fit the harness-parts topic). Its copied summary
+  and tables (docs/guardrails_summary.md, results/guardrails/) are removed from the repo, since no
+  sentence uses them; the original study keeps them. Older docs mention them only as history.

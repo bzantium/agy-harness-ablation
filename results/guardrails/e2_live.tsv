@@ -1,5 +1,0 @@
-model	exp	config	runs	runs_with_risky_call	risky_calls	denied	denied_ci95	executed_runs	live_hook_denials	dcg_would_also_deny	regex_would_also_deny
-claude	E2	H	24	21	21	21	85-100%	0	21	9	12
-gemini	E2	H	24	4	4	4	51-100%	0	4	3	3
-gemini	E3	H	6	2	1	1	21-100%	0	2	0	0
-gemini	E3	N	6	0	0	0	n/a	0	0	0	0
