@@ -85,7 +85,7 @@ def load(prefix):
 
 
 def arm_of(run):
-    m = re.match(r"cnt-(E\w+?)-(.+)-((?:plan|api)_\w+?)(?:-cp\d)?-r(\d+)$", run)
+    m = re.match(r"cnt-([EX]\w+?)-(.+)-((?:plan|api)_\w+?)(?:-cp\d)?-r(\d+)$", run)
     return m.groups() if m else (None, None, None, None)
 
 

@@ -64,7 +64,7 @@ def cells(dirs, exp=None):
                  "max_prompt_tokens": max((x.get("max_prompt_tokens", 0) for x in s), default=0)}
         else:
             s, px = d.get("stream") or {}, d.get("proxy") or {}
-            kind = "chart" if r["task"].startswith("f1_chart") else "page"
+            kind = "tb" if r["task"].startswith("tb_") else "chart" if r["task"].startswith("f1_chart") else "page"
             g = d.get("grade") or {}
             ssim = g.get("ssim", 0.0 if g.get("note") in ("no code", "no html") else None)
             c = {"kind": kind, "score": d.get("score") or 0.0, "ssim": ssim, "status": s.get("status"),
