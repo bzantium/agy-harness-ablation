@@ -18,7 +18,8 @@ def test_pipeline(tmp_path):
     shutil.copytree(ROOT / "results" / "raw", work / "results" / "raw")
     tag = "agy164-2026-12-28"
     env = {**os.environ, "RUN_TAG": tag}
-    subprocess.run([sys.executable, "analysis/summary.py", f"results/raw/{tag}"], cwd=work, env=env, check=True,
+    tags = sorted(p.name for p in (ROOT / "results" / "raw").glob("agy164-*"))
+    subprocess.run([sys.executable, "analysis/summary.py", *[f"results/raw/{t}" for t in tags]], cwd=work, env=env, check=True,
                    capture_output=True)
     subprocess.run([sys.executable, "analysis/why.py"], cwd=work, env=env, check=True, capture_output=True)
     built = sorted(p.name for p in (work / "results").glob("*.tsv"))
