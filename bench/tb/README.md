@@ -69,6 +69,46 @@ one ablation at a time, so do not run `bench/run_exp.py` API cells at the same t
 `/mnt/c`, Docker's data root and `/data` at least 20 GB; counted API spend (proxy log, run ids
 starting `cnt-`, list price, the same rule as `API_STOP` in `bench/run_exp.py`) under 350.
 
+## Parallel workers
+
+`run --worker k --queue` runs worker k (k = 1, 2, 3) next to its siblings:
+
+- **Own proxy.** Worker k starts `scripts/run_proxy.sh` with `PROXY_PORT=410k`,
+  `ABLATION_FILE=.cache/proxy/wk/ablation.json` and `PROXY_LOG=.cache/proxy/wk/calls.jsonl`, unless
+  one already answers there, and stops it on exit. The key passes only to that proxy process. The
+  trial's `GOOGLE_GEMINI_BASE_URL` is `http://127.0.0.1:410k` (`AHA_CONTAINER_PROXY`, read by
+  `agent.py`).
+- **Attribution.** A worker writes only its own ablation file, reads its run's calls only from its
+  own log, and copies them from there into the run folder. `tests/test_proxy_parallel.py` checks
+  that two proxies serving at the same time each rewrite by their own file and log only their own
+  run id.
+- **Queue.** Workers claim whole tasks (`.cache/tb_claims/<tag>/<task>/`, an atomic mkdir holding
+  the worker's pid; the claim of a dead pid is taken over), run that task's trials in plan order,
+  release it, and claim the next one. They exit when no trials are left.
+- **Names.** Each trial has its own run id, Harbor job (`harbor-jobs/<tag>/<run_id>`), trial
+  (`<task>__<random>`, which is also the compose project and so the container prefix), run folder
+  and log. The run cap and the memory sampling address only the trial's own containers.
+- **Guards.** The spend guard sums every proxy log (`.cache/proxy/calls.jsonl` and
+  `.cache/proxy/w*/calls.jsonl`, run ids `cnt-`). The host check refuses only while a host agy
+  points at the main proxy on :4100 (a `run_exp.py` API cell). Sibling workers' agy runs in
+  containers and is not matched.
+- **Memory.** Harbor enforces each task's `memory_mb` as a container limit (4 GB, html-js-filter
+  8 GB). Containers sit in Docker's cgroup, not in `heavy.slice`; `heavy` covers the Harbor client and
+  the proxy. Every worker waits while MemAvailable is under `--mem-wait-mb` (3072). Workers numbered
+  above `--keep-workers` (2) stop when it falls under `--mem-floor-mb` (2048), returning their task to
+  the queue. Each cell records `mem_peak_mb` (docker stats, sampled every 15 s) and `worker`.
+
+`--arm-reps "api_full:1-3,api_all_lean:1"` gives each arm its own repeats.
+`.cache/tb_parallel.sh` (not in git) is the detached launcher used for the round 2 block:
+
+```bash
+setsid nohup bash .cache/tb_parallel.sh >/dev/null 2>&1 &   # logs: .cache/logs/tb_w{k}.log, tb_parallel.log
+```
+
+The launcher waits for the main lane to go idle, applies the netpatch once, starts the workers 90 s
+apart under `heavy`, and reverts the netpatch after the last worker exits. It then writes an
+"all done" line.
+
 ## Outputs
 
 - Cell: `results/raw/$RUN_TAG/X1__tb_<task>__<arm>__r<rep>.json`, written by `harness.save` (so it

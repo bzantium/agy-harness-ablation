@@ -45,6 +45,10 @@ RUNS = os.environ.get("AHA_RUNS", os.path.join(HOME, ".cache", "aha-runs"))
 PROXY_DIR = os.path.join(ROOT, ".cache", "proxy")
 ABLATION_FILE = os.path.join(PROXY_DIR, "ablation.json")
 CALLS = os.path.join(PROXY_DIR, "calls.jsonl")
+MAIN_PORT = 4100
+PROXY_PORT = MAIN_PORT
+WORKER = 0  # 0: the main proxy on :4100; k >= 1: worker k with its own proxy (configure_worker)
+CLAIMS = os.path.join(ROOT, ".cache", "tb_claims")
 DOCKER_CONFIG = os.path.join(ROOT, ".cache", "docker")
 TAG = os.environ.get("RUN_TAG", "agy164-2026-12-29")
 EXP = "X1"
@@ -79,27 +83,79 @@ def call_usd(u):
     return ((i - ca) * PRICE["in"] + ca * PRICE["cached"] + o * PRICE["out"]) / 1e6
 
 
+def proxy_logs():
+    """Every proxy log: the main proxy's and each worker proxy's."""
+    return [CALLS_MAIN] + sorted(glob.glob(os.path.join(PROXY_DIR, "w*", "calls.jsonl")))
+
+
+CALLS_MAIN = CALLS
+
+
 def api_spent(prefix="cnt-", exact=None):
-    """USD at list price of proxied calls whose run id starts with prefix (or equals exact)."""
+    """USD at list price of proxied calls whose run id starts with prefix, over every proxy log
+    (the spend guard), or of one run id in this process's own log (exact)."""
     tot = 0.0
-    if not os.path.exists(CALLS):
-        return 0.0
-    for l in open(CALLS):
-        if exact and f'"{exact}"' not in l:
+    for path in ([CALLS] if exact else proxy_logs()):
+        if not os.path.exists(path):
             continue
-        c = json.loads(l)
-        rid = c.get("run_id") or ""
-        if (exact and rid == exact) or (not exact and rid.startswith(prefix)):
-            tot += call_usd(c.get("usage") or {})
+        for l in open(path):
+            if exact and f'"{exact}"' not in l:
+                continue
+            try:
+                c = json.loads(l)
+            except ValueError:  # a line being written right now
+                continue
+            rid = c.get("run_id") or ""
+            if (exact and rid == exact) or (not exact and rid.startswith(prefix)):
+                tot += call_usd(c.get("usage") or {})
     return tot
 
 
-def proxy_up():
+def proxy_up(port=None):
     try:
-        socket.create_connection(("127.0.0.1", 4100), timeout=3).close()
+        socket.create_connection(("127.0.0.1", port or PROXY_PORT), timeout=3).close()
         return True
     except OSError:
         return False
+
+
+def configure_worker(k):
+    """Worker k uses its own proxy on 4100+k with its own ablation file and log."""
+    global WORKER, PROXY_PORT, ABLATION_FILE, CALLS
+    WORKER, PROXY_PORT = k, MAIN_PORT + k
+    d = os.path.join(PROXY_DIR, f"w{k}")
+    os.makedirs(d, exist_ok=True)
+    ABLATION_FILE, CALLS = os.path.join(d, "ablation.json"), os.path.join(d, "calls.jsonl")
+
+
+def start_worker_proxy():
+    """Start this worker's proxy through scripts/run_proxy.sh (which loads the key itself) unless one
+    already answers on its port. Returns the process if this call started it."""
+    if proxy_up():
+        return None
+    write_ablation({})
+    # The key passes only to the proxy process (run_proxy.sh takes it from the env first, else the
+    # shell rc); Harbor and the trial containers get denv(), which drops it.
+    env = dict(os.environ)
+    env.update({"PROXY_PORT": str(PROXY_PORT), "ABLATION_FILE": ABLATION_FILE, "PROXY_LOG": CALLS})
+    p = subprocess.Popen(["bash", os.path.join(ROOT, "scripts", "run_proxy.sh")], env=env, cwd=ROOT,
+                         stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
+                         start_new_session=True)
+    for _ in range(60):
+        if proxy_up():
+            return p
+        if p.poll() is not None:
+            break
+        time.sleep(0.5)
+    p.kill()
+    sys.exit(f"STOP: worker {WORKER} proxy did not come up on :{PROXY_PORT}")
+
+
+def mem_available_mb():
+    for l in open("/proc/meminfo"):
+        if l.startswith("MemAvailable:"):
+            return int(l.split()[1]) // 1024
+    return 0
 
 
 def netpatched():
@@ -108,9 +164,9 @@ def netpatched():
 
 
 def other_agy():
-    """Host-side agy runs on the API route (bench/agy_run.py runs ~/.local/bin/agy with
-    GOOGLE_GEMINI_BASE_URL set; plan-route runs do not use the proxy and are allowed). Container agy
-    is /opt/aha/bin/agy and is not matched."""
+    """Host-side agy runs on the main proxy (bench/agy_run.py runs ~/.local/bin/agy with
+    GOOGLE_GEMINI_BASE_URL=http://127.0.0.1:4100: a run_exp.py API cell). Plan-route runs do not use
+    a proxy and are allowed; TB workers' agy runs in containers (/opt/aha/bin/agy), not matched."""
     out = subprocess.run(["pgrep", "-f", r"\.local/bin/agy -p"], capture_output=True, text=True).stdout
     api = []
     for pid in out.split():
@@ -118,7 +174,7 @@ def other_agy():
             env = open(f"/proc/{pid}/environ", "rb").read().split(b"\0")
         except OSError:
             continue
-        if any(e.startswith(b"GOOGLE_GEMINI_BASE_URL=") for e in env):
+        if any(e.startswith(b"GOOGLE_GEMINI_BASE_URL=") and e.rstrip(b"/").endswith(b":%d" % MAIN_PORT) for e in env):
             api.append(pid)
     return api
 
@@ -248,12 +304,14 @@ def harbor(task, job_dir, job, agent_args, log, agent_timeout, on_poll=None):
     cmd = [HARBOR, "run", "-p", TASKS_DIR, "-i", task, *agent_args, "-n", "1", "-o", job_dir, "--job-name", job,
            "--agent-timeout-multiplier", f"{mult:.5f}", "-y"]
     with open(log, "w") as lf:
-        p = subprocess.Popen(cmd, env=denv(AHA_AGENT_TIMEOUT=str(agent_timeout)), cwd=ROOT, stdout=lf,
-                             stderr=subprocess.STDOUT)
+        p = subprocess.Popen(cmd, env=denv(AHA_AGENT_TIMEOUT=str(agent_timeout),
+                                           AHA_CONTAINER_PROXY=f"http://127.0.0.1:{PROXY_PORT}"),
+                             cwd=ROOT, stdout=lf, stderr=subprocess.STDOUT)
         while p.poll() is None:
             time.sleep(15)
             if on_poll:
-                on_poll()
+                trials = [d for d in glob.glob(os.path.join(job_dir, job, f"{task}__*")) if os.path.isdir(d)]
+                on_poll(os.path.basename(trials[0]) if trials else None)
     trials = [d for d in glob.glob(os.path.join(job_dir, job, f"{task}__*")) if os.path.isdir(d)]
     return trials[0] if trials else None
 
@@ -266,17 +324,40 @@ def trial_result(trial):
     return r, (rew or {}).get("reward") if rew else None
 
 
-def stop_agent(task):
+def trial_containers(trial_name):
+    """Running containers of one trial. Harbor's compose project is the trial name (task__<random>),
+    lowercased; its services are <trial>-main-1 (agent) and <trial>__verifier__... (verifier)."""
     names = subprocess.run(["docker", "ps", "--format", "{{.Names}}"], env=denv(), capture_output=True,
                            text=True).stdout.split()
-    for n in names:
-        if n.startswith(f"{task}__"):
-            subprocess.run(["docker", "exec", n, "pkill", "-9", "-f", "/opt/aha/bin/agy"], env=denv(),
-                           capture_output=True)
+    return [n for n in names if trial_name and n.lower().startswith(trial_name.lower())]
+
+
+def stop_agent(trial_name):
+    for n in trial_containers(trial_name):
+        subprocess.run(["docker", "exec", n, "pkill", "-9", "-f", "/opt/aha/bin/agy"], env=denv(),
+                       capture_output=True)
+
+
+def _mb(x):
+    m = re.match(r"([\d.]+)\s*([KMGT]?i?B)", x.strip())
+    if not m:
+        return 0.0
+    return float(m.group(1)) * {"B": 1 / 2**20, "KiB": 1 / 1024, "kB": 1 / 1024, "MiB": 1, "MB": 1, "GiB": 1024,
+                                "GB": 1024, "TiB": 2**20}.get(m.group(2), 1)
+
+
+def trial_mem_mb(trial_name):
+    """Memory in use now by the trial's containers (docker stats), MB, summed."""
+    cs = trial_containers(trial_name)
+    if not cs:
+        return 0.0
+    out = subprocess.run(["docker", "stats", "--no-stream", "--format", "{{.MemUsage}}", *cs], env=denv(),
+                         capture_output=True, text=True, timeout=60).stdout
+    return round(sum(_mb(l.split("/")[0]) for l in out.splitlines() if l.strip()), 1)
 
 
 def write_ablation(ab):
-    os.makedirs(PROXY_DIR, exist_ok=True)
+    os.makedirs(os.path.dirname(ABLATION_FILE), exist_ok=True)
     tmp = ABLATION_FILE + ".tmp"
     with open(tmp, "w") as f:
         json.dump(ab, f)
@@ -292,12 +373,16 @@ def run_trial(task, arm, rep, a, out):
     log = os.path.join(DATA, "logs", f"{run_id}.log")
     os.makedirs(os.path.dirname(log), exist_ok=True)
     write_ablation(ab)
-    state = {"capped": False, "usd": 0.0}
+    state = {"capped": False, "usd": 0.0, "mem_peak_mb": 0.0}
 
-    def poll():
+    def poll(trial_name):
         state["usd"] = api_spent(exact=run_id)
+        try:
+            state["mem_peak_mb"] = max(state["mem_peak_mb"], trial_mem_mb(trial_name))
+        except Exception:
+            pass
         if state["usd"] > a.run_cap and not state["capped"]:
-            stop_agent(task)
+            stop_agent(trial_name)
             state["capped"] = True
             print(f"   run cap: USD {state['usd']:.2f} > {a.run_cap}; agent stopped, Harbor verifies what is there",
                   flush=True)
@@ -345,7 +430,7 @@ def run_trial(task, arm, rep, a, out):
     run_info = {"exp": EXP, "task": f"tb_{task}", "arm": arm, "rep": rep, "route": "api", "effort": a.effort,
                 "hooks": None, "ablation": ARMS[arm](), "settings": {"modelProvider": "gemini"},
                 "bench": "terminal-bench-4.1.0", "harbor": "0.31.0", "agent_timeout_s": a.agent_timeout,
-                "run_cap_usd": a.run_cap, "counted": counted(a.tag)}
+                "run_cap_usd": a.run_cap, "counted": counted(a.tag), "worker": WORKER, "proxy_port": PROXY_PORT}
     hb = {"job": os.path.relpath(os.path.join(job_dir, run_id), DATA), "trial": os.path.basename(trial) if trial else None,
           "task_checksum": r.get("task_checksum"), "exception": (r.get("exception_info") or {}).get("exception_type")
           if r.get("exception_info") else None,
@@ -353,6 +438,7 @@ def run_trial(task, arm, rep, a, out):
     data = {"exp": EXP, "task": f"tb_{task}", "arm": arm, "rep": rep, "pass": reward, "score": reward,
             "usd": pf.get("usd", 0.0), "calls": pf.get("calls", 0), "wall_s": wall, "harbor_wall_s": round(t1 - t0, 1),
             "rc": int(rc) if rc and rc.lstrip("-").isdigit() else rc, "run_cap_hit": state["capped"],
+            "mem_peak_mb": state["mem_peak_mb"], "worker": WORKER,
             "run_id": run_id, "agy_version": "1.6.4", "events": pf.get("events", {}),
             "stream": sf, "proxy": pf, "harbor": hb}
     with open(os.path.join(rd, "run.json"), "w") as f:
@@ -372,7 +458,10 @@ def run_trial(task, arm, rep, a, out):
 
 # ---------------------------------------------------------------------------------- commands
 def cmd_status(a):
-    print(json.dumps({"tag": a.tag, "counted": counted(a.tag), "proxy_up": proxy_up(), "netpatch": netpatched(),
+    if a.worker:
+        configure_worker(a.worker)
+    print(json.dumps({"tag": a.tag, "counted": counted(a.tag), "worker": WORKER, "proxy_port": PROXY_PORT,
+                      "proxy_up": proxy_up(), "netpatch": netpatched(), "mem_available_mb": mem_available_mb(),
                       "api_spent_counted_usd": round(api_spent(), 2), "api_stop_usd": a.api_stop,
                       "free_gb": {p: round(free_gb(p), 1) for p in ("/mnt/c", docker_root(), DATA)},
                       "other_agy": other_agy(), "ablation": json.load(open(ABLATION_FILE)) if os.path.exists(ABLATION_FILE) else None},
@@ -398,39 +487,170 @@ def cmd_oracle(a):
               f"({time.time() - t0:.0f}s); /mnt/c free {free_gb('/mnt/c'):.1f} GB", flush=True)
 
 
-def cmd_run(a):
-    out = os.path.join(ROOT, "results", "raw", a.tag)
-    tasks, arms = a.tasks.split(","), a.arms.split(",")
-    for arm in arms:
+def plan(a):
+    """(rep, task, arm) in run order: per repeat, task by task, arms rotated by (task index + rep).
+    --arm-reps "api_full:1-3,api_all_lean:1" gives each arm its own repeats; else --arms x --reps."""
+    if a.arm_reps:
+        spec = {}
+        for part in a.arm_reps.split(","):
+            arm, r = part.split(":")
+            lo, hi = (int(x) for x in (r.split("-") * 2)[:2])
+            spec[arm] = range(lo, hi + 1)
+    else:
+        lo, hi = (int(x) for x in (a.reps.split("-") * 2)[:2])
+        spec = {arm: range(lo, hi + 1) for arm in a.arms.split(",")}
+    for arm in spec:
         if arm not in ARMS:
             sys.exit(f"unknown arm {arm}; one of {sorted(ARMS)}")
-    lo, hi = (int(x) for x in (a.reps.split("-") * 2)[:2])
-    if not a.dry:
-        check_common(a)
-    for rep in range(lo, hi + 1):
-        for ti, task in enumerate(tasks):
+    arms = list(spec)
+    tasks = a.tasks.split(",")
+    for rep in range(min(min(r) for r in spec.values()), max(max(r) for r in spec.values()) + 1):
+        for task in tasks:
+            ti = TASKS.index(task) if task in TASKS else tasks.index(task)
             k = (ti + rep) % len(arms)
             for arm in arms[k:] + arms[:k]:
-                name = f"{EXP}__tb_{task}__{arm}__r{rep}"
-                if os.path.exists(os.path.join(out, name + ".json")):
+                if rep in spec[arm]:
+                    yield rep, task, arm
+
+
+def cell_path(out, task, arm, rep):
+    return os.path.join(out, f"{EXP}__tb_{task}__{arm}__r{rep}.json")
+
+
+def guard(a, out):
+    """Checks before every trial; returns a reason to stop, or None."""
+    if not proxy_up():
+        return (f"proxy not answering on 127.0.0.1:{PROXY_PORT}" +
+                (" (bash scripts/run_proxy.sh &)" if not WORKER else ""))
+    if other_agy():
+        return "a run_exp.py API cell (host agy on :4100) is active; the main proxy has one ablation at a time"
+    for p in ("/mnt/c", docker_root(), DATA):
+        f = free_gb(p)
+        if f < a.min_free_gb:
+            return f"{p} has {f:.1f} GB free, under {a.min_free_gb}"
+    s = api_spent()
+    print(f"[{time.strftime('%H:%M:%S')}] w{WORKER} API spent (counted, all proxies) USD {s:.2f}; "
+          f"MemAvailable {mem_available_mb()} MB", flush=True)
+    if s >= a.api_stop:
+        return f"API spend {s:.2f} reached the stop line {a.api_stop}"
+    return None
+
+
+def one(a, out, rep, task, arm):
+    name = f"{EXP}__tb_{task}__{arm}__r{rep}"
+    print(f"[{time.strftime('%H:%M:%S')}] w{WORKER} run {name} (tag {a.tag})", flush=True)
+    d = run_trial(task, arm, rep, a, out)
+    ev = {k: v for k, v in (d.get("events") or {}).items() if v}
+    print(f"   w{WORKER} {name}: pass {d['pass']} usd {d['usd']:.3f} calls {d['calls']} wall {d['wall_s']}s "
+          f"mem_peak {d.get('mem_peak_mb')} MB events {ev or '-'}"
+          f"{' FAILED (no reward, will rerun): ' + str(d['harbor'].get('exception')) if d['pass'] is None else ''}",
+          flush=True)
+
+
+def _pid_alive(pid):
+    try:
+        os.kill(pid, 0)
+        return True
+    except (OSError, ValueError):
+        return False
+
+
+def claim(tag, task):
+    """Atomic claim of a whole task for this worker (mkdir); a claim whose pid is dead is taken over."""
+    d = os.path.join(CLAIMS, tag, task)
+    os.makedirs(os.path.dirname(d), exist_ok=True)
+    try:
+        os.mkdir(d)
+    except FileExistsError:
+        try:
+            pid = int(open(os.path.join(d, "pid")).read())
+        except (OSError, ValueError):
+            pid = None
+        if pid is None or _pid_alive(pid):
+            return False
+        shutil.rmtree(d, ignore_errors=True)
+        try:
+            os.mkdir(d)
+        except FileExistsError:
+            return False
+    with open(os.path.join(d, "pid"), "w") as f:
+        f.write(f"{os.getpid()}")
+    with open(os.path.join(d, "worker"), "w") as f:
+        f.write(str(WORKER))
+    return True
+
+
+def release(tag, task):
+    shutil.rmtree(os.path.join(CLAIMS, tag, task), ignore_errors=True)
+
+
+def cmd_run(a):
+    out = os.path.join(ROOT, "results", "raw", a.tag)
+    todo = [c for c in plan(a) if not os.path.exists(cell_path(out, c[1], c[2], c[0]))]
+    if a.dry:
+        for rep, task, arm in todo:
+            print("would run", f"{EXP}__tb_{task}__{arm}__r{rep}")
+        return
+    if a.worker:
+        configure_worker(a.worker)
+    check_common(a)
+    proxy = start_worker_proxy() if a.worker else None
+    try:
+        if a.queue:
+            run_queue(a, out)
+        else:
+            for rep, task, arm in todo:
+                if os.path.exists(cell_path(out, task, arm, rep)):
                     continue
-                if a.dry:
-                    print("would run", name); continue
-                if not proxy_up():
-                    sys.exit("STOP: proxy not answering on 127.0.0.1:4100 (bash scripts/run_proxy.sh &)")
-                if other_agy():
-                    sys.exit("STOP: an API-route agy run is active on the host; the proxy has one ablation at a time")
-                check_disk(a.min_free_gb)
-                s = api_spent()
-                print(f"[{time.strftime('%H:%M:%S')}] API spent (counted) USD {s:.2f}", flush=True)
-                if s >= a.api_stop:
-                    sys.exit(f"STOP: API spend {s:.2f} reached the stop line {a.api_stop}")
-                print(f"[{time.strftime('%H:%M:%S')}] run {name} (tag {a.tag})", flush=True)
-                d = run_trial(task, arm, rep, a, out)
-                ev = {k: v for k, v in (d.get("events") or {}).items() if v}
-                print(f"   pass {d['pass']} usd {d['usd']:.3f} calls {d['calls']} wall {d['wall_s']}s "
-                      f"events {ev or '-'}{' FAILED (no reward, will rerun): ' + str(d['harbor'].get('exception')) if d['pass'] is None else ''}",
-                      flush=True)
+                why = guard(a, out)
+                if why:
+                    sys.exit(f"STOP: {why}")
+                one(a, out, rep, task, arm)
+    finally:
+        if proxy:
+            proxy.terminate()
+            try:
+                proxy.wait(10)
+            except subprocess.TimeoutExpired:
+                proxy.kill()
+            print(f"w{WORKER} proxy on :{PROXY_PORT} stopped", flush=True)
+
+
+def run_queue(a, out):
+    """Worker loop: claim a task with trials left, run its trials in plan order, release, repeat.
+    Workers numbered above --keep-workers stop (releasing their task) when MemAvailable drops under
+    --mem-floor-mb; every worker waits while it is under --mem-wait-mb before starting a trial."""
+    while True:
+        left = {}
+        for rep, task, arm in plan(a):
+            if not os.path.exists(cell_path(out, task, arm, rep)):
+                left.setdefault(task, []).append((rep, task, arm))
+        if not left:
+            print(f"[{time.strftime('%H:%M:%S')}] w{WORKER}: no trials left", flush=True)
+            return
+        task = next((t for t in left if claim(a.tag, t)), None)
+        if task is None:
+            time.sleep(60)  # all remaining tasks are claimed by live workers; a released one may come back
+            continue
+        print(f"[{time.strftime('%H:%M:%S')}] w{WORKER} claimed {task}: {len(left[task])} trials", flush=True)
+        try:
+            for rep, t, arm in left[task]:
+                if os.path.exists(cell_path(out, t, arm, rep)):
+                    continue
+                while mem_available_mb() < a.mem_wait_mb:
+                    if a.worker > a.keep_workers and mem_available_mb() < a.mem_floor_mb:
+                        print(f"[{time.strftime('%H:%M:%S')}] w{WORKER}: MemAvailable {mem_available_mb()} MB under "
+                              f"{a.mem_floor_mb}; this worker stops, {task} goes back to the queue", flush=True)
+                        return
+                    print(f"[{time.strftime('%H:%M:%S')}] w{WORKER}: MemAvailable {mem_available_mb()} MB; waiting",
+                          flush=True)
+                    time.sleep(30)
+                why = guard(a, out)
+                if why:
+                    sys.exit(f"STOP: w{WORKER}: {why}")
+                one(a, out, rep, t, arm)
+        finally:
+            release(a.tag, task)
 
 
 def cmd_cleanup(a):
@@ -461,6 +681,12 @@ def main():
     ap.add_argument("--run-cap", type=float, default=6.0, help="USD per trial before the agent is stopped (E5: 6)")
     ap.add_argument("--api-stop", type=float, default=float(os.environ.get("TB_API_STOP", "350")))
     ap.add_argument("--min-free-gb", type=float, default=20.0)
+    ap.add_argument("--arm-reps", help='per-arm repeats, e.g. "api_full:1-3,api_all_lean:1" (overrides --arms/--reps)')
+    ap.add_argument("--worker", type=int, default=0, help="k >= 1: own proxy on 4100+k (.cache/proxy/w<k>/)")
+    ap.add_argument("--queue", action="store_true", help="claim whole tasks from a queue shared by the workers")
+    ap.add_argument("--keep-workers", type=int, default=2, help="workers above this number stop on low memory")
+    ap.add_argument("--mem-floor-mb", type=int, default=2048)
+    ap.add_argument("--mem-wait-mb", type=int, default=3072)
     ap.add_argument("--dry", action="store_true")
     a = ap.parse_args()
     {"status": cmd_status, "oracle": cmd_oracle, "run": cmd_run, "cleanup": cmd_cleanup}[a.cmd](a)
