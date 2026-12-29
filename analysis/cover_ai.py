@@ -4,7 +4,7 @@ and lit. The marks are the products' logos, used as motifs for this cover only (
 no words, letters or numbers. One generateContent call per variant to gemini-nano-banana-2.1 at 16:9,
 2K, with the key from the environment (never printed). Prices as in the 4-bit series' cover_ai.py:
 input USD 1.50 per 1M tokens, text/thinking output 7.50, image output 30. Budget USD 1.00 total,
-outside the experiment cap; each call goes to docs/figures/cover/ai/ledger.jsonl and docs/journal.md.
+outside the experiment cap; each call goes to docs/figures/cover/ai/ledger.jsonl and archive/research-post/journal.md.
 
     python analysis/cover_ai.py VARIANT [VARIANT ...]     # variants: bench, macro, flatlay, net
     python analysis/cover_ai.py sheet                     # candidates and contact sheet

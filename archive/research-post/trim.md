@@ -21,4 +21,4 @@ Post: `_posts/2027-01-12-agy-harness-ablation.md` (blog PR #127). Links into thi
 | results/raw/smoke-tb-2026-12-29/ | delete | Terminal-Bench smoke cell, no post number | 8 KB |
 | results/raw/tb-oracle-2026-12-29/ | delete | Terminal-Bench oracle setup check, no post number (recorded in the journal) | 28 KB |
 
-Before: 1428 tracked files. After: 1400 (30 deleted, this table and INDEX.md added, the rest moved or kept).
+Before: 1435 tracked files. After: 1407 (30 deleted, this table and INDEX.md added, the rest moved or kept).
