@@ -225,3 +225,12 @@
   2's 233 sessions); subtitle and README no longer list it as removed.
 - summary.py c1: round 2 route-check row (X5 high vs X1 full, +0.003 [-0.001, 0.009]).
 - parts figure: units on the row labels, fewer score ticks; the lead-in names the bars and colour.
+
+## Cover, photoreal round (2026-12-29)
+
+- Owner: photoreal cover with the Gemini sparkle and the Antigravity arch as motifs (logo exception for
+  this cover only; no words, letters or numbers). analysis/cover_ai.py, gemini-nano-banana-2.1, 16:9 2K,
+  one call per variant: bench, macro, flatlay, net. Spend USD 0.252 of a USD 1.00 budget outside the
+  experiment cap (docs/figures/cover/ai/ledger.jsonl). Candidates and contact sheet in
+  docs/figures/cover/ai/; the 2K plates stay local (gitignored). Cover A stays in the post until the
+  owner picks.
