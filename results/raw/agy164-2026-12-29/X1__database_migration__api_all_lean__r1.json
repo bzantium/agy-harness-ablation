@@ -1,0 +1,551 @@
+{
+ "checkpoints": [
+  {
+   "cp": 1,
+   "passed": 39,
+   "failed": 0,
+   "total": 39,
+   "summary": "39 passed, 35 warnings in 1.46s",
+   "rc": 0,
+   "wall_s": 301.1,
+   "run_id": "cnt-X1-database_migration-api_all_lean-cp1-r1-1798505401",
+   "agy_version": "1.6.4",
+   "stream": {
+    "steps": 9,
+    "tools": {
+     "run_command": 7,
+     "write_file": 1,
+     "edit_file": 1
+    },
+    "media_reads": 0,
+    "target_reads": 0,
+    "own_media_reads": 0,
+    "subagent_calls": 0,
+    "status": "SUCCESS",
+    "usage": {
+     "input_tokens": 50721,
+     "output_tokens": 34939,
+     "thinking_tokens": 18916,
+     "cache_read_tokens": 172485,
+     "total_tokens": 85660
+    },
+    "first_step_input": 6342,
+    "errors": 0,
+    "truncated_outputs": 0,
+    "compactions": 0,
+    "max_prompt_tokens": 41726,
+    "cmd_reads_target_pixels": 0,
+    "cmd_compares_in_code": 0,
+    "usd_eq": 0.7021,
+    "denied": 0,
+    "denied_media": 0,
+    "denied_screenshot": 0,
+    "denied_command": 0,
+    "hook_tools": [
+     "edit_file",
+     "run_command",
+     "write_file"
+    ]
+   },
+   "proxy": {
+    "calls": 10,
+    "usd": 0.7021,
+    "finish": [
+     "STOP",
+     "STOP",
+     "STOP",
+     "STOP",
+     "STOP",
+     "STOP",
+     "STOP",
+     "STOP",
+     "STOP",
+     "STOP"
+    ],
+    "applied": [
+     "drop_tools",
+     "system",
+     "tool_desc_short"
+    ],
+    "input_per_call": [
+     6342,
+     6536,
+     11732,
+     13292,
+     16819,
+     17267,
+     31390,
+     38097,
+     40005,
+     41726
+    ],
+    "thoughts_per_call": [
+     15,
+     4667,
+     1217,
+     3225,
+     110,
+     7153,
+     1335,
+     1124,
+     45,
+     25
+    ],
+    "recovery_turns": 0,
+    "faults": [],
+    "events": {
+     "gen_calls": 10,
+     "max_tokens": 0,
+     "safety": 0,
+     "empty": 0,
+     "upstream_error": 0,
+     "http_429": 0,
+     "http_503": 0,
+     "http_5xx_other": 0,
+     "recovery_turns_new": 0
+    }
+   },
+   "rules_files": []
+  },
+  {
+   "cp": 2,
+   "passed": 21,
+   "failed": 2,
+   "total": 23,
+   "summary": "2 failed, 21 passed, 20 warnings in 1.08s",
+   "rc": 0,
+   "wall_s": 507.7,
+   "run_id": "cnt-X1-database_migration-api_all_lean-cp2-r1-1798505704",
+   "agy_version": "1.6.4",
+   "stream": {
+    "steps": 16,
+    "tools": {
+     "run_command": 13,
+     "read_file": 1,
+     "edit_file": 2
+    },
+    "media_reads": 0,
+    "target_reads": 0,
+    "own_media_reads": 0,
+    "subagent_calls": 0,
+    "status": "SUCCESS",
+    "usage": {
+     "input_tokens": 92553,
+     "output_tokens": 52522,
+     "thinking_tokens": 34204,
+     "cache_read_tokens": 541373,
+     "total_tokens": 145075
+    },
+    "first_step_input": 4781,
+    "errors": 0,
+    "truncated_outputs": 0,
+    "compactions": 0,
+    "max_prompt_tokens": 65582,
+    "cmd_reads_target_pixels": 0,
+    "cmd_compares_in_code": 0,
+    "usd_eq": 1.1467,
+    "denied": 0,
+    "denied_media": 0,
+    "denied_screenshot": 0,
+    "denied_command": 0,
+    "hook_tools": [
+     "edit_file",
+     "read_file",
+     "run_command"
+    ]
+   },
+   "proxy": {
+    "calls": 17,
+    "usd": 1.1467,
+    "finish": [
+     "STOP",
+     "STOP",
+     "STOP",
+     "STOP",
+     "STOP",
+     "STOP",
+     "STOP",
+     "STOP",
+     "STOP",
+     "STOP",
+     "STOP",
+     "STOP",
+     "STOP",
+     "STOP",
+     "STOP",
+     "STOP",
+     "STOP"
+    ],
+    "applied": [
+     "drop_tools",
+     "system",
+     "tool_desc_short"
+    ],
+    "input_per_call": [
+     4781,
+     5033,
+     12404,
+     12604,
+     23223,
+     24777,
+     27645,
+     28027,
+     31081,
+     37443,
+     50723,
+     53725,
+     61555,
+     64896,
+     65066,
+     65361,
+     65582
+    ],
+    "thoughts_per_call": [
+     30,
+     13,
+     36,
+     10058,
+     1051,
+     2773,
+     113,
+     2761,
+     5947,
+     6324,
+     2639,
+     1201,
+     1135,
+     36,
+     51,
+     14,
+     22
+    ],
+    "recovery_turns": 0,
+    "faults": [],
+    "events": {
+     "gen_calls": 17,
+     "max_tokens": 0,
+     "safety": 0,
+     "empty": 0,
+     "upstream_error": 0,
+     "http_429": 0,
+     "http_503": 0,
+     "http_5xx_other": 0,
+     "recovery_turns_new": 0
+    }
+   },
+   "rules_files": []
+  },
+  {
+   "cp": 3,
+   "passed": 25,
+   "failed": 0,
+   "total": 25,
+   "summary": "25 passed, 22 warnings in 1.56s",
+   "rc": 0,
+   "wall_s": 526.2,
+   "run_id": "cnt-X1-database_migration-api_all_lean-cp3-r1-1798506213",
+   "agy_version": "1.6.4",
+   "stream": {
+    "steps": 26,
+    "tools": {
+     "run_command": 19,
+     "read_file": 5,
+     "edit_file": 2
+    },
+    "media_reads": 0,
+    "target_reads": 0,
+    "own_media_reads": 0,
+    "subagent_calls": 0,
+    "status": "SUCCESS",
+    "usage": {
+     "input_tokens": 122893,
+     "output_tokens": 65412,
+     "thinking_tokens": 30389,
+     "cache_read_tokens": 1053466,
+     "total_tokens": 188305
+    },
+    "first_step_input": 6920,
+    "errors": 0,
+    "truncated_outputs": 0,
+    "compactions": 0,
+    "max_prompt_tokens": 94192,
+    "cmd_reads_target_pixels": 0,
+    "cmd_compares_in_code": 0,
+    "usd_eq": 1.5079,
+    "denied": 0,
+    "denied_media": 0,
+    "denied_screenshot": 0,
+    "denied_command": 0,
+    "hook_tools": [
+     "edit_file",
+     "read_file",
+     "run_command"
+    ]
+   },
+   "proxy": {
+    "calls": 27,
+    "usd": 1.5079,
+    "finish": [
+     "STOP",
+     "STOP",
+     "STOP",
+     "STOP",
+     "STOP",
+     "STOP",
+     "STOP",
+     "STOP",
+     "STOP",
+     "STOP",
+     "STOP",
+     "STOP",
+     "STOP",
+     "STOP",
+     "STOP",
+     "STOP",
+     "STOP",
+     "STOP",
+     "STOP",
+     "STOP",
+     "STOP",
+     "STOP",
+     "STOP",
+     "STOP",
+     "STOP",
+     "STOP",
+     "STOP"
+    ],
+    "applied": [
+     "drop_tools",
+     "system",
+     "tool_desc_short"
+    ],
+    "input_per_call": [
+     6920,
+     7056,
+     15341,
+     20589,
+     20739,
+     25672,
+     26054,
+     26684,
+     28050,
+     28541,
+     30002,
+     30545,
+     31299,
+     33329,
+     33781,
+     37720,
+     42022,
+     49511,
+     55351,
+     60099,
+     61881,
+     63657,
+     79035,
+     83958,
+     90385,
+     93946,
+     94192
+    ],
+    "thoughts_per_call": [
+     43,
+     26,
+     27,
+     39,
+     4487,
+     70,
+     293,
+     1144,
+     60,
+     942,
+     204,
+     329,
+     1749,
+     232,
+     3546,
+     3672,
+     7204,
+     3274,
+     153,
+     48,
+     50,
+     97,
+     1688,
+     68,
+     886,
+     32,
+     26
+    ],
+    "recovery_turns": 0,
+    "faults": [],
+    "events": {
+     "gen_calls": 27,
+     "max_tokens": 0,
+     "safety": 0,
+     "empty": 0,
+     "upstream_error": 0,
+     "http_429": 0,
+     "http_503": 0,
+     "http_5xx_other": 0,
+     "recovery_turns_new": 0
+    }
+   },
+   "rules_files": []
+  },
+  {
+   "cp": 4,
+   "passed": 27,
+   "failed": 3,
+   "total": 30,
+   "summary": "3 failed, 27 passed, 24 warnings in 2.44s",
+   "rc": 0,
+   "wall_s": 401.7,
+   "run_id": "cnt-X1-database_migration-api_all_lean-cp4-r1-1798506741",
+   "agy_version": "1.6.4",
+   "stream": {
+    "steps": 13,
+    "tools": {
+     "run_command": 5,
+     "read_file": 6,
+     "edit_file": 2
+    },
+    "media_reads": 0,
+    "target_reads": 0,
+    "own_media_reads": 0,
+    "subagent_calls": 0,
+    "status": "SUCCESS",
+    "usage": {
+     "input_tokens": 101744,
+     "output_tokens": 60759,
+     "thinking_tokens": 32067,
+     "cache_read_tokens": 520495,
+     "total_tokens": 162503
+    },
+    "first_step_input": 6915,
+    "errors": 0,
+    "truncated_outputs": 0,
+    "compactions": 0,
+    "max_prompt_tokens": 95577,
+    "cmd_reads_target_pixels": 0,
+    "cmd_compares_in_code": 0,
+    "usd_eq": 1.2947,
+    "denied": 0,
+    "denied_media": 0,
+    "denied_screenshot": 0,
+    "denied_command": 0,
+    "hook_tools": [
+     "edit_file",
+     "read_file",
+     "run_command"
+    ]
+   },
+   "proxy": {
+    "calls": 10,
+    "usd": 1.2947,
+    "finish": [
+     "STOP",
+     "STOP",
+     "STOP",
+     "STOP",
+     "STOP",
+     "STOP",
+     "STOP",
+     "STOP",
+     "STOP",
+     "STOP"
+    ],
+    "applied": [
+     "drop_tools",
+     "system",
+     "tool_desc_short"
+    ],
+    "input_per_call": [
+     6915,
+     7179,
+     32270,
+     59736,
+     63291,
+     79536,
+     88792,
+     94386,
+     94557,
+     95577
+    ],
+    "thoughts_per_call": [
+     35,
+     111,
+     25555,
+     111,
+     3208,
+     1940,
+     954,
+     31,
+     101,
+     21
+    ],
+    "recovery_turns": 0,
+    "faults": [],
+    "events": {
+     "gen_calls": 10,
+     "max_tokens": 0,
+     "safety": 0,
+     "empty": 0,
+     "upstream_error": 0,
+     "http_429": 0,
+     "http_503": 0,
+     "http_5xx_other": 0,
+     "recovery_turns_new": 0
+    }
+   },
+   "rules_files": []
+  }
+ ],
+ "score": 0.9533,
+ "agy_version": "1.6.4",
+ "_run": {
+  "exp": "X1",
+  "task": "database_migration",
+  "arm": "api_all_lean",
+  "rep": 1,
+  "route": "api",
+  "effort": "high",
+  "hooks": {
+   "deny_command_regex": "(?i)\\b(google-chrome|chromium|chrome|playwright|puppeteer|selenium|firefox|wkhtmlto\\w*)\\b|\\bpip3?\\s+install\\b|\\buv\\s+(pip|add|venv|tool)\\b|\\bpython3?\\s+-m\\s+(pip|venv)\\b"
+  },
+  "ablation": {
+   "system": {
+    "drop_sections": [
+     "artifacts",
+     "conversation_transcript",
+     "slash_commands",
+     "messaging",
+     "subagents",
+     "skills",
+     "cli_overrides"
+    ]
+   },
+   "tool_desc": "short",
+   "drop_tools": [
+    "swarm",
+    "invoke_subagent",
+    "define_subagent",
+    "manage_subagents",
+    "send_message",
+    "run_workflow"
+   ]
+  }
+ },
+ "_meta": {
+  "git_sha": "f317583",
+  "time": "2026-12-29T10:19:06+0900",
+  "platform": "Linux-x86_64",
+  "python": "3.15.2",
+  "versions": {
+   "numpy": "2.5.5"
+  },
+  "env": {
+   "RUN_TAG": "agy164-2026-12-29"
+  }
+ }
+}

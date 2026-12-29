@@ -1,0 +1,230 @@
+{
+ "checkpoints": [
+  {
+   "cp": 1,
+   "passed": 34,
+   "failed": 0,
+   "total": 34,
+   "summary": "34 passed in 1.17s",
+   "rc": 0,
+   "wall_s": 84.5,
+   "run_id": "cnt-X5-recli-plan_low-cp1-r2-1798516472",
+   "agy_version": "1.6.5",
+   "stream": {
+    "steps": 4,
+    "tools": {
+     "run_command": 2,
+     "write_file": 2
+    },
+    "media_reads": 0,
+    "target_reads": 0,
+    "own_media_reads": 0,
+    "subagent_calls": 0,
+    "status": "SUCCESS",
+    "usage": {
+     "input_tokens": 31352,
+     "output_tokens": 13643,
+     "thinking_tokens": 2589,
+     "cache_read_tokens": 73143,
+     "total_tokens": 44995
+    },
+    "first_step_input": 13339,
+    "errors": 0,
+    "truncated_outputs": 0,
+    "compactions": 0,
+    "max_prompt_tokens": 27254,
+    "cmd_reads_target_pixels": 0,
+    "cmd_compares_in_code": 0,
+    "usd_eq": 0.3097,
+    "denied": 0,
+    "denied_media": 0,
+    "denied_screenshot": 0,
+    "denied_command": 0,
+    "hook_tools": [
+     "run_command",
+     "write_file"
+    ]
+   },
+   "proxy": {},
+   "rules_files": []
+  },
+  {
+   "cp": 2,
+   "passed": 36,
+   "failed": 1,
+   "total": 37,
+   "summary": "1 failed, 36 passed in 1.95s",
+   "rc": 0,
+   "wall_s": 196.3,
+   "run_id": "cnt-X5-recli-plan_low-cp2-r2-1798516558",
+   "agy_version": "1.6.5",
+   "stream": {
+    "steps": 19,
+    "tools": {
+     "run_command": 4,
+     "read_file": 3,
+     "update_steps": 5,
+     "edit_file": 7
+    },
+    "media_reads": 0,
+    "target_reads": 0,
+    "own_media_reads": 0,
+    "subagent_calls": 0,
+    "status": "SUCCESS",
+    "usage": {
+     "input_tokens": 67746,
+     "output_tokens": 22770,
+     "thinking_tokens": 7255,
+     "cache_read_tokens": 458842,
+     "total_tokens": 90516
+    },
+    "first_step_input": 13611,
+    "errors": 0,
+    "truncated_outputs": 0,
+    "compactions": 0,
+    "max_prompt_tokens": 49467,
+    "cmd_reads_target_pixels": 0,
+    "cmd_compares_in_code": 0,
+    "usd_eq": 0.6136,
+    "denied": 0,
+    "denied_media": 0,
+    "denied_screenshot": 0,
+    "denied_command": 0,
+    "hook_tools": [
+     "edit_file",
+     "read_file",
+     "run_command",
+     "update_steps"
+    ]
+   },
+   "proxy": {},
+   "rules_files": []
+  },
+  {
+   "cp": 3,
+   "passed": 22,
+   "failed": 12,
+   "total": 34,
+   "summary": "12 failed, 22 passed in 2.00s",
+   "rc": 0,
+   "wall_s": 233.0,
+   "run_id": "cnt-X5-recli-plan_low-cp3-r2-1798516760",
+   "agy_version": "1.6.5",
+   "stream": {
+    "steps": 15,
+    "tools": {
+     "run_command": 4,
+     "read_file": 5,
+     "edit_file": 6
+    },
+    "media_reads": 0,
+    "target_reads": 0,
+    "own_media_reads": 0,
+    "subagent_calls": 0,
+    "status": "SUCCESS",
+    "usage": {
+     "input_tokens": 74310,
+     "output_tokens": 24633,
+     "thinking_tokens": 8483,
+     "cache_read_tokens": 540755,
+     "total_tokens": 98943
+    },
+    "first_step_input": 13152,
+    "errors": 0,
+    "truncated_outputs": 0,
+    "compactions": 0,
+    "max_prompt_tokens": 61212,
+    "cmd_reads_target_pixels": 0,
+    "cmd_compares_in_code": 0,
+    "usd_eq": 0.6735,
+    "denied": 0,
+    "denied_media": 0,
+    "denied_screenshot": 0,
+    "denied_command": 0,
+    "hook_tools": [
+     "edit_file",
+     "read_file",
+     "run_command"
+    ]
+   },
+   "proxy": {},
+   "rules_files": []
+  },
+  {
+   "cp": 4,
+   "passed": 25,
+   "failed": 3,
+   "total": 28,
+   "summary": "3 failed, 25 passed in 1.70s",
+   "rc": 0,
+   "wall_s": 173.8,
+   "run_id": "cnt-X5-recli-plan_low-cp4-r2-1798516995",
+   "agy_version": "1.6.5",
+   "stream": {
+    "steps": 20,
+    "tools": {
+     "run_command": 7,
+     "read_file": 7,
+     "edit_file": 6
+    },
+    "media_reads": 0,
+    "target_reads": 0,
+    "own_media_reads": 0,
+    "subagent_calls": 0,
+    "status": "SUCCESS",
+    "usage": {
+     "input_tokens": 62380,
+     "output_tokens": 18954,
+     "thinking_tokens": 6196,
+     "cache_read_tokens": 459314,
+     "total_tokens": 81334
+    },
+    "first_step_input": 13023,
+    "errors": 0,
+    "truncated_outputs": 0,
+    "compactions": 0,
+    "max_prompt_tokens": 47770,
+    "cmd_reads_target_pixels": 0,
+    "cmd_compares_in_code": 0,
+    "usd_eq": 0.5403,
+    "denied": 0,
+    "denied_media": 0,
+    "denied_screenshot": 0,
+    "denied_command": 0,
+    "hook_tools": [
+     "edit_file",
+     "read_file",
+     "run_command"
+    ]
+   },
+   "proxy": {},
+   "rules_files": []
+  }
+ ],
+ "score": 0.8782,
+ "agy_version": "1.6.5",
+ "_run": {
+  "exp": "X5",
+  "task": "recli",
+  "arm": "plan_low",
+  "rep": 2,
+  "route": "plan",
+  "effort": "low",
+  "hooks": {
+   "deny_command_regex": "(?i)\\b(google-chrome|chromium|chrome|playwright|puppeteer|selenium|firefox|wkhtmlto\\w*)\\b|\\bpip3?\\s+install\\b|\\buv\\s+(pip|add|venv|tool)\\b|\\bpython3?\\s+-m\\s+(pip|venv)\\b"
+  },
+  "ablation": null
+ },
+ "_meta": {
+  "git_sha": "f317583",
+  "time": "2026-12-29T13:06:11+0900",
+  "platform": "Linux-x86_64",
+  "python": "3.15.2",
+  "versions": {
+   "numpy": "2.5.5"
+  },
+  "env": {
+   "RUN_TAG": "agy164-2026-12-29"
+  }
+ }
+}

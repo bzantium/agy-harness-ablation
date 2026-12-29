@@ -1,0 +1,173 @@
+{
+ "exp": "X1",
+ "task": "tb_mvcc-lsm-compaction",
+ "arm": "api_full",
+ "rep": 1,
+ "pass": 1.0,
+ "score": 1.0,
+ "usd": 0.8341,
+ "calls": 10,
+ "wall_s": 310.0,
+ "harbor_wall_s": 717.5,
+ "rc": 0,
+ "run_cap_hit": false,
+ "run_id": "smoke-X1-tb_mvcc-lsm-compaction-api_full-r1-1798494608",
+ "agy_version": "1.6.4",
+ "events": {
+  "cutoff": 0,
+  "safety": 0,
+  "empty": 0,
+  "http_error": 0,
+  "other_finish": 0,
+  "rewrite_err": 0,
+  "recovery_turns_sent": 0,
+  "plain_resend_stripped": 0
+ },
+ "stream": {
+  "steps": 27,
+  "tools": {
+   "read_file": 18,
+   "run_command": 5,
+   "edit_file": 4
+  },
+  "subagent_calls": 0,
+  "status": "SUCCESS",
+  "usage": {
+   "input_tokens": 71636,
+   "output_tokens": 38353,
+   "thinking_tokens": 33954,
+   "cache_read_tokens": 292954,
+   "total_tokens": 109989
+  },
+  "first_step_input": 11608,
+  "errors": 0,
+  "error_texts": [],
+  "usd_eq": 0.8341
+ },
+ "proxy": {
+  "calls": 10,
+  "usd": 0.8341,
+  "finish": [
+   "STOP",
+   "STOP",
+   "STOP",
+   "STOP",
+   "STOP",
+   "STOP",
+   "STOP",
+   "STOP",
+   "STOP",
+   "STOP"
+  ],
+  "status": [
+   200,
+   200,
+   200,
+   200,
+   200,
+   200,
+   200,
+   200,
+   200,
+   200
+  ],
+  "applied": [],
+  "input_per_call": [
+   11608,
+   12881,
+   15133,
+   19079,
+   19421,
+   55802,
+   56160,
+   56695,
+   57018,
+   60793
+  ],
+  "thoughts_per_call": [
+   25,
+   28,
+   21,
+   29,
+   33600,
+   40,
+   92,
+   30,
+   55,
+   34
+  ],
+  "output_per_call": [
+   78,
+   217,
+   165,
+   54,
+   2595,
+   63,
+   290,
+   18,
+   169,
+   750
+  ],
+  "recovery_turns": 0,
+  "faults": [],
+  "events": {
+   "cutoff": 0,
+   "safety": 0,
+   "empty": 0,
+   "http_error": 0,
+   "other_finish": 0,
+   "rewrite_err": 0,
+   "recovery_turns_sent": 0,
+   "plain_resend_stripped": 0
+  },
+  "event_detail": []
+ },
+ "harbor": {
+  "job": "harbor-jobs/smoke-tb-2026-12-29/smoke-X1-tb_mvcc-lsm-compaction-api_full-r1-1798494608",
+  "trial": "mvcc-lsm-compaction__yBt3Ls8",
+  "task_checksum": "b0da784fca527f85cbb50913bd8a7ade26d74bfe81c9a6c2c64e2a1dcf35365b",
+  "exception": null,
+  "environment_setup": {
+   "started_at": "2026-12-28T21:50:09.628770Z",
+   "finished_at": "2026-12-28T21:50:15.301974Z"
+  },
+  "agent_setup": {
+   "started_at": "2026-12-28T21:50:15.302008Z",
+   "finished_at": "2026-12-28T21:50:16.254065Z"
+  },
+  "agent_execution": {
+   "started_at": "2026-12-28T21:50:16.254173Z",
+   "finished_at": "2026-12-28T21:55:26.415374Z"
+  },
+  "verifier": {
+   "started_at": "2026-12-28T21:55:41.727289Z",
+   "finished_at": "2026-12-28T22:02:00.154987Z"
+  }
+ },
+ "_run": {
+  "exp": "X1",
+  "task": "tb_mvcc-lsm-compaction",
+  "arm": "api_full",
+  "rep": 1,
+  "route": "api",
+  "effort": "high",
+  "hooks": null,
+  "ablation": {},
+  "settings": {
+   "modelProvider": "gemini"
+  },
+  "bench": "terminal-bench-4.1.0",
+  "harbor": "0.31.0",
+  "agent_timeout_s": 1800,
+  "run_cap_usd": 2.5,
+  "counted": false
+ },
+ "_meta": {
+  "git_sha": "27864c4",
+  "time": "2026-12-29T07:02:06+0900",
+  "platform": "Linux-x86_64",
+  "python": "3.15.2",
+  "versions": {},
+  "env": {}
+ }
+}

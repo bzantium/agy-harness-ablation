@@ -175,3 +175,11 @@
   plan-route probe (results/probe/x4: 10 KB output cut, 512K compaction; plan bucket 56 to 55%).
 - Round 2 design in plan.md; plan review P2: 7 gaps, all confirmed; X2 staged, X3 cut to a
   counterfactual curve, X5 non-inferiority, cap request 360 (440 with an optional 12K run).
+
+## Round 9: round 2 runs (2026-12-29)
+
+- X5 (plan route, SCB 10 x cp1-4, high x1, low x2): low non-inferior, diff -0.002 [-0.019, 0.011].
+- X1 SCB on the API lane, serial. The Terminal-Bench block (24 trials) runs 3 trials at a time on
+  the owner's request, each worker with its own proxy instance (port, ablation file, call log) so
+  attribution can't mix; spend guard sums every log. Wall time and latency of TB trials are
+  therefore not comparable to serial runs (not a headline metric).

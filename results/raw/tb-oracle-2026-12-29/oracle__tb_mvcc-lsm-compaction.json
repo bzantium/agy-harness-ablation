@@ -1,0 +1,33 @@
+{
+ "task": "tb_mvcc-lsm-compaction",
+ "agent": "oracle",
+ "reward": 1.0,
+ "exception": null,
+ "task_checksum": "b0da784fca527f85cbb50913bd8a7ade26d74bfe81c9a6c2c64e2a1dcf35365b",
+ "harbor_wall_s": 541.7,
+ "environment_setup": {
+  "started_at": "2026-12-28T21:21:21.894940Z",
+  "finished_at": "2026-12-28T21:23:06.232323Z"
+ },
+ "agent_execution": {
+  "started_at": "2026-12-28T21:23:06.232447Z",
+  "finished_at": "2026-12-28T21:23:16.086710Z"
+ },
+ "verifier": {
+  "started_at": "2026-12-28T21:23:31.282659Z",
+  "finished_at": "2026-12-28T21:30:17.667470Z"
+ },
+ "_run": {
+  "bench": "terminal-bench-4.1.0",
+  "harbor": "0.31.0",
+  "agent": "oracle"
+ },
+ "_meta": {
+  "git_sha": "27864c4",
+  "time": "2026-12-29T06:30:22+0900",
+  "platform": "Linux-x86_64",
+  "python": "3.15.2",
+  "versions": {},
+  "env": {}
+ }
+}

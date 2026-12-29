@@ -1,0 +1,506 @@
+{
+ "checkpoints": [
+  {
+   "cp": 1,
+   "passed": 35,
+   "failed": 2,
+   "total": 37,
+   "summary": "2 failed, 35 passed in 28.22s",
+   "rc": 0,
+   "wall_s": 318.3,
+   "run_id": "cnt-X1-mvvault-api_all_lean-cp1-r1-1798503661",
+   "agy_version": "1.6.4",
+   "stream": {
+    "steps": 10,
+    "tools": {
+     "run_command": 9,
+     "write_file": 1
+    },
+    "media_reads": 0,
+    "target_reads": 0,
+    "own_media_reads": 0,
+    "subagent_calls": 0,
+    "status": "SUCCESS",
+    "usage": {
+     "input_tokens": 50109,
+     "output_tokens": 37772,
+     "thinking_tokens": 25690,
+     "cache_read_tokens": 190203,
+     "total_tokens": 87881
+    },
+    "first_step_input": 5249,
+    "errors": 0,
+    "truncated_outputs": 0,
+    "compactions": 0,
+    "max_prompt_tokens": 44029,
+    "cmd_reads_target_pixels": 0,
+    "cmd_compares_in_code": 0,
+    "usd_eq": 0.7454,
+    "denied": 0,
+    "denied_media": 0,
+    "denied_screenshot": 0,
+    "denied_command": 0,
+    "hook_tools": [
+     "run_command",
+     "write_file"
+    ]
+   },
+   "proxy": {
+    "calls": 11,
+    "usd": 0.7454,
+    "finish": [
+     "STOP",
+     "STOP",
+     "STOP",
+     "STOP",
+     "STOP",
+     "STOP",
+     "STOP",
+     "STOP",
+     "STOP",
+     "STOP",
+     "STOP"
+    ],
+    "applied": [
+     "drop_tools",
+     "system",
+     "tool_desc_short"
+    ],
+    "input_per_call": [
+     5249,
+     5428,
+     5649,
+     11037,
+     13752,
+     16619,
+     24971,
+     34113,
+     36398,
+     43067,
+     44029
+    ],
+    "thoughts_per_call": [
+     16,
+     26,
+     5143,
+     2579,
+     2094,
+     8035,
+     4050,
+     2061,
+     949,
+     705,
+     32
+    ],
+    "recovery_turns": 0,
+    "faults": [],
+    "events": {
+     "gen_calls": 11,
+     "max_tokens": 0,
+     "safety": 0,
+     "empty": 0,
+     "upstream_error": 0,
+     "http_429": 0,
+     "http_503": 0,
+     "http_5xx_other": 0,
+     "recovery_turns_new": 0
+    }
+   },
+   "rules_files": []
+  },
+  {
+   "cp": 2,
+   "passed": 25,
+   "failed": 5,
+   "total": 30,
+   "summary": "5 failed, 25 passed in 7.87s",
+   "rc": 0,
+   "wall_s": 374.0,
+   "run_id": "cnt-X1-mvvault-api_all_lean-cp2-r1-1798504008",
+   "agy_version": "1.6.4",
+   "stream": {
+    "steps": 8,
+    "tools": {
+     "run_command": 5,
+     "read_file": 2,
+     "edit_file": 1
+    },
+    "media_reads": 0,
+    "target_reads": 0,
+    "own_media_reads": 0,
+    "subagent_calls": 0,
+    "status": "SUCCESS",
+    "usage": {
+     "input_tokens": 72279,
+     "output_tokens": 37536,
+     "thinking_tokens": 22361,
+     "cache_read_tokens": 197572,
+     "total_tokens": 109815
+    },
+    "first_step_input": 5503,
+    "errors": 0,
+    "truncated_outputs": 0,
+    "compactions": 0,
+    "max_prompt_tokens": 55174,
+    "cmd_reads_target_pixels": 0,
+    "cmd_compares_in_code": 0,
+    "usd_eq": 0.8095,
+    "denied": 0,
+    "denied_media": 0,
+    "denied_screenshot": 0,
+    "denied_command": 0,
+    "hook_tools": [
+     "edit_file",
+     "read_file",
+     "run_command"
+    ]
+   },
+   "proxy": {
+    "calls": 8,
+    "usd": 0.8095,
+    "finish": [
+     "STOP",
+     "STOP",
+     "STOP",
+     "STOP",
+     "STOP",
+     "STOP",
+     "STOP",
+     "STOP"
+    ],
+    "applied": [
+     "drop_tools",
+     "system",
+     "tool_desc_short"
+    ],
+    "input_per_call": [
+     5503,
+     5755,
+     10960,
+     38189,
+     45837,
+     53685,
+     54748,
+     55174
+    ],
+    "thoughts_per_call": [
+     32,
+     24,
+     20047,
+     135,
+     1131,
+     924,
+     40,
+     28
+    ],
+    "recovery_turns": 0,
+    "faults": [],
+    "events": {
+     "gen_calls": 8,
+     "max_tokens": 0,
+     "safety": 0,
+     "empty": 0,
+     "upstream_error": 0,
+     "http_429": 0,
+     "http_503": 0,
+     "http_5xx_other": 0,
+     "recovery_turns_new": 0
+    }
+   },
+   "rules_files": []
+  },
+  {
+   "cp": 3,
+   "passed": 46,
+   "failed": 2,
+   "total": 48,
+   "summary": "2 failed, 46 passed in 20.30s",
+   "rc": 0,
+   "wall_s": 421.9,
+   "run_id": "cnt-X1-mvvault-api_all_lean-cp3-r1-1798504390",
+   "agy_version": "1.6.4",
+   "stream": {
+    "steps": 13,
+    "tools": {
+     "run_command": 6,
+     "read_file": 1,
+     "update_steps": 4,
+     "edit_file": 2
+    },
+    "media_reads": 0,
+    "target_reads": 0,
+    "own_media_reads": 0,
+    "subagent_calls": 0,
+    "status": "SUCCESS",
+    "usage": {
+     "input_tokens": 96923,
+     "output_tokens": 55695,
+     "thinking_tokens": 33445,
+     "cache_read_tokens": 456014,
+     "total_tokens": 152618
+    },
+    "first_step_input": 5507,
+    "errors": 0,
+    "truncated_outputs": 0,
+    "compactions": 0,
+    "max_prompt_tokens": 68976,
+    "cmd_reads_target_pixels": 0,
+    "cmd_compares_in_code": 0,
+    "usd_eq": 1.1946,
+    "denied": 0,
+    "denied_media": 0,
+    "denied_screenshot": 0,
+    "denied_command": 0,
+    "hook_tools": [
+     "edit_file",
+     "read_file",
+     "run_command",
+     "update_steps"
+    ]
+   },
+   "proxy": {
+    "calls": 13,
+    "usd": 1.1946,
+    "finish": [
+     "STOP",
+     "STOP",
+     "STOP",
+     "STOP",
+     "STOP",
+     "STOP",
+     "STOP",
+     "STOP",
+     "STOP",
+     "STOP",
+     "STOP",
+     "STOP",
+     "STOP"
+    ],
+    "applied": [
+     "drop_tools",
+     "system",
+     "tool_desc_short"
+    ],
+    "input_per_call": [
+     5507,
+     5802,
+     13514,
+     13699,
+     39529,
+     49382,
+     51322,
+     51811,
+     52375,
+     63895,
+     68291,
+     68834,
+     68976
+    ],
+    "thoughts_per_call": [
+     75,
+     27,
+     73,
+     25718,
+     1979,
+     1828,
+     68,
+     229,
+     2605,
+     755,
+     40,
+     32,
+     16
+    ],
+    "recovery_turns": 0,
+    "faults": [],
+    "events": {
+     "gen_calls": 13,
+     "max_tokens": 0,
+     "safety": 0,
+     "empty": 0,
+     "upstream_error": 0,
+     "http_429": 0,
+     "http_503": 0,
+     "http_5xx_other": 0,
+     "recovery_turns_new": 0
+    }
+   },
+   "rules_files": []
+  },
+  {
+   "cp": 4,
+   "passed": 38,
+   "failed": 2,
+   "total": 40,
+   "summary": "2 failed, 38 passed in 35.20s",
+   "rc": 0,
+   "wall_s": 525.7,
+   "run_id": "cnt-X1-mvvault-api_all_lean-cp4-r1-1798504836",
+   "agy_version": "1.6.4",
+   "stream": {
+    "steps": 17,
+    "tools": {
+     "run_command": 13,
+     "read_file": 2,
+     "edit_file": 2
+    },
+    "media_reads": 0,
+    "target_reads": 0,
+    "own_media_reads": 0,
+    "subagent_calls": 0,
+    "status": "SUCCESS",
+    "usage": {
+     "input_tokens": 110280,
+     "output_tokens": 75720,
+     "thinking_tokens": 40819,
+     "cache_read_tokens": 842832,
+     "total_tokens": 186000
+    },
+    "first_step_input": 5141,
+    "errors": 0,
+    "truncated_outputs": 0,
+    "compactions": 0,
+    "max_prompt_tokens": 93982,
+    "cmd_reads_target_pixels": 0,
+    "cmd_compares_in_code": 0,
+    "usd_eq": 1.5931,
+    "denied": 0,
+    "denied_media": 0,
+    "denied_screenshot": 0,
+    "denied_command": 0,
+    "hook_tools": [
+     "edit_file",
+     "read_file",
+     "run_command"
+    ]
+   },
+   "proxy": {
+    "calls": 17,
+    "usd": 1.5931,
+    "finish": [
+     "STOP",
+     "STOP",
+     "STOP",
+     "STOP",
+     "STOP",
+     "STOP",
+     "STOP",
+     "STOP",
+     "STOP",
+     "STOP",
+     "STOP",
+     "STOP",
+     "STOP",
+     "STOP",
+     "STOP",
+     "STOP",
+     "STOP"
+    ],
+    "applied": [
+     "drop_tools",
+     "system",
+     "tool_desc_short"
+    ],
+    "input_per_call": [
+     5141,
+     5452,
+     18027,
+     18157,
+     19990,
+     20119,
+     44327,
+     45040,
+     70181,
+     73243,
+     85087,
+     87864,
+     89967,
+     90844,
+     92234,
+     93457,
+     93982
+    ],
+    "thoughts_per_call": [
+     41,
+     57,
+     37,
+     1420,
+     33,
+     23653,
+     183,
+     8100,
+     2970,
+     1412,
+     2363,
+     77,
+     164,
+     160,
+     81,
+     45,
+     23
+    ],
+    "recovery_turns": 0,
+    "faults": [],
+    "events": {
+     "gen_calls": 17,
+     "max_tokens": 0,
+     "safety": 0,
+     "empty": 0,
+     "upstream_error": 0,
+     "http_429": 0,
+     "http_503": 0,
+     "http_5xx_other": 0,
+     "recovery_turns_new": 0
+    }
+   },
+   "rules_files": []
+  }
+ ],
+ "score": 0.9219,
+ "agy_version": "1.6.4",
+ "_run": {
+  "exp": "X1",
+  "task": "mvvault",
+  "arm": "api_all_lean",
+  "rep": 1,
+  "route": "api",
+  "effort": "high",
+  "hooks": {
+   "deny_command_regex": "(?i)\\b(google-chrome|chromium|chrome|playwright|puppeteer|selenium|firefox|wkhtmlto\\w*)\\b|\\bpip3?\\s+install\\b|\\buv\\s+(pip|add|venv|tool)\\b|\\bpython3?\\s+-m\\s+(pip|venv)\\b"
+  },
+  "ablation": {
+   "system": {
+    "drop_sections": [
+     "artifacts",
+     "conversation_transcript",
+     "slash_commands",
+     "messaging",
+     "subagents",
+     "skills",
+     "cli_overrides"
+    ]
+   },
+   "tool_desc": "short",
+   "drop_tools": [
+    "swarm",
+    "invoke_subagent",
+    "define_subagent",
+    "manage_subagents",
+    "send_message",
+    "run_workflow"
+   ]
+  }
+ },
+ "_meta": {
+  "git_sha": "f317583",
+  "time": "2026-12-29T09:50:01+0900",
+  "platform": "Linux-x86_64",
+  "python": "3.15.2",
+  "versions": {
+   "numpy": "2.5.5"
+  },
+  "env": {
+   "RUN_TAG": "agy164-2026-12-29"
+  }
+ }
+}
