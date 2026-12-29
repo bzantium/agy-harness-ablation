@@ -429,6 +429,15 @@ def c1(dirs):
             au = st.mean(c["usd_eq"] for c in sub if c["arm"] == "api_full")
             rows.append([gname, r["n_tasks"], r["base"], r["arm"], r["diff"], f"[{r['lo']}, {r['hi']}]",
                          round(pu, 3), round(au, 3)])
+    # Round 2: X5 high (plan route) vs X1 full (API route) on the 10 F2 problems, checkpoints 1 to 4.
+    sub = [c for c in cells(dirs, {"X5", "X1"}) if c["kind"] == "scb" and
+           (c["exp"], c["arm"]) in (("X5", "plan_full"), ("X1", "api_full"))]
+    r = paired(sub, "api_full", "plan_full")
+    if r:
+        pu = st.mean(c["usd_eq"] for c in sub if c["arm"] == "plan_full")
+        au = st.mean(c["usd_eq"] for c in sub if c["arm"] == "api_full")
+        rows.append(["F2 round 2 (SCB, X5 high vs X1 full)", r["n_tasks"], r["base"], r["arm"], r["diff"],
+                     f"[{r['lo']}, {r['hi']}]", round(pu, 3), round(au, 3)])
     return ["tasks", "n_tasks", "plan_full_mean", "api_full_mean", "diff", "ci95", "plan_usd_eq_per_run", "api_usd_eq_per_run"], rows
 
 

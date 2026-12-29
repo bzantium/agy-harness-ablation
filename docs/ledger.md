@@ -43,3 +43,8 @@
 | P2-5 | plan | experiment | medium | repo | X5 cannot reach equivalence; no better branch | verified | non-inferiority rule with better branch; half-width 0.066 | done |
 | P2-6 | plan | scope | low | repo | X1 TB lean 6 x 2 | verified | 6 x 1 | done |
 | P2-7 | plan | scope | low | repo | X5 high arm near ceiling | verified | high 10 x 1 | done |
+| D3-1 | draft | text | high | repo | "two in five still ran out" wrong; 64% cut again after the recovery turn (80% after plain resend) | verified | "about two in three" with the plain-resend contrast | fixing |
+| D3-2 | draft | text | medium | body | title too broad: only the recovery turn was removed, pass gap mostly vigenere | verified | title names the part; X2 leads with ended normally 6/6 vs 0/6 | fixing |
+| D3-3 | draft | text | medium | repo | vigenere empty responses are API-side nulls (0 tokens, no finish), not model answers | verified | stated as API-side; content filter as labelled hypothesis | fixing |
+| D3-4 | draft | text | medium | body | subtitle says context management removed; it was counted only; 233 sessions is round 2 | verified | subtitle and README fixed; section folded to one sentence | fixing |
+| D3-5 | draft | text | low | repo | ten low gaps (D3 merged.json idx 2,4,5,6,7,9,10,11,13,14) | mixed | fixed in the same pass; round-2 C1 row added to summary.py | fixing |

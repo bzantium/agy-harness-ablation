@@ -209,3 +209,19 @@
   vigenere, mvcc, wal pass; cargo, html, session-window fail).
 - Fresh readers F2: three rounds on the rendered page (docs/reviews/F2); each remembered the
   promise; fixes to scope, terms and the method note.
+
+## Round 11: draft review D3 acted on (2026-12-29)
+
+- 15 gaps, all fixed. Title now names the part: "Gemini Needs the Recovery Turn, Not the
+  Manual". X2 leads with sessions ended normally (6/6 vs 0/6 on the two tasks where responses
+  failed in both arms; 5 of 6 full sessions recovered from a failure) and per-task passes; the
+  pass interval is stated as resampling runs within three fixed tasks, mostly one task.
+- Under the 8K cap, two in three next calls after the recovery turn were cut again (four in five
+  after a plain resend); the earlier "two in five" was wrong.
+- The vigenere empties are API-side nulls (no usage at all); the likely cause, a filter on the
+  request, is labelled a hypothesis (gemini-harness-bench E5 logged "blocked by content safety
+  filters" on this task); results.md X2 notes updated.
+- Context management moved to one sentence in the method note (counted, not removed; 8 of round
+  2's 233 sessions); subtitle and README no longer list it as removed.
+- summary.py c1: round 2 route-check row (X5 high vs X1 full, +0.003 [-0.001, 0.009]).
+- parts figure: units on the row labels, fewer score ticks; the lead-in names the bars and colour.

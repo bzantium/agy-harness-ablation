@@ -3,10 +3,11 @@
 Google's terminal agent, the Antigravity CLI (`agy` 1.6.4), taken apart one component at a time on
 `gemini-4-neon` over long coding sessions: the IDE sections of the system prompt, the tool
 descriptions and multi-agent tools, the loop's recovery turn after a failed response, the thinking
-level, context management, and (in a first-round pilot) the agent's view of its own renders.
+level, and (in a first-round chart pilot) the agent's view of its own renders. agy's context
+management was counted in every session but not removed: it never reached the 10% firing bar.
 Removing the prompt and tool bulk made no difference we could detect at this scale; stripping the
-recovery turn, so agy resends the identical request, ended every session in an error on the two
-Terminal-Bench tasks where responses failed. The story is in
+recovery turn, so agy resends the identical request, ended every session in an error on the two Terminal-Bench tasks where responses failed in both
+arms (6 of 6, against none of 6 with the full harness). The story is in
 [the blog post](https://bzantium.github.io/posts/agy-harness-ablation/). This is an experiment repo,
 not a library or a patched agy.
 

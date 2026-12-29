@@ -1,3 +1,4 @@
 tasks	n_tasks	plan_full_mean	api_full_mean	diff	ci95	plan_usd_eq_per_run	api_usd_eq_per_run
 charts	10	0.756	0.718	-0.038	[-0.175, 0.079]	1.189	1.112
 F2 (SCB)	4	0.862	0.864	0.002	[0.0, 0.007]	3.57	3.526
+F2 round 2 (SCB, X5 high vs X1 full)	10	0.926	0.93	0.003	[-0.001, 0.009]	4.658	4.594

@@ -119,6 +119,7 @@ into checkpoints 2 and 3; the recovery arm passed 35 to 39 at checkpoint 1 in th
 |---|---:|---:|---:|---:|---|---:|---:|
 | charts | 10 | 0.756 | 0.718 | -0.038 | [-0.175, 0.079] | 1.189 | 1.112 |
 | F2 (SCB) | 4 | 0.862 | 0.864 | 0.002 | [0.0, 0.007] | 3.57 | 3.526 |
+| F2 round 2 (SCB, X5 high vs X1 full) | 10 | 0.926 | 0.93 | 0.003 | [-0.001, 0.009] | 4.658 | 4.594 |
 <!-- /AUTO:c1 -->
 
 ## Harness parts, one row each (results/why_parts.tsv)
@@ -183,7 +184,18 @@ Per run (`results/why_x2_sessions.tsv`, from the raw cells): on interleaved-vige
 and two stripped runs got an empty response on the very first call; the full runs went on to pass,
 the stripped runs got four more empty responses to four identical requests and ended within five
 calls. On session-window-debug the stripped runs had runs of 4 or 5 cut-offs at 65,536 tokens; the
-longest run of failures in any full session was 2. Calls to the six multi-agent tools in X1, and
+longest run of failures in any full session was 2. The interleaved-vigenere "empty" responses (both arms) are HTTP 200 with no finish reason and no
+usage at all (0 prompt, 0 thinking, 0 output tokens; `input_per_call` 0 in the raw cells), so they
+look like requests refused before generation, not model answers. The same first request went
+through in full r1 and plain r2. On the plan route in gemini-harness-bench E5, one agy run of this
+task logged "A response attempt was blocked by content safety filters"; a filter on the request is
+the likely cause (hypothesis, not tested). For these, any change to the request was enough; the
+recovery turn's wording was not tested. In the stripped arm agy ended sessions at the fifth or
+sixth failure (its retry count is not reset by one successful call in between: session-window-debug
+plain r1). Of the 6 full sessions on the two tasks, 5 hit at least one failure and recovered.
+Terminal-Bench, X1 lean (one run per task, descriptive only): 3 of 6 passed (interleaved-vigenere,
+mvcc-lsm-compaction, wal-recovery-ordering), against 11 of 18 for X1 full, the same as agy's 11 of
+18 on the plan route in gemini-harness-bench E5. Calls to the six multi-agent tools in X1, and
 prompt tokens per session: `results/why_x1_tools.tsv` (0 calls in 1,143 tool calls over 58 full
 sessions; first SlopCodeBench call 13,119 vs 4,925 prompt tokens, about 24% fewer per session).
 

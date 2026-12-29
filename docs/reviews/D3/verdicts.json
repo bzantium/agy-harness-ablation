@@ -1,0 +1,78 @@
+{
+ "round": "D3",
+ "batches": [
+  {
+   "batch": "verify:text:1",
+   "idx": [
+    0,
+    1,
+    2,
+    3,
+    5
+   ]
+  },
+  {
+   "batch": "verify:text:2",
+   "idx": [
+    8
+   ]
+  },
+  {
+   "batch": "verify:scope:3",
+   "idx": [
+    12
+   ]
+  }
+ ],
+ "verdicts": [
+  {
+   "idx": 0,
+   "real": true,
+   "severity": "medium",
+   "where": "body",
+   "reason": "Confirmed in x2.tsv: per-task pass differences 1, 0.33, 0 (mean 0.444); vigenere 3/3 vs 0/3 has no variance, so the 0.333 lower bound is that one task, and the interval resamples runs within three fixed tasks. Only the recovery turn was removed (429/503 resends never ablated); in 890 X1 api_full calls it fired 8 times, all on Terminal-Bench. The 6/6 vs 0/6 'ended normally' contrast supports a scoped claim and the body (128-135) is scoped, so the headline is overbroad rather than unsupported: medium. Fix is the title and line 91."
+  },
+  {
+   "idx": 1,
+   "real": true,
+   "severity": "high",
+   "where": "repo",
+   "reason": "analysis/why.py next_call_finishes is the share of next calls not MAX_TOKENS; api_cap8k 0.36 (n=64), so 64% were cut again, about two in three, not 'two in five' (post line 157). Wrong number; one-sentence fix outside the headline."
+  },
+  {
+   "idx": 2,
+   "real": true,
+   "severity": "low",
+   "where": "body",
+   "reason": "x2.tsv cargo api_full cutoff:1 and post lines 117-119 say failures fired on three tasks, so 'the two tasks where responses failed' (line 33, 198) contradicts the body; line 128 has 'in both arms'. Not cherry-picked: cargo's stripped arm had no failures and both arms passed 0/3; '6 of 6' already implies 3 runs per task. Wording fix in a takeaway, low."
+  },
+  {
+   "idx": 3,
+   "real": true,
+   "severity": "medium",
+   "where": "repo",
+   "reason": "Raw proxy records confirm every vigenere empty (full r1 calls 27-28, full r2/r3 call 0, plain r1/r3 calls 0-4, plain r2 calls 31-35) is HTTP 200 with 0 input, 0 thinking, 0 output tokens and no finish reason: an API-side null, not a model answer. Lines 208-209 say more than the data. Caveat: full r1 got two empties in a row, so not every request change cleared one. Wording plus a results.md X2 note."
+  },
+  {
+   "idx": 5,
+   "real": true,
+   "severity": "low",
+   "where": "repo",
+   "reason": "why_x2_sessions.tsv: vigenere all 3 full sessions hit a failure (2, 1, 1), session-window 2 of 3 (2, 0, 1), so 5 of 6 full sessions hit one and all recovered, vs 6 of 6 stripped that errored. The missing number backs the contrast; one clause closes it."
+  },
+  {
+   "idx": 8,
+   "real": true,
+   "severity": "medium",
+   "where": "body",
+   "reason": "Confirmed. Subtitle (post line 3) and README line 6 list context management among the parts removed, but plan.md X4 (line 194) ablates only if a mechanism fires in >= 10% of sessions and the post (lines 178-181) says it stayed under that bar, so it was counted, not removed. x4_context.tsv round 2: X1 46+58, X2 9, X5 40+80 = 233 sessions, truncation 3+3+0+2+0 = 8, so '8 of the study's 230 or so sessions' is round 2 only; round 1 E1 plan_blind had output cut in 32 of 34. Subtitle is a headline sentence, so body; medium because the headline result does not depend on it."
+  },
+  {
+   "idx": 12,
+   "real": true,
+   "severity": "medium",
+   "where": "body",
+   "reason": "Confirmed. plan.md line 194: ablate only if a mechanism fires in >= 10% of sessions; x4_context.tsv round 2: compaction 0 everywhere, truncation 3+3+0+2+0 = 8 of 46+58+9+40+80 = 233 sessions, so context management was never removed, yet the subtitle (line 3) lists it as removed, a headline misstatement. '8 of the study's 230 or so sessions' (line 180) is round 2 only (round 1 E1 plan_blind 32 of 34, plan_feedback_blind 1 of 34). The brief has no context section and the point is already in the loop setup (lines 58-59) and takeaway (line 37). The section is about 60 words of about 3,000, so medium. Fix: drop it from the subtitle, fold the section into one sentence scoped to round 2's 233, keep the idle-machinery clause."
+  }
+ ]
+}

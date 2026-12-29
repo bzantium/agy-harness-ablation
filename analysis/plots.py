@@ -97,15 +97,15 @@ def output_cost(size="blog"):
 def parts(size="blog"):
     """One row per removed harness part: score change (left) and cost change (right), 95% CIs."""
     labels = {  # the four parts in the post (round 2 plus E1); E2, E3 and E7 are pilots in results.md
-        ("X1", "scb"): "lean prompt and tools (SlopCodeBench)",
-        ("X2", "tb"): "no recovery turn (Terminal-Bench)",
-        ("X5", "scb"): "thinking level low (SlopCodeBench)",
-        ("E1", "chart"): "no view of own renders (charts, round 1)",
+        ("X1", "scb"): "lean prompt and tools (SlopCodeBench, tests)",
+        ("X2", "tb"): "no recovery turn (Terminal-Bench, pass rate)",
+        ("X5", "scb"): "thinking level low (SlopCodeBench, tests)",
+        ("E1", "chart"): "no view of own renders (chart pilot, SSIM)",
     }
     got = {(r["exp"], r["tasks"]): r for r in tsv("why_parts")}
     rows = [got[k] for k in labels]
     t = pk.current()
-    fig, axes = pk.figure(size, height=3.4, title="", ncols=2, left=2.85, right=0.6, top=0.35,
+    fig, axes = pk.figure(size, height=3.4, title="", ncols=2, left=3.25, right=0.6, top=0.35,
                           bottom=0.85, wspace=0.32)  # fmt: skip
     n = len(rows)
     panels = [
@@ -119,6 +119,7 @@ def parts(size="blog"):
         lo = min(v[1] for v in vals); hi = max(v[2] for v in vals)
         pad = (hi - lo) * 0.12
         ax.set_xlim(min(lo, 0) - pad, max(hi, 0) + pad * 2.2)
+        ax.set_xticks([-0.6, -0.3, 0.0] if k == 0 else [-100, -50, 0, 50])
         ax.set_ylim(n - 0.5, -0.5)
         ax.set_yticks(range(n), [labels[(r["exp"], r["tasks"])] for r in rows] if k == 0 else [""] * n)
         ax.tick_params(axis="y", length=0, labelfontfamily=pk.SANS, labelcolor=t.ink, labelsize=pk.fs(10))
@@ -257,7 +258,7 @@ def _trim_top(folder, margin=24):
 
 if __name__ == "__main__":
     figs = [
-        (parts, "Removing each harness part, against the full harness: the lean prompt and tools change the SlopCodeBench score by +0.001 (CI -0.004 to +0.006) at 7% less cost; stripping the recovery turn lowers the Terminal-Bench pass share by 0.44 (CI -0.67 to -0.33) on the three tasks where it ran; thinking level low changes the SlopCodeBench score by -0.002 (CI -0.019 to +0.011) at 72% less cost; refusing its own renders changes chart SSIM by +0.01 at 11% more cost."),
+        (parts, "Removing each harness part, against the full harness: the lean prompt and tools change the SlopCodeBench score by +0.001 (CI -0.004 to +0.006) at 7% less cost; stripping the recovery turn lowers the Terminal-Bench pass rate by 0.44 (CI -0.67 to -0.33, three fixed tasks, mostly one) at 21% more cost (CI -2 to +49); thinking level low changes the SlopCodeBench score by -0.002 (CI -0.019 to +0.011) at 72% less cost; in a chart pilot, refusing its own renders changes SSIM by +0.01 at 11% more cost. Bars are 95% intervals; orange marks the row whose score interval excludes zero."),
         (x2_sessions, "On interleaved-vigenere and session-window-debug every run with the full harness ended normally and 4 of 6 passed; with the recovery turn stripped all 6 ended in an error and none passed. On cargo-flight-dispatch, where nothing failed in the stripped arm, no run passed in either arm."),
         (cap_curve, "Share of calls at agy's default cap whose thinking plus output would reach a smaller cap: on SlopCodeBench 11.5% at 8K, 4.4% at 16K, 1.9% at 32K and none at 65,536; on Terminal-Bench 14.6%, 8.5%, 3.8% and 1.2%."),
         (feedback_mix, "In every arm most of Gemini's checks read the target's pixels in code (about 18 a run with the full harness, 12 measuring the target alone and 6 comparing a render with it); refusing it a look at its own renders halves its looks at images, and hiding the target too raises the target reads to 27 a run."),
