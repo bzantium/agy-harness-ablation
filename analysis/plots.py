@@ -105,8 +105,8 @@ def parts(size="blog"):
     got = {(r["exp"], r["tasks"]): r for r in tsv("why_parts")}
     rows = [got[k] for k in labels]
     t = pk.current()
-    fig, axes = pk.figure(size, height=3.4, title="", ncols=2, left=3.25, right=0.6, top=0.35,
-                          bottom=0.85, wspace=0.32)  # fmt: skip
+    fig, axes = pk.figure(size, height=3.7, title="", ncols=2, left=3.25, right=0.6, top=0.35,
+                          bottom=1.15, wspace=0.32)  # fmt: skip
     n = len(rows)
     panels = [
         ("score change, removed minus full", "score_diff", "ci95", 1.0, "{:+.2f}"),
@@ -129,6 +129,15 @@ def parts(size="blog"):
             pk.range_dot(ax, i, a, mid, b, c)
             pk.value_label(ax, fmt.format(mid).replace("-0.00", "0.00").replace("+0.00", "0.00"), (b, i), 8, 0,
                            ha="left", va="center", size=9)  # fmt: skip
+    # The chart has no title or note (F15), so its encodings are named on it: dot, bar, colour.
+    from matplotlib.lines import Line2D
+    handles = [Line2D([], [], ls="", marker="o", ms=7, color=t.blue, label="change, removed minus full"),
+               Line2D([], [], lw=6, color=t.blue, alpha=0.35, solid_capstyle="round", label="95% interval"),
+               Line2D([], [], ls="", marker="o", ms=7, color=t.orange, label="score interval excludes 0")]
+    leg = fig.legend(handles=handles, loc="lower center", bbox_to_anchor=(0.6, -0.01), ncol=3, frameon=False,
+                     fontsize=pk.fs(9), handlelength=1.6, columnspacing=1.4)  # fmt: skip
+    for txt in leg.get_texts():
+        txt.set_color(t.ink2)
     return fig
 
 
@@ -159,7 +168,7 @@ def cutoff_next(size="blog"):
     rows = tsv("why_a4_next_call")
     t = pk.current()
     arms = [("api_cap8k", "recovery turn", t.blue), ("api_cap8k_plain", "plain resend", t.gray)]
-    fig, axes = pk.figure(size, height=3.3, title="", ncols=2, left=1.6, right=0.5, top=0.45, bottom=0.8,
+    fig, axes = pk.figure(size, height=3.6, title="", ncols=2, left=1.6, right=0.5, top=0.45, bottom=1.15,
                           wspace=0.3)  # fmt: skip
     for k, (ax, col, xlabel) in enumerate(zip(axes, ("next_call_thoughts", "next_call_output"),
                                               ("thinking tokens in the next call", "output tokens in the next call"))):
@@ -183,6 +192,13 @@ def cutoff_next(size="blog"):
                            ha="right" if left else "left", weight="bold", bbox=dict(fc=t.bg, ec="none", pad=1.5),
                            zorder=6)  # fmt: skip
         ax.set_xlim(-300, 8600)
+    from matplotlib.lines import Line2D  # encodings named on the chart (F15): dot and median tick
+    handles = [Line2D([], [], ls="", marker="o", ms=6, color=t.gray, alpha=0.7, label="one call after a cut-off"),
+               Line2D([], [], ls="", marker="|", ms=12, mew=2.4, color=t.ink, label="median")]
+    leg = fig.legend(handles=handles, loc="lower center", bbox_to_anchor=(0.55, -0.01), ncol=2, frameon=False,
+                     fontsize=pk.fs(9), columnspacing=1.6)  # fmt: skip
+    for txt in leg.get_texts():
+        txt.set_color(t.ink2)
     return fig
 
 
