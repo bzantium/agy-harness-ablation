@@ -291,6 +291,25 @@ def parts():
             "cost_change_pct", "cost_ci95"], rows
 
 
+def x3_counterfactual():
+    """Share of default-cap calls (thinking plus output) that a smaller output cap would have cut,
+    by task family, from every API-route run with no cap rewrite (E2, X1, X2 full arms)."""
+    caps = [8000, 12000, 16000, 32000, 65536]
+    fam = {}
+    for t in list(load("cnt-E2-")) + list(load("cnt-X1-")):
+        exp, task, arm, rep = arm_of(t["run"])
+        if arm not in ("api_full", "api_all_lean"):
+            continue
+        if task.startswith("f1_"):
+            continue  # chart calls: the timelines carry no thought counts for them
+        k = "Terminal-Bench" if task.startswith("tb_") else "SlopCodeBench"
+        fam.setdefault(k, []).extend((c["thoughts"] or 0) + (c["out"] or 0) for c in t["calls"] if c["finish"])
+    rows = []
+    for k, v in sorted(fam.items()):
+        rows.append([k, len(v), *[round(100 * sum(x >= cap for x in v) / len(v), 1) for cap in caps]])
+    return ["family", "calls", *[f"pct_at_or_over_{c}" for c in caps]], rows
+
+
 def write(name, header, rows):
     with open(os.path.join(ROOT, "results", f"why_{name}.tsv"), "w") as f:
         f.write("\t".join(header) + "\n")
@@ -311,6 +330,7 @@ def main():
     write("a2_input_per_run", ph, pr); write("a2_input_by_call", ch, cr)
     write("a3_pages", *a3()); write("a4_cutoffs", *a4()); write("a4_next_call", *a4_events())
     write("parts", *parts())
+    write("x3_counterfactual", *x3_counterfactual())
     print("wrote results/why_*.tsv")
 
 
