@@ -109,7 +109,7 @@ def parts(size="blog"):
                           bottom=1.15, wspace=0.32)  # fmt: skip
     n = len(rows)
     panels = [
-        ("score change, removed minus full", "score_diff", "ci95", 1.0, "{:+.2f}"),
+        ("score change, removed minus full", "score_diff", "ci95", 1.0, "{:+.3f}"),
         ("cost change per run (%)", "cost_change_pct", "cost_ci95", 1.0, "{:+.0f}%"),
     ]
     for k, (ax, (xlabel, col, cicol, _, fmt)) in enumerate(zip(axes, panels)):
@@ -118,22 +118,24 @@ def parts(size="blog"):
         vals = [(float(r[col]), *ci(r[cicol])) for r in rows]
         lo = min(v[1] for v in vals); hi = max(v[2] for v in vals)
         pad = (hi - lo) * 0.12
-        ax.set_xlim(min(lo, 0) - pad, max(hi, 0) + pad * 2.2)
+        ax.set_xlim(min(lo, 0) - pad, max(hi, 0) + pad * (3.6 if k == 0 else 2.2))
         ax.set_xticks([-0.6, -0.3, 0.0] if k == 0 else [-100, -50, 0, 50])
         ax.set_ylim(n - 0.5, -0.5)
         ax.set_yticks(range(n), [labels[(r["exp"], r["tasks"])] for r in rows] if k == 0 else [""] * n)
         ax.tick_params(axis="y", length=0, labelfontfamily=pk.SANS, labelcolor=t.ink, labelsize=pk.fs(10))
         for i, ((mid, a, b), r) in enumerate(zip(vals, rows)):
             sl, sh = ci(r["ci95"])
-            c = t.orange if (sl > 0 or sh < 0) else t.blue   # the score CI excludes 0
+            c = t.orange if (k == 0 and (sl > 0 or sh < 0)) else t.blue   # score panel only: the score CI excludes 0
             pk.range_dot(ax, i, a, mid, b, c)
-            pk.value_label(ax, fmt.format(mid).replace("-0.00", "0.00").replace("+0.00", "0.00"), (b, i), 8, 0,
-                           ha="left", va="center", size=9)  # fmt: skip
+            above = k == 0 and b < 0  # a score interval wholly below zero: label above its dot, clear of the zero line
+            pk.value_label(ax, fmt.format(mid).replace("-0.000", "0.000").replace("+0.000", "0.000"),
+                           (mid if above else b, i), 0 if above else 8, 11 if above else 0,
+                           ha="center" if above else "left", va="bottom" if above else "center", size=9)  # fmt: skip
     # The chart has no title or note (F15), so its encodings are named on it: dot, bar, colour.
     from matplotlib.lines import Line2D
     handles = [Line2D([], [], ls="", marker="o", ms=7, color=t.blue, label="change, removed minus full"),
                Line2D([], [], lw=6, color=t.blue, alpha=0.35, solid_capstyle="round", label="95% interval"),
-               Line2D([], [], ls="", marker="o", ms=7, color=t.orange, label="score interval excludes 0")]
+               Line2D([], [], ls="", marker="o", ms=7, color=t.orange, label="score interval excludes 0 (left panel)")]
     leg = fig.legend(handles=handles, loc="lower center", bbox_to_anchor=(0.6, -0.01), ncol=3, frameon=False,
                      fontsize=pk.fs(9), handlelength=1.6, columnspacing=1.4)  # fmt: skip
     for txt in leg.get_texts():
@@ -168,7 +170,7 @@ def cutoff_next(size="blog"):
     rows = tsv("why_a4_next_call")
     t = pk.current()
     arms = [("api_cap8k", "recovery turn", t.blue), ("api_cap8k_plain", "plain resend", t.gray)]
-    fig, axes = pk.figure(size, height=3.6, title="", ncols=2, left=1.6, right=0.5, top=0.45, bottom=1.15,
+    fig, axes = pk.figure(size, height=3.6, title="", ncols=2, left=1.6, right=1.45, top=0.45, bottom=1.15,
                           wspace=0.3)  # fmt: skip
     for k, (ax, col, xlabel) in enumerate(zip(axes, ("next_call_thoughts", "next_call_output"),
                                               ("thinking tokens in the next call", "output tokens in the next call"))):
@@ -192,6 +194,11 @@ def cutoff_next(size="blog"):
                            ha="right" if left else "left", weight="bold", bbox=dict(fc=t.bg, ec="none", pad=1.5),
                            zorder=6)  # fmt: skip
         ax.set_xlim(-300, 8600)
+        if k == 1:  # share of next calls cut again, per arm, at the right of each row
+            for i, (arm, _, c) in enumerate(arms):
+                fin = [int(r["next_call_finishes"]) for r in rows if r["arm"] == arm]
+                cut = 1 - sum(fin) / len(fin)
+                ax.text(8700, i, f"{cut:.0%} cut again", color=t.ink, fontsize=pk.fs(9.5), ha="left", va="center")
     from matplotlib.lines import Line2D  # encodings named on the chart (F15): dot and median tick
     handles = [Line2D([], [], ls="", marker="o", ms=6, color=t.gray, alpha=0.7, label="one call after a cut-off"),
                Line2D([], [], ls="", marker="|", ms=12, mew=2.4, color=t.ink, label="median")]
@@ -243,9 +250,9 @@ def cap_curve(size="blog"):
     t = pk.current()
     caps = [8000, 12000, 16000, 32000, 65536]
     fig, ax = pk.figure(size, height=3.2, title="", left=1.05, right=1.9, top=0.4, bottom=0.75)
-    pk.style_axes(ax, "calls the cap would cut", "output cap (thinking plus output tokens)",
+    pk.style_axes(ax, "calls the cap would cut", "output cap, thinking plus output tokens (log scale)",
                   yfmt=lambda v, _=None: f"{v:.0f}%")  # fmt: skip
-    for r, c in zip(sorted(rows, key=lambda r: r["family"]), (t.blue, t.orange)):
+    for r, c in zip(sorted(rows, key=lambda r: r["family"]), (t.blue, t.gray)):
         ys = [float(r[f"pct_at_or_over_{cap}"]) for cap in caps]
         pk.line(ax, caps, ys, c, r["family"], r["family"])
     ax.set_xscale("log")
@@ -276,7 +283,7 @@ if __name__ == "__main__":
     figs = [
         (parts, "Removing each harness part, against the full harness: the lean prompt and tools change the SlopCodeBench score by +0.001 (CI -0.004 to +0.006) at 7% less cost; stripping the recovery turn lowers the Terminal-Bench pass rate by 0.44 (CI -0.67 to -0.33, three fixed tasks, mostly one) at 21% more cost (CI -2 to +49); thinking level low changes the SlopCodeBench score by -0.002 (CI -0.019 to +0.011) at 72% less cost; in a chart pilot, refusing its own renders changes SSIM by +0.01 at 11% more cost. Bars are 95% intervals; orange marks the row whose score interval excludes zero."),
         (x2_sessions, "On interleaved-vigenere and session-window-debug every run with the full harness ended normally and 4 of 6 passed; with the recovery turn stripped all 6 ended in an error and none passed. On cargo-flight-dispatch, where nothing failed in the stripped arm, no run passed in either arm."),
-        (cap_curve, "Share of calls at agy's default cap whose thinking plus output would reach a smaller cap: on SlopCodeBench 11.5% at 8K, 4.4% at 16K, 1.9% at 32K and none at 65,536; on Terminal-Bench 14.6%, 8.5%, 3.8% and 1.2%."),
+        (cap_curve, "Share of calls at agy's default cap whose thinking plus output would reach a smaller cap: on SlopCodeBench 11.5% at 8K, 6.5% at 12K, 4.4% at 16K, 1.9% at 32K and none at 65,536; on Terminal-Bench 14.6%, 11.5%, 8.5%, 3.8% and 1.2%."),
         (feedback_mix, "In every arm most of Gemini's checks read the target's pixels in code (about 18 a run with the full harness, 12 measuring the target alone and 6 comparing a render with it); refusing it a look at its own renders halves its looks at images, and hiding the target too raises the target reads to 27 a run."),
         (output_cost, "Against the full harness, feedback-blind changes render SSIM by +0.01 (CI -0.02 to +0.04) at about 11% more cost; blind changes it by -0.09 (CI -0.28 to +0.02) at about a third more cost."),
         (prompt_by_call, "On the ten charts the lean rewrite starts each run at 3.7K prompt tokens instead of 11.9K, and the gap of about 8K stays fixed while the conversation grows, so by call 20 it is a small share of the prompt."),

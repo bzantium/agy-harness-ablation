@@ -13,7 +13,7 @@ not a library or a patched agy.
 
 ## Results at a glance
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="docs/figures/parts-dark.png"><img alt="Removing each harness part, against the full harness: the lean prompt and tools change the SlopCodeBench score by +0.001 (CI -0.004 to +0.006) at 7% less cost; stripping the recovery turn lowers the Terminal-Bench pass share by 0.44 (CI -0.67 to -0.33) on the three tasks where it ran; thinking level low changes the SlopCodeBench score by -0.002 (CI -0.019 to +0.011) at 72% less cost; refusing its own renders changes chart SSIM by +0.01 at 11% more cost." src="docs/figures/parts.png"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="docs/figures/parts-dark.png"><img alt="Removing each harness part, against the full harness: the lean prompt and tools change the SlopCodeBench score by +0.001 (CI -0.004 to +0.006) at 7% less cost; stripping the recovery turn lowers the Terminal-Bench pass share by 0.44 (CI -0.67 to -0.33) on the three tasks where it ran; thinking level low changes the SlopCodeBench score by -0.002 (CI -0.019 to +0.011) at 72% less cost; refusing its own renders changes chart SSIM by +0.011 at 11% more cost." src="docs/figures/parts.png"></picture>
 
 One row per removed part: change in score (left) and in cost per run (right), 95% bootstrap
 intervals, agy 1.6.4 on a WSL desktop (`results/why_parts.tsv`).
@@ -34,7 +34,11 @@ an error (0/6 against 6/6 ended normally). Decision rules were fixed before the 
 (`docs/plan.md`, "Round 2 design"). Round 1 (4 problems, charts, pages, an 8K-cap loop test E3)
 stays in [docs/results.md](docs/results.md) as pilots. Parts that need no request rewriting ran on
 agy's sign-in route; the rest went through a proxy that rewrites agy's real requests on the
-API-key route, each against its own full arm. Every number, with the run it came from, is in
+API-key route, each against its own full arm; the full harness scored within 0.003 on the two
+routes (CI -0.001 to +0.009, `results/c1.tsv`), so arms on either are comparable. Context
+management, counted not removed: history summarization never fired (the largest prompt was about
+190K tokens, under its 512K trigger) and command-output trimming fired in 8 of round 2's 233
+sessions, under the 10% bar. Every number, with the run it came from, is in
 [docs/results.md](docs/results.md); the "why" tables are `results/why_*.tsv` from
 `analysis/why.py`.
 
