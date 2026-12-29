@@ -51,7 +51,7 @@ WORKER = 0  # 0: the main proxy on :4100; k >= 1: worker k with its own proxy (c
 CLAIMS = os.path.join(ROOT, ".cache", "tb_claims")
 DOCKER_CONFIG = os.path.join(ROOT, ".cache", "docker")
 TAG = os.environ.get("RUN_TAG", "agy164-2026-12-29")
-EXP = "X1"
+EXP = os.environ.get("TB_EXP", "X1")  # X2 for the recovery-stripped arm
 TASKS = ["html-js-filter", "cargo-flight-dispatch", "wal-recovery-ordering", "session-window-debug",
          "interleaved-vigenere", "mvcc-lsm-compaction"]
 PRICE = {"in": 3.00, "cached": 0.15, "out": 15.00}  # USD per 1M tokens, list price (bench/run_exp.py)
