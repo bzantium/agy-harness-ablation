@@ -1,5 +1,5 @@
 """The counted experiments: which cells run, on which route, with which arm. Frozen at Gate A
-(docs/plan.md, round 2). bench/run_exp.py runs them.
+(archive/research-post/plan.md, round 2). bench/run_exp.py runs them.
 
 Every run, on both routes, gets the same base hook config (COMMON): the shell may not start a
 browser or install packages, so the only browser is the one headless Chrome the runner starts for
@@ -17,7 +17,7 @@ CHARTS = [t for t in F1_TASKS if t.startswith("f1_chart_")]
 PAGES = [t for t in F1_TASKS if t.startswith("f1_page_")]
 F2_PROBLEMS = ["l2m", "xjq", "mvvault", "database_migration"]  # seed 20261228: 2 Easy + 2 Medium
 F2_CHECKPOINTS = (1, 3)
-# Round 2 (docs/plan.md "Round 2 design"): the 4 problems above plus 6 more, checkpoints 1 to 4.
+# Round 2 (archive/research-post/plan.md "Round 2 design"): the 4 problems above plus 6 more, checkpoints 1 to 4.
 F2_R2 = F2_PROBLEMS + ["cfgpipe", "forge", "migrate_configs", "env_manager", "etl_pipeline", "recli"]
 F2_R2_CHECKPOINTS = (1, 4)
 

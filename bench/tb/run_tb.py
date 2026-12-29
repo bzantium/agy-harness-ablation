@@ -247,7 +247,7 @@ def stream_features(path):
 
 
 def proxy_features(calls):
-    """As run_exp.proxy_features, plus natural loop events per type (docs/plan.md X2)."""
+    """As run_exp.proxy_features, plus natural loop events per type (archive/research-post/plan.md X2)."""
     if not calls:
         return {}
     gen = [c for c in calls if "call_index" in c]

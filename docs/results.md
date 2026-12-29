@@ -138,7 +138,7 @@ Two counters of target measurement appear in the post, and they nest:
 the target's pixels; why_a1_feedback splits it into "measures target in code" (target alone, 12)
 and "compares render to target in code" (6). The 95%-before-the-first-draft share refers to the 12.
 
-## Round 2 (RUN_TAG agy164-2026-12-29; docs/plan.md "Round 2 design")
+## Round 2 (RUN_TAG agy164-2026-12-29; archive/research-post/plan.md "Round 2 design")
 
 F2 is 10 SlopCodeBench problems, checkpoints 1 to 4, one agy session per checkpoint. The grader
 passes every test of every checkpoint 1 to 4 on each problem's reference solution

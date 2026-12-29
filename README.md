@@ -31,7 +31,7 @@ to 4, one agy session per checkpoint in one workspace); Terminal-Bench 4.1.0 tas
 per run. X2 ran only on the tasks where the full arm had natural failed responses (a gate fixed
 before the runs): on interleaved-vigenere and session-window-debug every stripped session ended in
 an error (0/6 against 6/6 ended normally). Decision rules were fixed before the runs
-(`docs/plan.md`, "Round 2 design"). Round 1 (4 problems, charts, pages, an 8K-cap loop test E3)
+(`archive/research-post/plan.md`, "Round 2 design"). Round 1 (4 problems, charts, pages, an 8K-cap loop test E3)
 stays in [docs/results.md](docs/results.md) as pilots. Parts that need no request rewriting ran on
 agy's sign-in route; the rest went through a proxy that rewrites agy's real requests on the
 API-key route, each against its own full arm; the full harness scored within 0.003 on the two
@@ -70,6 +70,20 @@ python bench/tb/run_tb.py run --tasks <six tasks> --arms api_full --reps 1-3   #
 
 Arms are defined in `bench/experiments.py` and `bench/arms/`; the hook that refuses looks is
 `bench/hooks/ablate_hook.py`, the request rewriting is `bench/proxy/rewrite_proxy.py`.
+
+## What's here
+
+| post section | script | data |
+|---|---|---|
+| what agy sends, and how I took it apart (main figure) | `results/probe/summarize.py`, `anatomy.py`; `analysis/why.py` (`parts`), `analysis/plots.py` | `results/probe/*.tsv`, `results/why_parts.tsv` |
+| the manual and the tools | `analysis/summary.py` (`x1`, `e2`, `e2_tokens`), `analysis/why.py` (`a2`, `a2_x1`) | `results/raw/agy164-2026-12-29/X1__*.json`, `results/raw/agy164-2026-12-28/E2__*.json`, timelines |
+| the loop when a response fails | `analysis/summary.py` (`x2`, `x_events`, `e3`, `natural_cutoffs`), `analysis/why.py` (`x2_sessions`, `a4`, `x3_counterfactual`) | `X1__tb_*`, `X2__tb_*`, `E3__*.json`, timelines |
+| the thinking level | `analysis/summary.py` (`x5`, `e7`) | `X5__*.json`, `E7__*.json` |
+| the view of its own work (round 1 chart pilot) | `analysis/summary.py` (`e1`, `e1_probes`), `analysis/why.py` (`a1`) | `E1__*.json`, timelines |
+| method note (route check, context management) | `analysis/summary.py` (`c1`, `x4_context`) | E1, E2, E7, X1, X5 cells; `results/probe/x4/` |
+| Terminal-Bench runner | `bench/tb/run_tb.py`, `bench/tb/agent.py` | `bench/tb/README.md` |
+
+The research notes (brief, plan, ledger, reviews, journal) are in `archive/research-post/`.
 
 ## Known issues
 

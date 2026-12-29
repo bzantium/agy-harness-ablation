@@ -234,3 +234,10 @@
   experiment cap (docs/figures/cover/ai/ledger.jsonl). Candidates and contact sheet in
   docs/figures/cover/ai/; the 2K plates stay local (gitignored). Cover A stays in the post until the
   owner picks.
+
+## Trim (2026-12-29)
+
+- Terminal-Bench oracle check before round 2: the reference solution of each of the six tasks
+  scored reward 1.0 in our Harbor setup with host networking (results/raw/tb-oracle-2026-12-29,
+  deleted in the trim; no post number).
+- Deleted the smoke and excluded cells (docs/trim.md); research notes moved to archive/research-post/.
