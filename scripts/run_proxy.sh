@@ -3,7 +3,7 @@
 # ~/.zshrc into this process only; it is never written to a file, a log or an agent's env.
 set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
-[ -n "${GEMINI_API_KEY:-}" ] || eval "$(grep -E '^export GEMINI_API_KEY=' ~/.zshrc)"  # env first, else the shell rc
+[ -n "${GEMINI_API_KEY:-}" ] || eval "$(grep -hE '^export GEMINI_API_KEY=' ~/.secrets ~/.zshrc 2>/dev/null | head -1)"  # env first, else the owner's secrets file or shell rc
 export PROXY_LOCAL_KEY="${PROXY_LOCAL_KEY:-sk-local-agy}"
 mkdir -p "$ROOT/.cache/proxy"
 exec "$ROOT/.venv/bin/python" "$ROOT/bench/proxy/rewrite_proxy.py" >>"$ROOT/.cache/proxy/proxy.log" 2>&1
