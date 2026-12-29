@@ -26,16 +26,16 @@
 | E1-10 | experiments | scope | medium | body | E7 third repeat, xhigh | unverified | E7 at 2 repeats; xhigh parked | done |
 | E1-11 | experiments | scope | low | repo | inject_cut repo check | unverified | not run | done |
 | E1-12 | experiments | experiment | high | body | Page null is our own artifact: COMMON hook refused the first `which chromium ...` in every page run ("Starting a browser ... is disabled"), then no browser subagent call | verified (why_a3_pages.tsv, 16/16) | E1d rerun with a neutral refusal text asked of main (plan quota only); else a stated limit | closed: limitation (owner, 2026-12-29, rerun not approved) |
-| D1-1 | draft | code | high | body | "about 90% of cut calls thinking-only" wrong (a4 ignored output tokens); mechanism is budget moved from thinking to writing | verified | why.py a4 rewritten (58% vs 76% cut while thinking; next call writes output 59% vs 41%) | fixing |
-| D1-2 | draft | text | high | body | "checks in code, not by looking" contradicted (3.5 looks a run in full) | verified | reword with 3.5 and 22% | fixing |
-| D1-3 | draft | text | medium | body | "nothing I removed mattered" breaks owner condition (a) | verified | reword with inconclusive parts | fixing |
-| D1-4 | draft | text | medium | repo | thinking-level part lacks cap, repeats, unit | verified | one clause | fixing |
-| D1-5 | draft | scope | medium | body | pages in three places, approved as one line | verified | one sentence in the method note | fixing |
-| D1-6 | draft | text | low | repo | eleven low gaps (D1 merged.json idx 3,4,6-12,14,15) | unverified | fixed in the same pass | fixing |
-| D2-1 | draft | text | high | body | takeaways rest on SSIM alone; code-trace inconclusive not named | verified | both metrics named; code-trace intervals given as inconclusive | fixing |
-| D2-2 | draft | text | medium | body | takeaway 4 reads as the blind arm | verified | "refused every look at its own renders" | fixing |
-| D2-3 | draft | text | medium | repo | E3 gap is 3 of 8 early stalls carried forward; sessions not independent | verified | per-problem sentence; results.md line | fixing |
-| D2-4 | draft | text | low | repo | 13 low gaps (D2 merged.json) | mixed | fixed in the same pass; README cost and repeats fixed; plan rows closed | fixing |
+| D1-1 | draft | code | high | body | "about 90% of cut calls thinking-only" wrong (a4 ignored output tokens); mechanism is budget moved from thinking to writing | verified | why.py a4 rewritten (58% vs 76% cut while thinking; next call writes output 59% vs 41%) | done |
+| D1-2 | draft | text | high | body | "checks in code, not by looking" contradicted (3.5 looks a run in full) | verified | reword with 3.5 and 22% | done |
+| D1-3 | draft | text | medium | body | "nothing I removed mattered" breaks owner condition (a) | verified | reword with inconclusive parts | done |
+| D1-4 | draft | text | medium | repo | thinking-level part lacks cap, repeats, unit | verified | one clause | done |
+| D1-5 | draft | scope | medium | body | pages in three places, approved as one line | verified | one sentence in the method note | done |
+| D1-6 | draft | text | low | repo | eleven low gaps (D1 merged.json idx 3,4,6-12,14,15) | unverified | fixed in the same pass | done |
+| D2-1 | draft | text | high | body | takeaways rest on SSIM alone; code-trace inconclusive not named | verified | both metrics named; code-trace intervals given as inconclusive | done |
+| D2-2 | draft | text | medium | body | takeaway 4 reads as the blind arm | verified | "refused every look at its own renders" | done |
+| D2-3 | draft | text | medium | repo | E3 gap is 3 of 8 early stalls carried forward; sessions not independent | verified | per-problem sentence; results.md line | done |
+| D2-4 | draft | text | low | repo | 13 low gaps (D2 merged.json) | mixed | fixed in the same pass; README cost and repeats fixed; plan rows closed | done |
 | P2-1 | plan | experiment | high | repo | X2 rule unreachable; SAFETY count was Claude Code's | verified | count corrected; X2 staged behind an event gate | done |
 | P2-2 | plan | scope | high | repo | X2 plain arm feeds no sentence unless events | verified | gated | done |
 | P2-3 | plan | scope | high | repo | X3 16K and 32K below the 5% gate; budget upper bound over cap | verified | counterfactual curve; optional 12K; cap request recomputed | done |
@@ -43,8 +43,8 @@
 | P2-5 | plan | experiment | medium | repo | X5 cannot reach equivalence; no better branch | verified | non-inferiority rule with better branch; half-width 0.066 | done |
 | P2-6 | plan | scope | low | repo | X1 TB lean 6 x 2 | verified | 6 x 1 | done |
 | P2-7 | plan | scope | low | repo | X5 high arm near ceiling | verified | high 10 x 1 | done |
-| D3-1 | draft | text | high | repo | "two in five still ran out" wrong; 64% cut again after the recovery turn (80% after plain resend) | verified | "about two in three" with the plain-resend contrast | fixing |
-| D3-2 | draft | text | medium | body | title too broad: only the recovery turn was removed, pass gap mostly vigenere | verified | title names the part; X2 leads with ended normally 6/6 vs 0/6 | fixing |
-| D3-3 | draft | text | medium | repo | vigenere empty responses are API-side nulls (0 tokens, no finish), not model answers | verified | stated as API-side; content filter as labelled hypothesis | fixing |
-| D3-4 | draft | text | medium | body | subtitle says context management removed; it was counted only; 233 sessions is round 2 | verified | subtitle and README fixed; section folded to one sentence | fixing |
-| D3-5 | draft | text | low | repo | ten low gaps (D3 merged.json idx 2,4,5,6,7,9,10,11,13,14) | mixed | fixed in the same pass; round-2 C1 row added to summary.py | fixing |
+| D3-1 | draft | text | high | repo | "two in five still ran out" wrong; 64% cut again after the recovery turn (80% after plain resend) | verified | "about two in three" with the plain-resend contrast | done |
+| D3-2 | draft | text | medium | body | title too broad: only the recovery turn was removed, pass gap mostly vigenere | verified | title names the part; X2 leads with ended normally 6/6 vs 0/6 | done |
+| D3-3 | draft | text | medium | repo | vigenere empty responses are API-side nulls (0 tokens, no finish), not model answers | verified | stated as API-side; content filter as labelled hypothesis | done |
+| D3-4 | draft | text | medium | body | subtitle says context management removed; it was counted only; 233 sessions is round 2 | verified | subtitle and README fixed; section folded to one sentence | done |
+| D3-5 | draft | text | low | repo | ten low gaps (D3 merged.json idx 2,4,5,6,7,9,10,11,13,14) | mixed | fixed in the same pass; round-2 C1 row added to summary.py | done |
