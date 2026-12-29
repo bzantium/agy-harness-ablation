@@ -22,7 +22,7 @@ harness.OUT = OUT
 os.environ.setdefault("BENCH_PACKAGES", "pyyaml")
 F1PY = os.path.join(ROOT, ".cache", "f1-venv", "bin", "python")
 PLAN_FLOOR = float(os.environ.get("PLAN_FLOOR", "27"))   # hard stop is 25; keep one cell of margin
-API_STOP = float(os.environ.get("API_STOP", "350"))   # round 2 cap USD 360 (docs/plan.md), all counted tags
+API_STOP = float(os.environ.get("API_STOP", "350"))   # round 2 cap USD 360 (archive/research-post/plan.md), all counted tags
 PRICE = {"in": 3.00, "cached": 0.15, "out": 15.00}       # USD per 1M tokens, list price
 MEDIA = (".png", ".jpg", ".jpeg", ".gif", ".webp", ".bmp", ".pdf", ".mp4", ".mov", ".webm")
 TRUNC_MARKERS = ("The tool's output was truncated", "<truncated ")   # agy's run_command output cut (X4)
