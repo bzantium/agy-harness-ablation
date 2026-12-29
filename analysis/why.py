@@ -246,12 +246,14 @@ def a4_events():
     return ["arm", "run", "cut_call", "next_call_thoughts", "next_call_output", "next_call_finishes"], rows
 
 
-PARTS = [  # (part removed, exp, task filter, base arm, arm, score metric)
+PARTS = [  # (part removed, exp, task filter, base arm, arm, score metric); round 1 rows are the pilots
     ("prompt sections, tool text, multi-agent tools", "E2", "scb", "api_full", "api_all_lean", "score"),
     ("prompt sections, tool text, multi-agent tools", "E2", "chart", "api_full", "api_all_lean", "ssim"),
     ("recovery turn after a cut-off (8K cap)", "E3", "scb", "api_cap8k", "api_cap8k_plain", "score"),
     ("thinking level high to low", "E7", "scb", "plan_full", "plan_low", "score"),
     ("view of its own renders", "E1", "chart", "plan_full", "plan_feedback_blind", "ssim"),
+    ("prompt sections, tool text, multi-agent tools", "X1", "scb", "api_full", "api_all_lean", "score"),
+    ("thinking level high to low", "X5", "scb", "plan_full", "plan_low", "score"),
 ]
 
 
@@ -265,7 +267,8 @@ def parts():
     def per_task(exp, kind, arm, metric):
         by = collections.defaultdict(list)
         for c in cells:
-            k = "chart" if "chart" in c["task"] else "page" if "page" in c["task"] else "scb"
+            k = ("chart" if "chart" in c["task"] else "page" if "page" in c["task"]
+                 else "tb" if c["task"].startswith("tb_") else "scb")
             if c["exp"] == exp and k == kind and c["arm"] == arm and c[metric] not in ("", None):
                 by[c["task"]].append(float(c[metric]))
         return {t: st.median(v) for t, v in by.items()}, max((len(v) for v in by.values()), default=0)
@@ -287,8 +290,80 @@ def parts():
         c, clo, chi = boot([ua[t] - ub[t] for t in ts], 100 / base_cost)
         rows.append([part, exp, kind, metric, base, arm, len(ts), reps, d, f"[{lo}, {hi}]",
                      round(c), f"[{round(clo)}, {round(chi)}]"])
+    rows.append(x2_part(cells))
     return ["part_removed", "exp", "tasks", "metric", "base_arm", "arm", "n_tasks", "reps", "score_diff", "ci95",
             "cost_change_pct", "cost_ci95"], rows
+
+
+def x2_part(cells):
+    """X2 as a parts row: Terminal-Bench tasks where the stripped arm ran, run-level pass and cost,
+    recovery stripped (X2 api_plain) minus full (X1 api_full). Mean over tasks of the per-task mean
+    over runs; bootstrap resamples runs within each task and arm (clustered by run), as summary.x2."""
+    import random
+    by = collections.defaultdict(list)
+    for c in cells:
+        if (c["exp"], c["arm"]) in (("X1", "api_full"), ("X2", "api_plain")) and c["task"].startswith("tb_"):
+            by[(c["task"], c["arm"])].append((float(c["score"] or 0), float(c["usd_eq"] or 0)))
+    tasks = sorted({t for t, a in by if a == "api_plain"})
+
+    def stat(sample):
+        d = st.mean(st.mean(x[0] for x in sample[(t, "api_plain")]) - st.mean(x[0] for x in sample[(t, "api_full")]) for t in tasks)
+        base = st.mean(st.mean(x[1] for x in sample[(t, "api_full")]) for t in tasks)
+        c = st.mean(st.mean(x[1] for x in sample[(t, "api_plain")]) - st.mean(x[1] for x in sample[(t, "api_full")]) for t in tasks)
+        return d, 100 * c / base
+
+    rng = random.Random(20261228)
+    keys = [(t, a) for t in tasks for a in ("api_full", "api_plain")]
+    boots = [stat({k: [rng.choice(by[k]) for _ in by[k]] for k in keys}) for _ in range(4000)]
+    d, c = stat(by)
+    ds = sorted(b[0] for b in boots); cs = sorted(b[1] for b in boots)
+    reps = max(len(v) for v in by.values())
+    return ["recovery turn after a failed response (default cap)", "X2", "tb", "pass", "api_full", "api_plain", len(tasks),
+            reps, round(d, 3), f"[{round(ds[100], 3)}, {round(ds[3899], 3)}]", round(c), f"[{round(cs[100])}, {round(cs[3899])}]"]
+
+
+def x2_sessions():
+    """X2 per run: passed, whether the session ended normally, and the longest run of failed
+    responses in a row (cut-off or empty), from the raw cells, for the figure."""
+    rows = []
+    raw = os.path.join(ROOT, "results", "raw", "agy164-2026-12-29")
+    for p in sorted(glob.glob(os.path.join(raw, "X1__tb_*__api_full__r*.json")) + glob.glob(os.path.join(raw, "X2__tb_*.json"))):
+        j = json.load(open(p))
+        fails = sorted({e["i"] for e in (j.get("proxy") or {}).get("event_detail") or [] if e.get("kind") in ("cutoff", "empty", "safety")})
+        best = run = 0; prev = None
+        for i in fails:
+            run = run + 1 if prev is not None and i == prev + 1 else 1
+            best = max(best, run); prev = i
+        rows.append([j["task"], j["arm"], j["rep"], int(float(j["pass"]) > 0), int((j.get("stream") or {}).get("status") == "SUCCESS"),
+                     len(fails), best, j["calls"]])
+    tasks = {r[0] for r in rows if r[1] == "api_plain"}
+    rows = [r for r in rows if r[0] in tasks]
+    return ["task", "arm", "rep", "passed", "ended_normally", "failed_responses", "longest_failed_streak", "calls"], rows
+
+
+def a2_x1():
+    """Round 2 tool use (X1, both families): does the full harness ever call what all-lean lacks?"""
+    lean_lacks = {"send_message", "invoke_subagent", "define_subagent", "manage_subagents", "run_workflow", "swarm"}
+    rows = []
+    for arm in ("api_full", "api_all_lean"):
+        for fam in ("SlopCodeBench", "Terminal-Bench"):
+            c = collections.Counter(); n = 0; prompts = []
+            for t in load("cnt-X1-"):
+                if arm_of(t["run"])[2] != arm or ("-tb_" in t["run"]) != (fam == "Terminal-Bench"):
+                    continue
+                n += 1
+                c.update(e["tool"] for e in t["events"] if e["k"] == "tool")
+                pr = [prompt_tokens(e["usage"]) for e in t["events"] if e["k"] == "resp"]
+                if pr:
+                    prompts.append((pr[0], sum(pr)))
+            tot = sum(c.values())
+            rows.append([arm, fam, n, tot, sum(v for k, v in c.items() if k in lean_lacks),
+                         round(100 * c["run_command"] / tot, 1) if tot else 0,
+                         round(st.median(p[0] for p in prompts)) if prompts else "",
+                         round(st.mean(p[1] for p in prompts)) if prompts else "",
+                         " ".join(f"{k}:{v}" for k, v in c.most_common())])
+    return ["arm", "family", "sessions", "tool_calls", "calls_to_tools_lean_removes", "run_command_pct",
+            "first_call_prompt_tokens", "mean_prompt_tokens_per_session", "tool_mix"], rows
 
 
 def x3_counterfactual():
@@ -330,6 +405,8 @@ def main():
     write("a2_input_per_run", ph, pr); write("a2_input_by_call", ch, cr)
     write("a3_pages", *a3()); write("a4_cutoffs", *a4()); write("a4_next_call", *a4_events())
     write("parts", *parts())
+    write("x1_tools", *a2_x1())
+    write("x2_sessions", *x2_sessions())
     write("x3_counterfactual", *x3_counterfactual())
     print("wrote results/why_*.tsv")
 

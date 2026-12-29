@@ -96,17 +96,17 @@ def output_cost(size="blog"):
 
 def parts(size="blog"):
     """One row per removed harness part: score change (left) and cost change (right), 95% CIs."""
-    rows = tsv("why_parts")
-    t = pk.current()
-    labels = {
-        ("E2", "scb"): "lean prompt and tools (coding)",
-        ("E2", "chart"): "lean prompt and tools (charts)",
-        ("E3", "scb"): "no recovery turn, 8K cap (coding)",
-        ("E7", "scb"): "thinking level low (coding)",
-        ("E1", "chart"): "no view of own renders (charts)",
+    labels = {  # the four parts in the post (round 2 plus E1); E2, E3 and E7 are pilots in results.md
+        ("X1", "scb"): "lean prompt and tools (SlopCodeBench)",
+        ("X2", "tb"): "no recovery turn (Terminal-Bench)",
+        ("X5", "scb"): "thinking level low (SlopCodeBench)",
+        ("E1", "chart"): "no view of own renders (charts, round 1)",
     }
-    fig, axes = pk.figure(size, height=3.9, title="", ncols=2, left=2.75, right=0.6, top=0.35,
-                          bottom=0.85, wspace=0.14)  # fmt: skip
+    got = {(r["exp"], r["tasks"]): r for r in tsv("why_parts")}
+    rows = [got[k] for k in labels]
+    t = pk.current()
+    fig, axes = pk.figure(size, height=3.4, title="", ncols=2, left=2.85, right=0.6, top=0.35,
+                          bottom=0.85, wspace=0.32)  # fmt: skip
     n = len(rows)
     panels = [
         ("score change, removed minus full", "score_diff", "ci95", 1.0, "{:+.2f}"),
@@ -185,6 +185,59 @@ def cutoff_next(size="blog"):
     return fig
 
 
+def x2_sessions(size="blog"):
+    """X2: every Terminal-Bench run on the three tasks where the stripped arm ran, full harness vs
+    recovery turn stripped. Filled dot: the run passed; orange: the session ended in an error."""
+    from matplotlib.lines import Line2D
+    rows = tsv("why_x2_sessions")
+    t = pk.current()
+    tasks = [("tb_interleaved-vigenere", "interleaved-vigenere"), ("tb_session-window-debug", "session-window-debug"),
+             ("tb_cargo-flight-dispatch", "cargo-flight-dispatch")]
+    arms = [("api_full", "full harness"), ("api_plain", "recovery turn stripped")]
+    fig, ax = pk.figure(size, height=2.9, title="", left=2.1, right=0.4, top=0.75, bottom=0.35)
+    pk.bare_axes(ax)
+    ax.set_ylim(len(tasks) - 0.5, -0.5)
+    ax.set_xlim(-0.6, 7.6)
+    ax.set_xticks([])
+    ax.set_yticks(range(len(tasks)), [lab for _, lab in tasks], color=t.ink, fontsize=pk.fs(10))
+    ax.tick_params(axis="y", length=0)
+    for g, (arm, lab) in enumerate(arms):
+        x0 = g * 4.5
+        ax.text(x0 + 1, -0.75, lab, ha="center", va="bottom", color=t.ink2, fontsize=pk.fs(9.5))
+        for i, (task, _) in enumerate(tasks):
+            rs = sorted((r for r in rows if r["task"] == task and r["arm"] == arm), key=lambda r: int(r["rep"]))
+            for k, r in enumerate(rs):
+                c = t.blue if r["ended_normally"] == "1" else t.orange
+                filled = r["passed"] == "1"
+                ax.scatter([x0 + k], [i], s=170, color=c if filled else t.bg, edgecolor=c, lw=2.2, zorder=3)
+    handles = [Line2D([], [], ls="", marker="o", ms=9, mfc=t.blue, mec=t.blue, label="passed"),
+               Line2D([], [], ls="", marker="o", ms=9, mfc=t.bg, mec=t.blue, mew=2, label="failed, session ended normally"),
+               Line2D([], [], ls="", marker="o", ms=9, mfc=t.bg, mec=t.orange, mew=2, label="session ended in an error")]
+    leg = ax.legend(handles=handles, loc="upper center", bbox_to_anchor=(0.42, -0.02), ncol=3, frameon=False,
+                    fontsize=pk.fs(9), handletextpad=0.3, columnspacing=1.2)  # fmt: skip
+    for txt in leg.get_texts():
+        txt.set_color(t.ink2)
+    return fig
+
+
+def cap_curve(size="blog"):
+    """X3: share of default-cap calls whose thinking plus output reached each smaller cap."""
+    rows = tsv("why_x3_counterfactual")
+    t = pk.current()
+    caps = [8000, 12000, 16000, 32000, 65536]
+    fig, ax = pk.figure(size, height=3.2, title="", left=1.05, right=1.9, top=0.4, bottom=0.75)
+    pk.style_axes(ax, "calls the cap would cut", "output cap (thinking plus output tokens)",
+                  yfmt=lambda v, _=None: f"{v:.0f}%")  # fmt: skip
+    for r, c in zip(sorted(rows, key=lambda r: r["family"]), (t.blue, t.orange)):
+        ys = [float(r[f"pct_at_or_over_{cap}"]) for cap in caps]
+        pk.line(ax, caps, ys, c, r["family"], r["family"])
+    ax.set_xscale("log")
+    ax.set_xticks(caps, ["8K", "12K", "16K", "32K", "65,536\n(agy default)"])
+    ax.minorticks_off()
+    ax.set_ylim(0, None)
+    return fig
+
+
 def _trim_top(folder, margin=24):
     """Figures carry no title or source line (owner's rule): crop the empty bands plotkit leaves."""
     from PIL import Image, ImageChops
@@ -204,7 +257,9 @@ def _trim_top(folder, margin=24):
 
 if __name__ == "__main__":
     figs = [
-        (parts, "Removing each harness part, against the full harness: the lean prompt and tools change scores by 0.00 (coding) and -0.004 (charts) at 9 to 11% less cost; dropping the recovery turn under an 8K cap lowers the coding score by 0.28 (CI -0.54 to -0.01) at 18% more cost; thinking level low changes it by +0.05 (CI -0.02 to +0.13) at 77% less cost; refusing its own renders changes chart SSIM by +0.01 at 11% more cost."),
+        (parts, "Removing each harness part, against the full harness: the lean prompt and tools change the SlopCodeBench score by +0.001 (CI -0.004 to +0.006) at 7% less cost; stripping the recovery turn lowers the Terminal-Bench pass share by 0.44 (CI -0.67 to -0.33) on the three tasks where it ran; thinking level low changes the SlopCodeBench score by -0.002 (CI -0.019 to +0.011) at 72% less cost; refusing its own renders changes chart SSIM by +0.01 at 11% more cost."),
+        (x2_sessions, "On interleaved-vigenere and session-window-debug every run with the full harness ended normally and 4 of 6 passed; with the recovery turn stripped all 6 ended in an error and none passed. On cargo-flight-dispatch, where nothing failed in the stripped arm, no run passed in either arm."),
+        (cap_curve, "Share of calls at agy's default cap whose thinking plus output would reach a smaller cap: on SlopCodeBench 11.5% at 8K, 4.4% at 16K, 1.9% at 32K and none at 65,536; on Terminal-Bench 14.6%, 8.5%, 3.8% and 1.2%."),
         (feedback_mix, "In every arm most of Gemini's checks read the target's pixels in code (about 18 a run with the full harness, 12 measuring the target alone and 6 comparing a render with it); refusing it a look at its own renders halves its looks at images, and hiding the target too raises the target reads to 27 a run."),
         (output_cost, "Against the full harness, feedback-blind changes render SSIM by +0.01 (CI -0.02 to +0.04) at about 11% more cost; blind changes it by -0.09 (CI -0.28 to +0.02) at about a third more cost."),
         (prompt_by_call, "On the ten charts the lean rewrite starts each run at 3.7K prompt tokens instead of 11.9K, and the gap of about 8K stays fixed while the conversation grows, so by call 20 it is a small share of the prompt."),

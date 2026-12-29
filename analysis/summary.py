@@ -358,6 +358,17 @@ def x5(dirs):
 EVENT_KEYS = ["max_tokens", "safety", "empty", "upstream_error", "http_429", "http_503", "http_5xx_other"]
 
 
+def _tb_events(c):
+    """A cell's events under the x_events keys. Terminal-Bench cells (bench/tb/run_tb.py) count
+    their own: cutoff, empty, safety, http_error, recovery_turns_sent, and no gen_calls."""
+    e = c["events"] or {}
+    if c["kind"] != "tb":
+        return e
+    return {"gen_calls": c["calls"], "max_tokens": e.get("cutoff", 0), "safety": e.get("safety", 0),
+            "empty": e.get("empty", 0), "http_5xx_other": e.get("http_error", 0),
+            "recovery_turns_new": e.get("recovery_turns_sent", 0)}
+
+
 def x_events(dirs):
     """Natural events per 100 model calls on the API route (agy's default output cap), by arm and
     task, plus an all-tasks row per arm. Injected faults (E4) and capped arms (E3) are left out."""
@@ -370,7 +381,7 @@ def x_events(dirs):
         sub = [c for c in cs if c["exp"] == e and c["arm"] == arm]
         for task in sorted({c["task"] for c in sub}) + ["all"]:
             g = [c for c in sub if task in ("all", c["task"])]
-            ev = _sum_events(c["events"] for c in g)
+            ev = _sum_events(_tb_events(c) for c in g)
             n = ev.get("gen_calls", 0)
             if not n:
                 continue

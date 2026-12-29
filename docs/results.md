@@ -123,7 +123,10 @@ into checkpoints 2 and 3; the recovery arm passed 35 to 39 at checkpoint 1 in th
 
 ## Harness parts, one row each (results/why_parts.tsv)
 
-Written by `analysis/why.py` (not an AUTO block). One row per removed part: `score_diff` and its
+Written by `analysis/why.py` (not an AUTO block). The post's figure uses the X1, X2, X5 and E1
+rows; E2, E3 and E7 are the round 1 pilots of the same parts. The X2 row is run level (pass, 0 or
+1), stripped minus full, mean over the three tasks of the per-task mean, bootstrap over runs within
+task and arm. Other rows: `score_diff` and its
 `ci95` are the same paired differences as the tables above. `cost_change_pct` is paired too: per
 task, the median `usd_eq` over repeats in the arm minus the same in the base arm, mean over tasks,
 divided by the base arm's mean cost per task; `cost_ci95` bootstraps that ratio over tasks (4,000
@@ -155,6 +158,34 @@ passes every test of every checkpoint 1 to 4 on each problem's reference solutio
 |---|---|---|---|---:|---:|---:|---:|---:|---|---:|---|---:|---|
 | F2 (SCB) | score | plan_full | plan_low | 10 | 2 | 0.926 | 0.924 | -0.002 | [-0.019, 0.011] | 0.015 |  | 0.003 | non-inferior |
 <!-- /AUTO:x5 -->
+
+### X2. The recovery turn after a failed response, in real use (Terminal-Bench, API route, default cap)
+
+Staged (plan.md, "after plan review P2"): the stripped arm (api_plain: agy's recovery turn removed
+in the proxy, so agy resends the identical request; agy still discards, counts retries and gives
+up as usual) ran only on the tasks where X1's full arm had natural failed responses. Run level;
+the bootstrap resamples runs within task and arm.
+
+<!-- AUTO:x2 -->
+| task | arm | runs | passed | ended_normally | natural_events | usd |
+|---|---|---:|---:|---|---|---|
+| tb_cargo-flight-dispatch | api_full | 3 | 0.0 | 3 | cutoff:1 empty:0 http_error:0 safety:0 | 8.1 |
+| tb_cargo-flight-dispatch | api_plain | 3 | 0.0 | 3 | cutoff:0 empty:0 http_error:0 safety:0 | 8.4 |
+| tb_interleaved-vigenere | api_full | 3 | 3.0 | 3 | cutoff:0 empty:4 http_error:0 safety:0 | 5.98 |
+| tb_interleaved-vigenere | api_plain | 3 | 0.0 | 0 | cutoff:0 empty:15 http_error:0 safety:0 | 2.23 |
+| tb_session-window-debug | api_full | 3 | 1.0 | 3 | cutoff:3 empty:0 http_error:0 safety:0 | 7.83 |
+| tb_session-window-debug | api_plain | 3 | 0.0 | 0 | cutoff:14 empty:2 http_error:0 safety:0 | 15.86 |
+| all (pass) | full minus plain | 18 | 0.444 |  | [0.333, 0.667] |  |
+| all (session ended normally) | full minus plain | 18 | 0.667 |  | [0.667, 0.667] |  |
+<!-- /AUTO:x2 -->
+
+Per run (`results/why_x2_sessions.tsv`, from the raw cells): on interleaved-vigenere two full runs
+and two stripped runs got an empty response on the very first call; the full runs went on to pass,
+the stripped runs got four more empty responses to four identical requests and ended within five
+calls. On session-window-debug the stripped runs had runs of 4 or 5 cut-offs at 65,536 tokens; the
+longest run of failures in any full session was 2. Calls to the six multi-agent tools in X1, and
+prompt tokens per session: `results/why_x1_tools.tsv` (0 calls in 1,143 tool calls over 58 full
+sessions; first SlopCodeBench call 13,119 vs 4,925 prompt tokens, about 24% fewer per session).
 
 ### Natural events per 100 calls (API route, default output cap)
 
@@ -204,8 +235,14 @@ connection error the proxy returned to agy as a 503. Round 1's E2 rows are the b
 | X1 | api_all_lean | migrate_configs | 1 | 49 | 0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 |
 | X1 | api_all_lean | mvvault | 1 | 49 | 0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 |
 | X1 | api_all_lean | recli | 1 | 94 | 0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 |
+| X1 | api_all_lean | tb_cargo-flight-dispatch | 1 | 13 | 0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 |
+| X1 | api_all_lean | tb_html-js-filter | 1 | 19 | 0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 |
+| X1 | api_all_lean | tb_interleaved-vigenere | 1 | 36 | 0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 |
+| X1 | api_all_lean | tb_mvcc-lsm-compaction | 1 | 12 | 0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 |
+| X1 | api_all_lean | tb_session-window-debug | 1 | 10 | 1 | 10.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 10.0 | 10.0 |
+| X1 | api_all_lean | tb_wal-recovery-ordering | 1 | 9 | 0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 |
 | X1 | api_all_lean | xjq | 1 | 77 | 0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 |
-| X1 | api_all_lean | all | 16 | 523 | 0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 |
+| X1 | api_all_lean | all | 16 | 622 | 1 | 0.16 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.16 | 0.16 |
 | X1 | api_full | cfgpipe | 1 | 40 | 0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 |
 | X1 | api_full | database_migration | 1 | 76 | 0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 |
 | X1 | api_full | env_manager | 1 | 38 | 0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 |
@@ -215,8 +252,18 @@ connection error the proxy returned to agy as a 503. Round 1's E2 rows are the b
 | X1 | api_full | migrate_configs | 1 | 60 | 0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 |
 | X1 | api_full | mvvault | 1 | 48 | 0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 |
 | X1 | api_full | recli | 1 | 96 | 0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 |
+| X1 | api_full | tb_cargo-flight-dispatch | 3 | 46 | 1 | 2.17 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 2.17 | 2.17 |
+| X1 | api_full | tb_html-js-filter | 3 | 87 | 0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 |
+| X1 | api_full | tb_interleaved-vigenere | 3 | 102 | 4 | 0.0 | 0.0 | 3.92 | 0.0 | 0.0 | 0.0 | 0.0 | 3.92 | 3.92 |
+| X1 | api_full | tb_mvcc-lsm-compaction | 3 | 32 | 0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 |
+| X1 | api_full | tb_session-window-debug | 3 | 33 | 3 | 9.09 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 9.09 | 9.09 |
+| X1 | api_full | tb_wal-recovery-ordering | 3 | 31 | 0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 |
 | X1 | api_full | xjq | 1 | 99 | 0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 |
-| X1 | api_full | all | 28 | 559 | 4 | 0.0 | 0.0 | 0.72 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.72 |
+| X1 | api_full | all | 28 | 890 | 8 | 0.45 | 0.0 | 0.45 | 0.0 | 0.0 | 0.0 | 0.0 | 0.9 | 0.9 |
+| X2 | api_plain | tb_cargo-flight-dispatch | 3 | 51 | 0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 |
+| X2 | api_plain | tb_interleaved-vigenere | 3 | 46 | 15 | 0.0 | 0.0 | 32.61 | 0.0 | 0.0 | 0.0 | 0.0 | 26.09 | 32.61 |
+| X2 | api_plain | tb_session-window-debug | 3 | 25 | 16 | 56.0 | 0.0 | 8.0 | 0.0 | 0.0 | 0.0 | 0.0 | 52.0 | 64.0 |
+| X2 | api_plain | all | 9 | 122 | 31 | 11.48 | 0.0 | 13.93 | 0.0 | 0.0 | 0.0 | 0.0 | 20.49 | 25.41 |
 <!-- /AUTO:x_events -->
 
 ### X4. agy's context management in every session

@@ -4,3 +4,6 @@ prompt sections, tool text, multi-agent tools	E2	chart	ssim	api_full	api_all_lea
 recovery turn after a cut-off (8K cap)	E3	scb	score	api_cap8k	api_cap8k_plain	4	2	-0.275	[-0.541, -0.009]	18	[10, 27]
 thinking level high to low	E7	scb	score	plan_full	plan_low	4	2	0.053	[-0.021, 0.126]	-77	[-87, -68]
 view of its own renders	E1	chart	ssim	plan_full	plan_feedback_blind	10	3	0.011	[-0.019, 0.042]	11	[2, 18]
+prompt sections, tool text, multi-agent tools	X1	scb	score	api_full	api_all_lean	10	1	0.001	[-0.004, 0.006]	-7	[-12, -1]
+thinking level high to low	X5	scb	score	plan_full	plan_low	10	2	-0.002	[-0.019, 0.011]	-72	[-87, -57]
+recovery turn after a failed response (default cap)	X2	tb	pass	api_full	api_plain	3	3	-0.444	[-0.667, -0.333]	21	[-2, 49]

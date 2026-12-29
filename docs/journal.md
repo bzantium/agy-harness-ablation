@@ -191,3 +191,21 @@
   attempts in a row (0/6 vs 6/6 ended normally). Run-level pass difference over the three tasks
   +0.444 [0.333, 0.667]. X4: no compaction, 10 KB cut in 4% of sessions, so no ablation.
   API spend USD 301.46 (stop 350); the optional 12K run (about 70) no longer fits.
+
+## Round 10: post rebuilt around round 2 (2026-12-29)
+
+- Post rewritten part by part on the round 2 runs (X1, X2, X5, X4; E1 as one paragraph; E3 kept as
+  the tight-budget case; X3 curve added). New title "Taking Apart Google's Agent Harness: Gemini
+  Needs the Loop, Not the Manual".
+- analysis/why.py: parts rows for X1, X5 and X2 (run level, bootstrap over runs within task and
+  arm); TB tasks are their own kind in parts (they had been pooled with SCB); new
+  why_x1_tools.tsv (0 multi-agent calls in 1,143 tool calls over 58 full X1 sessions) and
+  why_x2_sessions.tsv (per run: passed, ended normally, longest run of failures).
+- analysis/summary.py: x_events now counts Terminal-Bench cells (their event keys differ and they
+  carry no gen_calls, so TB rows were missing and the X1 full "all" row mixed TB events with SCB
+  calls). X2 AUTO block added to results.md.
+- Figures: parts (X1, X2, X5, E1), x2_sessions, cap_curve; cutoff_next kept.
+- Correction to the round 2 summary: X1 Terminal-Bench lean passed 3 of 6, not 4 of 6 (cells:
+  vigenere, mvcc, wal pass; cargo, html, session-window fail).
+- Fresh readers F2: three rounds on the rendered page (docs/reviews/F2); each remembered the
+  promise; fixes to scope, terms and the method note.

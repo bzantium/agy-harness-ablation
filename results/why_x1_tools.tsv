@@ -1,0 +1,5 @@
+arm	family	sessions	tool_calls	calls_to_tools_lean_removes	run_command_pct	first_call_prompt_tokens	mean_prompt_tokens_per_session	tool_mix
+api_full	SlopCodeBench	40	608	0	54.4	13119	788810	run_command:331 read_file:113 edit_file:80 write_file:42 update_steps:41 manage_task:1
+api_full	Terminal-Bench	18	535	0	42.2	11743	1155760	run_command:226 read_file:189 edit_file:84 write_file:24 manage_task:7 update_steps:5
+api_all_lean	SlopCodeBench	40	580	0	52.8	4925	599882	run_command:306 read_file:136 edit_file:88 write_file:21 update_steps:15 manage_task:13 schedule:1
+api_all_lean	Terminal-Bench	6	165	0	41.2	3752	874354	run_command:68 read_file:53 edit_file:29 manage_task:10 write_file:5
