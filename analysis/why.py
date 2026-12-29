@@ -19,6 +19,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 TAG = os.environ.get("RUN_TAG", "agy164-2026-12-28")
 RUNS = os.path.expanduser("~/.cache/aha-runs")
 TL = os.path.join(ROOT, "results", "raw", TAG, "timelines")
+TL2 = os.path.join(ROOT, "results", "raw", "agy164-2026-12-29", "timelines")
 HOME = os.path.expanduser("~")
 
 # What a pixel-reading command measures (first match wins); hand-checked on transcripts.
@@ -73,14 +74,16 @@ def extract():
                               "recovery_turns": (j.get("sent_by_agy") or {}).get("recovery_turns", 0),
                               "cap": ((j.get("sent_upstream") or {}).get("generationConfig") or {}).get("maxOutputTokens")})
         name = os.path.basename(d)
-        with open(os.path.join(TL, re.sub(r"-\d{9,}$", "", name) + ".json"), "w") as f:
+        tl = TL2 if name.startswith("cnt-X") else TL  # round 2 runs (X*) belong to the round 2 tag
+        os.makedirs(tl, exist_ok=True)
+        with open(os.path.join(tl, re.sub(r"-\d{9,}$", "", name) + ".json"), "w") as f:
             json.dump({"run": re.sub(r"-\d{9,}$", "", name), "events": ev, "hooks": hooks, "calls": calls}, f)
         n += 1
     print(f"wrote {n} timelines to {os.path.relpath(TL, ROOT)}")
 
 
 def load(prefix):
-    for p in sorted(glob.glob(os.path.join(TL, prefix + "*.json"))):
+    for p in sorted(glob.glob(os.path.join(TL, prefix + "*.json")) + glob.glob(os.path.join(TL2, prefix + "*.json"))):
         yield json.load(open(p))
 
 

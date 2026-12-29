@@ -145,7 +145,7 @@ passes every test of every checkpoint 1 to 4 on each problem's reference solutio
 <!-- AUTO:x1 -->
 | tasks | metric | base_arm | arm | n_tasks | reps | base_mean | arm_mean | diff | ci95 | half_width | base_noise | arm_noise | verdict |
 |---|---|---|---|---:|---:|---:|---:|---:|---|---:|---|---|---|
-| F2 (SCB) | score | api_full | api_all_lean | 9 | 1 | 0.93 | 0.931 | 0.001 | [-0.004, 0.007] | 0.005 |  |  | equivalent |
+| F2 (SCB) | score | api_full | api_all_lean | 10 | 1 | 0.93 | 0.93 | 0.001 | [-0.004, 0.006] | 0.005 |  |  | equivalent |
 <!-- /AUTO:x1 -->
 
 ### X5. Thinking level, low minus high (plan route; non-inferior if the CI's lower bound is above -0.05, better if it is above 0 and diff >= 0.05)
@@ -205,7 +205,7 @@ connection error the proxy returned to agy as a 503. Round 1's E2 rows are the b
 | X1 | api_all_lean | mvvault | 1 | 49 | 0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 |
 | X1 | api_all_lean | recli | 1 | 94 | 0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 |
 | X1 | api_all_lean | xjq | 1 | 77 | 0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 |
-| X1 | api_all_lean | all | 10 | 523 | 0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 |
+| X1 | api_all_lean | all | 16 | 523 | 0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 |
 | X1 | api_full | cfgpipe | 1 | 40 | 0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 |
 | X1 | api_full | database_migration | 1 | 76 | 0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 |
 | X1 | api_full | env_manager | 1 | 38 | 0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 |
@@ -214,8 +214,9 @@ connection error the proxy returned to agy as a 503. Round 1's E2 rows are the b
 | X1 | api_full | l2m | 1 | 41 | 0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 |
 | X1 | api_full | migrate_configs | 1 | 60 | 0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 |
 | X1 | api_full | mvvault | 1 | 48 | 0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 |
+| X1 | api_full | recli | 1 | 96 | 0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 |
 | X1 | api_full | xjq | 1 | 99 | 0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 |
-| X1 | api_full | all | 9 | 463 | 0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 |
+| X1 | api_full | all | 28 | 559 | 4 | 0.0 | 0.0 | 0.72 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.72 |
 <!-- /AUTO:x_events -->
 
 ### X4. agy's context management in every session
@@ -238,8 +239,9 @@ Round 1 cells were backfilled from their run folders (analysis/backfill.py).
 | E4 | api_inject_cut | 3 | 0 | 0 | 0 | 0 | 69,763 |
 | E7 | plan_full | 24 | 0 | 0 | 0 | 0 | 129,701 |
 | E7 | plan_low | 24 | 0 | 0 | 0 | 0 | 42,322 |
-| X1 | api_all_lean | 40 | 4 | 3 | 0 | 0 | 165,539 |
-| X1 | api_full | 36 | 0 | 0 | 0 | 0 | 132,388 |
+| X1 | api_all_lean | 46 | 4 | 3 | 0 | 0 | 165,539 |
+| X1 | api_full | 58 | 5 | 3 | 0 | 0 | 190,087 |
+| X2 | api_plain | 9 | 0 | 0 | 0 | 0 | 0 |
 | X5 | plan_full | 40 | 4 | 2 | 0 | 0 | 190,269 |
 | X5 | plan_low | 80 | 0 | 0 | 0 | 0 | 61,212 |
 <!-- /AUTO:x4_context -->
@@ -255,7 +257,8 @@ Round 1 cells were backfilled from their run folders (analysis/backfill.py).
 | E3 | api | 16 | 48.73 | 48.73 |
 | E4 | api | 1 | 2.43 | 2.43 |
 | E7 | plan | 16 | 0 | 35.27 |
-| X1 | api | 19 | 80.22 | 80.22 |
+| X1 | api | 44 | 133.49 | 133.49 |
+| X2 | api | 9 | 26.5 | 26.48 |
 | X5 | plan | 30 | 0 | 73.01 |
 <!-- /AUTO:spend -->
 

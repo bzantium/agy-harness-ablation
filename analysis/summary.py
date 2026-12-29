@@ -447,7 +447,47 @@ def failures(dirs):
     return ["source", "error"], rows
 
 
-TABLES = {"cells": cells_table, "e1": e1, "e1_behavior": e1_behavior, "e1_probes": e1_probes,
+def x2(dirs):
+    """X2: Terminal-Bench tasks where natural events fired in the full arm; full (X1 api_full) vs
+    recovery turn stripped (X2 api_plain). Run-level: pass and session ended normally; bootstrap over
+    runs within task (clustered by run)."""
+    raw = []
+    for d in dirs:
+        for p in sorted(glob.glob(os.path.join(d, "X[12]__tb_*.json"))):
+            j = json.load(open(p))
+            if j.get("arm") in ("api_full", "api_plain"):
+                raw.append(j)
+    tasks = sorted({j["task"] for j in raw if j["arm"] == "api_plain"})
+    rows, by = [], {}
+    for t in tasks:
+        for arm in ("api_full", "api_plain"):
+            g = [j for j in raw if j["task"] == t and j["arm"] == arm]
+            ev = {}
+            for j in g:
+                for k, v in (j.get("events") or {}).items():
+                    if k in ("cutoff", "empty", "safety", "http_error"):
+                        ev[k] = ev.get(k, 0) + v
+            ok = [int((j.get("stream") or {}).get("status") == "SUCCESS") for j in g]
+            by[(t, arm)] = [(float(j["pass"]), o) for j, o in zip(g, ok)]
+            rows.append([t, arm, len(g), sum(float(j["pass"]) for j in g), sum(ok),
+                         " ".join(f"{k}:{v}" for k, v in sorted(ev.items())), round(sum(j["usd"] for j in g), 2)])
+    rng = random.Random(SEED)
+    for i, label in ((0, "pass"), (1, "session ended normally")):
+        def rate(arm, samp):
+            xs = [x[i] for t in tasks for x in samp[(t, arm)]]
+            return sum(xs) / len(xs)
+        point = rate("api_full", by) - rate("api_plain", by)
+        boots = []
+        for _ in range(B):
+            samp = {k: [rng.choice(v) for _ in v] for k, v in by.items()}
+            boots.append(rate("api_full", samp) - rate("api_plain", samp))
+        boots.sort()
+        rows.append([f"all ({label})", "full minus plain", sum(len(v) for v in by.values()), round(point, 3), "",
+                     f"[{round(boots[int(0.025 * B)], 3)}, {round(boots[int(0.975 * B) - 1], 3)}]", ""])
+    return ["task", "arm", "runs", "passed", "ended_normally", "natural_events", "usd"], rows
+
+
+TABLES = {"x2": x2, "cells": cells_table, "e1": e1, "e1_behavior": e1_behavior, "e1_probes": e1_probes,
           "agent_failures": agent_failures, "f2_problems": f2_problems, "natural_cutoffs": natural_cutoffs, "e1b": e1b, "e2": e2, "e2_tokens": e2_tokens,
           "e3": e3, "e7": e7, "c1": c1, "x1": x1, "x5": x5, "x_events": x_events, "x4_context": x4_context,
           "spend": spend, "failures": failures}

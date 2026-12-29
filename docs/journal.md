@@ -183,3 +183,11 @@
   the owner's request, each worker with its own proxy instance (port, ablation file, call log) so
   attribution can't mix; spend guard sums every log. Wall time and latency of TB trials are
   therefore not comparable to serial runs (not a headline metric).
+- X1 done: SCB equivalent (+0.001 [-0.004, 0.006]); TB full 11/18 at the default cap with 8
+  natural events in 331 calls (4 empty on interleaved-vigenere, 4 cut-offs at 65,536), all
+  recovered. X2 gate passed (6 runs, 3 tasks); X2 api_plain on those tasks x 3: interleaved-vigenere
+  0/3 (full 3/3), session-window-debug 0/3 (1/3), cargo 0/3 (0/3, no events in plain). On the two
+  tasks where events fire in both arms, every plain session ended in an error after five failed
+  attempts in a row (0/6 vs 6/6 ended normally). Run-level pass difference over the three tasks
+  +0.444 [0.333, 0.667]. X4: no compaction, 10 KB cut in 4% of sessions, so no ablation.
+  API spend USD 301.46 (stop 350); the optional 12K run (about 70) no longer fits.

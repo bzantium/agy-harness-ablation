@@ -1,0 +1,9 @@
+task	arm	runs	passed	ended_normally	natural_events	usd
+tb_cargo-flight-dispatch	api_full	3	0.0	3	cutoff:1 empty:0 http_error:0 safety:0	8.1
+tb_cargo-flight-dispatch	api_plain	3	0.0	3	cutoff:0 empty:0 http_error:0 safety:0	8.4
+tb_interleaved-vigenere	api_full	3	3.0	3	cutoff:0 empty:4 http_error:0 safety:0	5.98
+tb_interleaved-vigenere	api_plain	3	0.0	0	cutoff:0 empty:15 http_error:0 safety:0	2.23
+tb_session-window-debug	api_full	3	1.0	3	cutoff:3 empty:0 http_error:0 safety:0	7.83
+tb_session-window-debug	api_plain	3	0.0	0	cutoff:14 empty:2 http_error:0 safety:0	15.86
+all (pass)	full minus plain	18	0.444		[0.333, 0.667]	
+all (session ended normally)	full minus plain	18	0.667		[0.667, 0.667]	

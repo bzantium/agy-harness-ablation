@@ -1,5 +1,5 @@
 arm	page_runs	runs_that_looked_for_a_browser	runs_with_a_refused_shell_command	runs_calling_browser_subagent
-plan_full	4	4	4	0
-plan_feedback_blind	4	4	4	0
-plan_blind	4	4	4	0
-plan_nobrowser	4	4	4	0
+plan_full	4	4	0	0
+plan_feedback_blind	4	4	0	0
+plan_blind	4	4	0	0
+plan_nobrowser	4	4	0	0

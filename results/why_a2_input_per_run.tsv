@@ -1,5 +1,5 @@
 arm	kind	runs	first_call_prompt_tokens	mean_prompt_tokens_per_run	calls_per_run
 api_full	chart	10	11919	1285947	27.8
 api_all_lean	chart	10	3698	954646	26.3
-api_full	scb	24	12754	768324	16.4
-api_all_lean	scb	24	4552	588949	15.7
+api_full	scb	30	12536	728835	16.1
+api_all_lean	scb	30	4260	576527	15.9

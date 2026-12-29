@@ -1,2 +1,2 @@
 tasks	metric	base_arm	arm	n_tasks	reps	base_mean	arm_mean	diff	ci95	half_width	base_noise	arm_noise	verdict
-F2 (SCB)	score	api_full	api_all_lean	9	1	0.93	0.931	0.001	[-0.004, 0.007]	0.005			equivalent
+F2 (SCB)	score	api_full	api_all_lean	10	1	0.93	0.93	0.001	[-0.004, 0.006]	0.005			equivalent

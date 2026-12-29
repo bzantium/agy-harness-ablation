@@ -1,0 +1,249 @@
+{
+ "exp": "X1",
+ "task": "tb_html-js-filter",
+ "arm": "api_all_lean",
+ "rep": 1,
+ "pass": 0.0,
+ "score": 0.0,
+ "usd": 1.6068,
+ "calls": 19,
+ "wall_s": 572.9,
+ "harbor_wall_s": 878.4,
+ "rc": 0,
+ "run_cap_hit": false,
+ "mem_peak_mb": 728.7,
+ "worker": 1,
+ "run_id": "cnt-X1-tb_html-js-filter-api_all_lean-r1-1798527371",
+ "agy_version": "1.6.4",
+ "events": {
+  "cutoff": 0,
+  "safety": 0,
+  "empty": 0,
+  "http_error": 0,
+  "other_finish": 0,
+  "rewrite_err": 0,
+  "recovery_turns_sent": 0,
+  "plain_resend_stripped": 0
+ },
+ "stream": {
+  "steps": 18,
+  "tools": {
+   "run_command": 16,
+   "write_file": 1,
+   "edit_file": 1
+  },
+  "subagent_calls": 0,
+  "status": "SUCCESS",
+  "usage": {
+   "input_tokens": 108541,
+   "output_tokens": 78076,
+   "thinking_tokens": 55944,
+   "cache_read_tokens": 733629,
+   "total_tokens": 186617
+  },
+  "first_step_input": 3620,
+  "errors": 0,
+  "error_texts": [],
+  "usd_eq": 1.6068
+ },
+ "proxy": {
+  "calls": 19,
+  "usd": 1.6068,
+  "finish": [
+   "STOP",
+   "STOP",
+   "STOP",
+   "STOP",
+   "STOP",
+   "STOP",
+   "STOP",
+   "STOP",
+   "STOP",
+   "STOP",
+   "STOP",
+   "STOP",
+   "STOP",
+   "STOP",
+   "STOP",
+   "STOP",
+   "STOP",
+   "STOP",
+   "STOP"
+  ],
+  "status": [
+   200,
+   200,
+   200,
+   200,
+   200,
+   200,
+   200,
+   200,
+   200,
+   200,
+   200,
+   200,
+   200,
+   200,
+   200,
+   200,
+   200,
+   200,
+   200
+  ],
+  "applied": [
+   "drop_tools",
+   "system",
+   "tool_desc_short"
+  ],
+  "input_per_call": [
+   3620,
+   3877,
+   13984,
+   16622,
+   19707,
+   21839,
+   22758,
+   24734,
+   26369,
+   45503,
+   47836,
+   48250,
+   52065,
+   60362,
+   78159,
+   83271,
+   89858,
+   91438,
+   91918
+  ],
+  "thoughts_per_call": [
+   46,
+   8928,
+   924,
+   682,
+   1232,
+   537,
+   954,
+   437,
+   17664,
+   1606,
+   108,
+   2677,
+   5882,
+   7808,
+   290,
+   6000,
+   99,
+   46,
+   24
+  ],
+  "output_per_call": [
+   58,
+   349,
+   536,
+   503,
+   303,
+   174,
+   359,
+   350,
+   456,
+   180,
+   203,
+   390,
+   632,
+   9978,
+   4741,
+   545,
+   1322,
+   309,
+   744
+  ],
+  "recovery_turns": 0,
+  "faults": [],
+  "events": {
+   "cutoff": 0,
+   "safety": 0,
+   "empty": 0,
+   "http_error": 0,
+   "other_finish": 0,
+   "rewrite_err": 0,
+   "recovery_turns_sent": 0,
+   "plain_resend_stripped": 0
+  },
+  "event_detail": []
+ },
+ "harbor": {
+  "job": "harbor-jobs/agy164-2026-12-29/cnt-X1-tb_html-js-filter-api_all_lean-r1-1798527371",
+  "trial": "html-js-filter__HAQWwSN",
+  "task_checksum": "a7cd50ca28745e1934ed42ec242990dab4808991c446233877edbd2805705846",
+  "exception": null,
+  "environment_setup": {
+   "started_at": "2026-12-29T06:56:12.738314Z",
+   "finished_at": "2026-12-29T06:56:16.859205Z"
+  },
+  "agent_setup": {
+   "started_at": "2026-12-29T06:56:16.859244Z",
+   "finished_at": "2026-12-29T06:56:18.041974Z"
+  },
+  "agent_execution": {
+   "started_at": "2026-12-29T06:56:18.042072Z",
+   "finished_at": "2026-12-29T07:05:51.107157Z"
+  },
+  "verifier": {
+   "started_at": "2026-12-29T07:06:05.361601Z",
+   "finished_at": "2026-12-29T07:10:39.599755Z"
+  }
+ },
+ "_run": {
+  "exp": "X1",
+  "task": "tb_html-js-filter",
+  "arm": "api_all_lean",
+  "rep": 1,
+  "route": "api",
+  "effort": "high",
+  "hooks": null,
+  "ablation": {
+   "system": {
+    "drop_sections": [
+     "artifacts",
+     "conversation_transcript",
+     "slash_commands",
+     "messaging",
+     "subagents",
+     "skills",
+     "cli_overrides"
+    ]
+   },
+   "tool_desc": "short",
+   "drop_tools": [
+    "swarm",
+    "invoke_subagent",
+    "define_subagent",
+    "manage_subagents",
+    "send_message",
+    "run_workflow"
+   ]
+  },
+  "settings": {
+   "modelProvider": "gemini"
+  },
+  "bench": "terminal-bench-4.1.0",
+  "harbor": "0.31.0",
+  "agent_timeout_s": 1800,
+  "run_cap_usd": 6.0,
+  "counted": true,
+  "worker": 1,
+  "proxy_port": 4101
+ },
+ "_meta": {
+  "git_sha": "53b0673",
+  "time": "2026-12-29T16:10:49+0900",
+  "platform": "Linux-x86_64",
+  "python": "3.15.2",
+  "versions": {},
+  "env": {
+   "RUN_TAG": "agy164-2026-12-29"
+  }
+ }
+}

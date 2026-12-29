@@ -39,7 +39,7 @@ X1	api_all_lean	migrate_configs	1	49	0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0
 X1	api_all_lean	mvvault	1	49	0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0
 X1	api_all_lean	recli	1	94	0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0
 X1	api_all_lean	xjq	1	77	0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0
-X1	api_all_lean	all	10	523	0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0
+X1	api_all_lean	all	16	523	0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0
 X1	api_full	cfgpipe	1	40	0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0
 X1	api_full	database_migration	1	76	0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0
 X1	api_full	env_manager	1	38	0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0
@@ -48,5 +48,6 @@ X1	api_full	forge	1	32	0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0
 X1	api_full	l2m	1	41	0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0
 X1	api_full	migrate_configs	1	60	0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0
 X1	api_full	mvvault	1	48	0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0
+X1	api_full	recli	1	96	0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0
 X1	api_full	xjq	1	99	0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0
-X1	api_full	all	9	463	0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0	0.0
+X1	api_full	all	28	559	4	0.0	0.0	0.72	0.0	0.0	0.0	0.0	0.0	0.72

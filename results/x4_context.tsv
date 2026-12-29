@@ -10,7 +10,8 @@ E3	api_cap8k_plain	24	0	0	0	0	79509
 E4	api_inject_cut	3	0	0	0	0	69763
 E7	plan_full	24	0	0	0	0	129701
 E7	plan_low	24	0	0	0	0	42322
-X1	api_all_lean	40	4	3	0	0	165539
-X1	api_full	36	0	0	0	0	132388
+X1	api_all_lean	46	4	3	0	0	165539
+X1	api_full	58	5	3	0	0	190087
+X2	api_plain	9	0	0	0	0	0
 X5	plan_full	40	4	2	0	0	190269
 X5	plan_low	80	0	0	0	0	61212

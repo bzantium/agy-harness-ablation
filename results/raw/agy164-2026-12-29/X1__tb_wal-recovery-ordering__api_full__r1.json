@@ -1,0 +1,195 @@
+{
+ "exp": "X1",
+ "task": "tb_wal-recovery-ordering",
+ "arm": "api_full",
+ "rep": 1,
+ "pass": 0,
+ "score": 0,
+ "usd": 1.2913,
+ "calls": 13,
+ "wall_s": 455.6,
+ "harbor_wall_s": 767.8,
+ "rc": 0,
+ "run_cap_hit": false,
+ "mem_peak_mb": 337.2,
+ "worker": 3,
+ "run_id": "cnt-X1-tb_wal-recovery-ordering-api_full-r1-1798528393",
+ "agy_version": "1.6.4",
+ "events": {
+  "cutoff": 0,
+  "safety": 0,
+  "empty": 0,
+  "http_error": 0,
+  "other_finish": 0,
+  "rewrite_err": 0,
+  "recovery_turns_sent": 0,
+  "plain_resend_stripped": 0
+ },
+ "stream": {
+  "steps": 42,
+  "tools": {
+   "run_command": 5,
+   "read_file": 25,
+   "edit_file": 11,
+   "write_file": 1
+  },
+  "subagent_calls": 0,
+  "status": "SUCCESS",
+  "usage": {
+   "input_tokens": 98237,
+   "output_tokens": 60729,
+   "thinking_tokens": 44842,
+   "cache_read_tokens": 571097,
+   "total_tokens": 158966
+  },
+  "first_step_input": 12207,
+  "errors": 0,
+  "error_texts": [],
+  "usd_eq": 1.2913
+ },
+ "proxy": {
+  "calls": 13,
+  "usd": 1.2913,
+  "finish": [
+   "STOP",
+   "STOP",
+   "STOP",
+   "STOP",
+   "STOP",
+   "STOP",
+   "STOP",
+   "STOP",
+   "STOP",
+   "STOP",
+   "STOP",
+   "STOP",
+   "STOP"
+  ],
+  "status": [
+   200,
+   200,
+   200,
+   200,
+   200,
+   200,
+   200,
+   200,
+   200,
+   200,
+   200,
+   200,
+   200
+  ],
+  "applied": [],
+  "input_per_call": [
+   12207,
+   12464,
+   18525,
+   19798,
+   20488,
+   51779,
+   58983,
+   64046,
+   76400,
+   76742,
+   85563,
+   85728,
+   86611
+  ],
+  "thoughts_per_call": [
+   44,
+   39,
+   23,
+   74,
+   31163,
+   4748,
+   1374,
+   4074,
+   20,
+   3165,
+   59,
+   29,
+   30
+  ],
+  "output_per_call": [
+   57,
+   237,
+   126,
+   52,
+   79,
+   2203,
+   3521,
+   8257,
+   111,
+   245,
+   62,
+   121,
+   816
+  ],
+  "recovery_turns": 0,
+  "faults": [],
+  "events": {
+   "cutoff": 0,
+   "safety": 0,
+   "empty": 0,
+   "http_error": 0,
+   "other_finish": 0,
+   "rewrite_err": 0,
+   "recovery_turns_sent": 0,
+   "plain_resend_stripped": 0
+  },
+  "event_detail": []
+ },
+ "harbor": {
+  "job": "harbor-jobs/agy164-2026-12-29/cnt-X1-tb_wal-recovery-ordering-api_full-r1-1798528393",
+  "trial": "wal-recovery-ordering__AJbn2fi",
+  "task_checksum": "addaa8001fc53d00e20fca031851ce156dd1da349bf78f361af1a9980993667f",
+  "exception": null,
+  "environment_setup": {
+   "started_at": "2026-12-29T07:13:14.532260Z",
+   "finished_at": "2026-12-29T07:13:17.095940Z"
+  },
+  "agent_setup": {
+   "started_at": "2026-12-29T07:13:17.095979Z",
+   "finished_at": "2026-12-29T07:13:18.227112Z"
+  },
+  "agent_execution": {
+   "started_at": "2026-12-29T07:13:18.227191Z",
+   "finished_at": "2026-12-29T07:20:53.992236Z"
+  },
+  "verifier": {
+   "started_at": "2026-12-29T07:21:08.233891Z",
+   "finished_at": "2026-12-29T07:25:44.994092Z"
+  }
+ },
+ "_run": {
+  "exp": "X1",
+  "task": "tb_wal-recovery-ordering",
+  "arm": "api_full",
+  "rep": 1,
+  "route": "api",
+  "effort": "high",
+  "hooks": null,
+  "ablation": {},
+  "settings": {
+   "modelProvider": "gemini"
+  },
+  "bench": "terminal-bench-4.1.0",
+  "harbor": "0.31.0",
+  "agent_timeout_s": 1800,
+  "run_cap_usd": 6.0,
+  "counted": true,
+  "worker": 3,
+  "proxy_port": 4103
+ },
+ "_meta": {
+  "git_sha": "b332e44",
+  "time": "2026-12-29T16:26:01+0900",
+  "platform": "Linux-x86_64",
+  "python": "3.15.2",
+  "versions": {},
+  "env": {
+   "RUN_TAG": "agy164-2026-12-29"
+  }
+ }
+}
